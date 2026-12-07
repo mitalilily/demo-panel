@@ -3,6 +3,15 @@ import assert from "node:assert/strict";
 const seller = process.env.CLIENT_URL || "http://127.0.0.1:5111";
 const admin = process.env.ADMIN_URL || "http://127.0.0.1:5112";
 let passed = 0;
+for (const origin of [seller, admin]) {
+  const deadline = Date.now() + 30000;
+  for (;;) {
+    const ready = await fetch(origin + "/api/health", { signal: AbortSignal.timeout(5000) }).then(response => response.ok).catch(() => false);
+    if (ready) break;
+    if (Date.now() > deadline) throw new Error("Application did not become ready: " + origin);
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+}
 async function request(origin, route, { method = "GET", body, token, cookie, expected = 200 } = {}) {
   const response = await fetch(origin + "/api" + route, {
     method, headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: "Bearer " + token } : {}), ...(cookie ? { Cookie: cookie } : {}) },
