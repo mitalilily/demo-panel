@@ -1,0 +1,22 @@
+[Unit]
+Description=Demo Panel isolated PM2 applications
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=forking
+User=demo-panel
+Group=demo-panel
+Environment=PM2_HOME=/opt/demo-panel/.pm2
+Environment=PATH=/opt/demo-panel/runtime/node/bin:/usr/bin:/bin
+Environment=DEMO_PANEL_NODE=/opt/demo-panel/runtime/node/bin/node
+PIDFile=/opt/demo-panel/.pm2/pm2.pid
+ExecStart=/opt/demo-panel/runtime/node/bin/node /usr/lib/node_modules/pm2/bin/pm2 resurrect
+ExecReload=/opt/demo-panel/runtime/node/bin/node /usr/lib/node_modules/pm2/bin/pm2 reload all
+ExecStop=/opt/demo-panel/runtime/node/bin/node /usr/lib/node_modules/pm2/bin/pm2 kill
+Restart=on-failure
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

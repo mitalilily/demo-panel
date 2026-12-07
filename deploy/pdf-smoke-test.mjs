@@ -1,0 +1,15 @@
+import "dotenv/config";
+import assert from "node:assert/strict";
+import { writeFile, mkdir } from "node:fs/promises";
+import { PDFDocument } from "pdf-lib";
+import { buildReferenceDocument, printReferenceDocument } from "../server/dist/services/documents/referencePdf.js";
+import { renderReferenceLabel } from "../server/dist/services/documents/referenceLabels.js";
+const settings = { labelSize: "4x6", templateId: "template-01", showLogo: true };
+const artwork = renderReferenceLabel("template-01", settings);
+const pdf = await printReferenceDocument(buildReferenceDocument([artwork], settings));
+assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+const parsed = await PDFDocument.load(pdf);
+assert.equal(parsed.getPageCount(), 1);
+await mkdir(".deploy", { recursive: true });
+await writeFile(".deploy/demo-panel-label-check.pdf", pdf);
+console.log("PASS: branded shipment label renders into a valid one-page PDF (" + pdf.length + " bytes).");

@@ -1,0 +1,825 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: #168594;
+    color: #F7FAFC;
+  }
+
+  /* Hide number input spinners and prevent scroll-to-change */
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Native select dropdown options (for FilterSelect) */
+  select option {
+    background-color: var(--color-bg-elevated);
+    color: var(--color-text);
+  }
+
+  /* Neutralise browser autofill background (covers input, textarea, select) */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  textarea:-webkit-autofill:active,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus,
+  select:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--color-text) !important;
+    caret-color: var(--color-text);
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Logo float animation for FullPageLoader */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Smooth color transitions scoped to dashboard (dark mode toggle) */
+  [data-theme] *,
+  [data-theme] *::before,
+  [data-theme] *::after {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, box-shadow 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-scrollbar-minimal {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(22, 133, 148, 0.35) transparent;
+    -ms-overflow-style: none;
+  }
+
+  .sidebar-scrollbar-minimal::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+
+  .sidebar-scrollbar-minimal::-webkit-scrollbar-track,
+  .sidebar-scrollbar-minimal::-webkit-scrollbar-corner,
+  .sidebar-scrollbar-minimal::-webkit-scrollbar-button {
+    background: transparent;
+  }
+
+  .sidebar-scrollbar-minimal::-webkit-scrollbar-thumb {
+    background: rgba(22, 133, 148, 0.35);
+    border-radius: 999px;
+  }
+
+  .sidebar-scrollbar-minimal::-webkit-scrollbar-thumb:hover {
+    background: rgba(214, 231, 234, 0.45);
+  }
+
+  /* ─── Hero background with gradient + dot grid ─── */
+  .hero-bg {
+    background: var(--color-hero-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--color-hero-dot) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  /* ─── Dark section (CTA, footer) ─── */
+  .section-dark {
+    background: var(--color-hero-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--color-hero-dot) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  /* ─── Gradient text ─── */
+  .text-gradient-primary {
+    color: var(--color-primary);
+  }
+
+  .text-gradient-accent {
+    color: var(--color-accent);
+  }
+
+  /* ─── Glass morphism ─── */
+  .glass {
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+  }
+
+  /* ─── Hero floating blobs ─── */
+  .hero-blob-1 {
+    display: none;
+  }
+
+  .hero-blob-2 {
+    display: none;
+  }
+
+  /* ─── Cursor blink for typing effect ─── */
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* ─── Infinite marquee ─── */
+  .marquee-left {
+    animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee-right {
+    animation: marquee-right var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee-left:hover,
+  .marquee-right:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0%);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  /* ─── Timeline connector line ─── */
+  .timeline-line {
+    position: absolute;
+    background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    opacity: 0.2;
+  }
+
+  .timeline-line-v {
+    width: 2px;
+    top: 40px;
+    bottom: 0;
+    left: 23px;
+  }
+
+  .timeline-line-h {
+    height: 2px;
+    top: 24px;
+    left: 48px;
+    right: 0;
+  }
+
+  /* ─── Light hero for inner pages ─── */
+  .hero-light {
+    background: var(--color-hero-light-start);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--color-hero-light-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .hero-light-orb {
+    display: none;
+  }
+
+  /* ─── Skeleton shimmer for loading placeholders ─── */
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-skeleton-from) 25%, var(--color-skeleton-via) 50%, var(--color-skeleton-from) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-radius: var(--radius-md);
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* ─── Fade-in-up entrance animation ─── */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s ease-out both;
+  }
+
+  /* ─── Focus ring for form inputs ─── */
+  .input-focus {
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-focus:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-bg);
+    outline: none;
+  }
+}
+
+/* ─── Themed Tour (Ant Design Tour) ─── */
+
+.themed-tour .ant-tour-inner {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.themed-tour .ant-tour-header {
+  padding-bottom: 4px !important;
+}
+
+.themed-tour .ant-tour-title {
+  color: var(--color-text) !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+}
+
+.themed-tour .ant-tour-description {
+  color: var(--color-text-secondary) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+.themed-tour .ant-tour-footer {
+  border-top: 1px solid var(--color-border-light) !important;
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+}
+
+.themed-tour .ant-tour-primary-btn {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 2px 8px rgba(22, 133, 148, 0.25) !important;
+}
+
+.themed-tour .ant-tour-primary-btn:hover {
+  background: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+}
+
+.themed-tour .ant-tour-default-btn {
+  color: var(--color-text-secondary) !important;
+  border-color: var(--color-border-light) !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.themed-tour .ant-tour-default-btn:hover {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.themed-tour .ant-tour-indicators .ant-tour-indicator {
+  background: var(--color-border-light) !important;
+}
+
+.themed-tour .ant-tour-indicators .ant-tour-indicator-active {
+  background: var(--color-primary) !important;
+}
+
+.themed-tour .ant-tour-arrow::before,
+.themed-tour .ant-tour-arrow::after {
+  background: var(--color-bg-elevated) !important;
+}
+
+/* Dark mode mask opacity */
+.themed-tour--dark .ant-tour-mask {
+  fill: rgba(0, 0, 0, 0.65) !important;
+}
+
+.themed-tour--light .ant-tour-mask {
+  fill: rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Responsive: tighter padding on mobile */
+@media (max-width: 640px) {
+  .themed-tour .ant-tour-inner {
+    max-width: calc(100vw - 32px) !important;
+    margin: 0 16px !important;
+  }
+
+  .themed-tour .ant-tour-content {
+    padding: 12px !important;
+  }
+}
+
+/* ─── Global Ant Design theme overrides (customer portal) ───
+   Makes all Ant Design components respect our CSS variable theme
+   so they work correctly in both light and dark mode.
+*/
+
+/* Tag */
+.ant-tag {
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+  font-size: 0.6875rem !important;
+  font-weight: 600 !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Tooltip */
+.ant-tooltip .ant-tooltip-inner {
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border-light) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  border-radius: var(--radius-md) !important;
+  font-size: 0.75rem !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+}
+
+.ant-tooltip .ant-tooltip-arrow::before {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+}
+
+/* Dropdown */
+.ant-dropdown .ant-dropdown-menu {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  padding: 4px !important;
+}
+
+.ant-dropdown .ant-dropdown-menu-item {
+  color: var(--color-text) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 0.8125rem !important;
+}
+
+.ant-dropdown .ant-dropdown-menu-item:hover {
+  background: var(--color-surface-muted) !important;
+}
+
+.ant-dropdown .ant-dropdown-menu-item-danger {
+  color: var(--color-error) !important;
+}
+
+.ant-dropdown .ant-dropdown-menu-item-danger:hover {
+  background: var(--color-error-bg) !important;
+  color: var(--color-error) !important;
+}
+
+.ant-dropdown .ant-dropdown-menu-item-divider {
+  background: var(--color-border-light) !important;
+}
+
+/* Spin */
+.ant-spin .ant-spin-dot-item {
+  background: var(--color-primary) !important;
+}
+
+/* Standalone Pagination (mobile simple pagination) */
+.ant-pagination .ant-pagination-item {
+  border-color: var(--color-border-light) !important;
+  background: var(--color-bg-elevated) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.ant-pagination .ant-pagination-item a {
+  color: var(--color-text) !important;
+}
+
+.ant-pagination .ant-pagination-item-active {
+  background: var(--color-primary-light) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--color-primary) !important;
+}
+
+.ant-pagination .ant-pagination-prev button,
+.ant-pagination .ant-pagination-next button {
+  color: var(--color-text-secondary) !important;
+  border-color: var(--color-border-light) !important;
+  background: var(--color-bg-elevated) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.ant-pagination .ant-pagination-prev:hover button,
+.ant-pagination .ant-pagination-next:hover button {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.ant-pagination .ant-pagination-disabled button {
+  color: var(--color-text-tertiary) !important;
+  border-color: var(--color-border-light) !important;
+  background: var(--color-surface-muted) !important;
+}
+
+/* Simple pagination (mobile) */
+.ant-pagination-simple .ant-pagination-simple-pager {
+  color: var(--color-text) !important;
+}
+
+.ant-pagination-simple .ant-pagination-simple-pager input {
+  background: var(--color-bg-elevated) !important;
+  border-color: var(--color-border-light) !important;
+  color: var(--color-text) !important;
+}
+
+/* Select (size-changer in pagination) */
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  background: var(--color-bg-elevated) !important;
+  border-color: var(--color-border-light) !important;
+  color: var(--color-text) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.ant-select-focused:not(.ant-select-customize-input) .ant-select-selector {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 2px var(--color-primary-bg) !important;
+}
+
+.ant-select-dropdown {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+.ant-select-dropdown .ant-select-item {
+  color: var(--color-text) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.ant-select-dropdown .ant-select-item-option-active {
+  background: var(--color-surface-muted) !important;
+}
+
+.ant-select-dropdown .ant-select-item-option-selected {
+  background: var(--color-primary-bg) !important;
+  color: var(--color-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Popconfirm / Popover */
+.ant-popover .ant-popover-inner {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ant-popover .ant-popover-inner .ant-popconfirm-title {
+  color: var(--color-text) !important;
+}
+
+.ant-popover .ant-popover-inner .ant-popconfirm-description {
+  color: var(--color-text-secondary) !important;
+}
+
+.ant-popover .ant-popover-arrow::before {
+  background: var(--color-bg-elevated) !important;
+}
+
+/* Empty state */
+.ant-empty .ant-empty-description {
+  color: var(--color-text-secondary) !important;
+}
+
+/* ─── Themed table overrides ─── */
+
+.themed-table .ant-spin-nested-loading {
+  position: relative !important;
+}
+
+.themed-table .ant-spin-nested-loading>div>.ant-spin {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-height: none !important;
+  height: 100% !important;
+  z-index: 4;
+}
+
+.themed-table .ant-table {
+  background: transparent !important;
+}
+
+/* Scrollable table container (body and horizontal content) — slim scrollbar in brand colors */
+.themed-table .ant-table-body,
+.themed-table .ant-table-content,
+.themed-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.themed-table .ant-table-body::-webkit-scrollbar,
+.themed-table .ant-table-content::-webkit-scrollbar,
+.themed-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.themed-table .ant-table-body::-webkit-scrollbar-track,
+.themed-table .ant-table-content::-webkit-scrollbar-track,
+.themed-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.themed-table .ant-table-body::-webkit-scrollbar-thumb,
+.themed-table .ant-table-content::-webkit-scrollbar-thumb,
+.themed-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+.themed-table .ant-table-body::-webkit-scrollbar-thumb:hover,
+.themed-table .ant-table-content::-webkit-scrollbar-thumb:hover,
+.themed-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+.themed-table .ant-table-thead>tr>th {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--color-primary) !important;
+  background: var(--color-primary-bg) !important;
+  border-bottom: 2px solid var(--color-primary-light) !important;
+  padding: 10px 16px !important;
+}
+
+.themed-table .ant-table-tbody>tr>td {
+  color: var(--color-text) !important;
+  border-bottom: 1px solid var(--color-border-light) !important;
+  padding: 12px 16px !important;
+  background: var(--color-bg-elevated) !important;
+}
+
+/* Alternating row stripe */
+.themed-table .ant-table-tbody>tr:nth-child(even)>td {
+  background: var(--color-surface-muted) !important;
+}
+
+.themed-table .ant-table-tbody>tr:last-child>td {
+  border-bottom: none !important;
+}
+
+.themed-table .ant-table-tbody>tr:hover>td {
+  background: var(--color-primary-bg) !important;
+}
+
+.themed-table .ant-table-expanded-row > td,
+.themed-table .ant-table-tbody > tr.ant-table-expanded-row:hover > td,
+.themed-table .ant-table-tbody > tr.ant-table-expanded-row > td.ant-table-cell-row-hover,
+.themed-table .ant-table-expanded-row:hover > td,
+.themed-table .ant-table-expanded-row > td.ant-table-cell-row-hover {
+  background: var(--color-surface-muted) !important;
+}
+
+.themed-table .ant-table-empty .ant-table-tbody>tr>td {
+  background: transparent !important;
+}
+
+.themed-table .ant-table-cell-row-hover {
+  background: var(--color-primary-bg) !important;
+}
+
+/* Fixed / sticky column backgrounds — MUST be completely opaque to prevent bleed-through on scroll */
+
+.themed-table .ant-table-cell.ant-table-cell-fix-right,
+.themed-table .ant-table-cell.ant-table-cell-fix-left {
+  background: var(--color-bg-elevated) !important;
+  z-index: 2 !important;
+}
+
+.themed-table .ant-table-tbody>tr:nth-child(even)>td.ant-table-cell-fix-right,
+.themed-table .ant-table-tbody>tr:nth-child(even)>td.ant-table-cell-fix-left {
+  background: var(--color-surface-muted) !important;
+}
+
+.themed-table .ant-table-thead>tr>th.ant-table-cell-fix-right,
+.themed-table .ant-table-thead>tr>th.ant-table-cell-fix-left {
+  background: linear-gradient(var(--color-primary-bg), var(--color-primary-bg)), var(--color-bg-elevated) !important;
+  z-index: 3 !important;
+}
+
+.themed-table .ant-table-cell.ant-table-cell-fix-right.ant-table-cell-row-hover,
+.themed-table .ant-table-cell.ant-table-cell-fix-left.ant-table-cell-row-hover,
+.themed-table .ant-table-tbody>tr:hover>.ant-table-cell.ant-table-cell-fix-right,
+.themed-table .ant-table-tbody>tr:hover>.ant-table-cell.ant-table-cell-fix-left {
+  background: linear-gradient(var(--color-primary-bg), var(--color-primary-bg)), var(--color-bg-elevated) !important;
+}
+
+.themed-table .ant-table-tbody>tr:nth-child(even):hover>td.ant-table-cell-fix-right,
+.themed-table .ant-table-tbody>tr:nth-child(even):hover>td.ant-table-cell-fix-left,
+.themed-table .ant-table-tbody>tr:nth-child(even)>td.ant-table-cell-fix-right.ant-table-cell-row-hover,
+.themed-table .ant-table-tbody>tr:nth-child(even)>td.ant-table-cell-fix-left.ant-table-cell-row-hover {
+  background: linear-gradient(var(--color-primary-bg), var(--color-primary-bg)), var(--color-surface-muted) !important;
+}
+
+.themed-table .ant-table-tbody>tr.ant-table-row-selected>.ant-table-cell.ant-table-cell-fix-right,
+.themed-table .ant-table-tbody>tr.ant-table-row-selected>.ant-table-cell.ant-table-cell-fix-left {
+  background: linear-gradient(var(--color-primary-bg), var(--color-primary-bg)), var(--color-bg-elevated) !important;
+}
+
+/* Ensure fixed right action cells have enough breathing room from the left shadow */
+.themed-table .ant-table-cell.ant-table-cell-fix-right {
+  padding-left: 20px !important;
+  padding-right: 16px !important;
+}
+
+.themed-table .ant-table-thead>tr>th.ant-table-cell-fix-right {
+  padding-left: 20px !important;
+  padding-right: 16px !important;
+}
+
+
+/* Pagination inside themed table */
+
+.themed-table .ant-table-pagination {
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  border-top: 1px solid var(--color-border-light) !important;
+}
+
+.themed-table .ant-pagination {
+  gap: 2px !important;
+}
+
+.themed-table .ant-pagination .ant-pagination-item {
+  min-width: 32px !important;
+  height: 32px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.813rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.themed-table .ant-pagination .ant-pagination-item-active {
+  background: var(--color-primary-light) !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+.themed-table .ant-pagination .ant-pagination-item-active a {
+  color: var(--color-primary) !important;
+}
+
+.themed-table .ant-pagination .ant-pagination-prev,
+.themed-table .ant-pagination .ant-pagination-next,
+.themed-table .ant-pagination .ant-pagination-jump-prev,
+.themed-table .ant-pagination .ant-pagination-jump-next {
+  min-width: 32px !important;
+  height: 32px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.themed-table .ant-pagination .ant-pagination-prev:hover,
+.themed-table .ant-pagination .ant-pagination-next:hover {
+  background: var(--color-primary-bg) !important;
+}
+
+.themed-table .ant-pagination .ant-pagination-options .ant-select .ant-select-selector {
+  border-color: var(--color-border-light) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 0.813rem !important;
+  height: 32px !important;
+}
+/* Demo Panel workspace: calm surfaces and a consistent operational hierarchy. */
+html { color-scheme: light; }
+body { margin: 0; font-size: 16px; line-height: 1.5; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.025em; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+main { max-width: 1920px; width: 100%; margin-inline: auto; }
+main .shadow-lg, main .shadow-xl { box-shadow: 0 2px 8px rgb(25 58 70 / 5%); }
+main .rounded-2xl, main .rounded-3xl { border-radius: 10px; }
+.ant-table-thead > tr > th { font-weight: 600 !important; background: var(--color-surface-muted) !important; }
+.ant-table-tbody > tr > td { padding-block: 14px !important; }
+.ant-tag { font-size: 12px !important; }
+.ant-input, .ant-select, .ant-btn { font-size: 14px; }
+aside nav a[aria-current="page"] { color: #106A77; background: #E6F3F5; font-weight: 600; }
+.hero-bg::before, .section-dark::before, .hero-light::before { display: none; }
+@media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

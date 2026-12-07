@@ -1,0 +1,427 @@
+.ndr-page,
+.ndr-dialog {
+  --color-foreground: var(--color-text);
+  --color-muted: var(--color-text-secondary);
+  --color-background-elevated: var(--color-bg-elevated);
+}
+.ndr-page {
+  color: var(--color-foreground);
+  min-width: 0;
+  font-size: 12px;
+}
+.ndr-selection,
+.ndr-table th,
+.ndr-row-action {
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 12%,
+    var(--color-bg-elevated)
+  ) !important;
+}
+.ndr-table td {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+.ndr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.ndr-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.ndr-header p {
+  margin-top: 6px;
+  color: var(--color-muted);
+}
+.ndr-icon {
+  display: flex;
+  padding: 6px;
+  background: #ffe6eb;
+  color: #e45779;
+  border-radius: 8px;
+}
+.ndr-total {
+  background: #fff0f3;
+  color: #c84268;
+  border: 1px solid #f4d5de;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-weight: 700;
+}
+.ndr-filters {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  padding: 12px 0 16px;
+  flex-wrap: wrap;
+}
+.ndr-filters > label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 105px;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+.ndr-filters select,
+.ndr-extra select,
+.ndr-dialog input,
+.ndr-dialog textarea {
+  background: var(--color-background-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--color-foreground);
+  font-size: 12px;
+  min-height: 34px;
+}
+.ndr-filters .ant-picker {
+  height: 34px;
+  max-width: 220px;
+}
+.ndr-filters .ant-picker input {
+  font-size: 11px !important;
+}
+/* Shared date range filter, pinned to the right end of the filter row */
+.ndr-filters .ndr-date {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 380px;
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+.ndr-filters .ndr-date .ant-picker {
+  max-width: none;
+}
+.ndr-filters .ndr-search {
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  height: 34px;
+  padding: 0 10px;
+  min-width: 160px;
+  background: var(--color-background-elevated);
+}
+.ndr-search input {
+  width: 100%;
+  outline: none;
+  background: transparent;
+  font-size: 11px;
+}
+.ndr-extra .ndr-pending {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+  min-width: 160px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  padding: 8px;
+  background: var(--color-background-elevated);
+  font-size: 11px;
+}
+.ndr-extra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 0 16px;
+}
+.ndr-extra .ndr-reason {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 220px;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+.ndr-extra label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ndr-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  min-height: 32px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  background: var(--color-background-elevated);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ndr-button:hover {
+  border-color: var(--color-primary);
+}
+.ndr-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ndr-selection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  color: var(--color-primary);
+}
+.ndr-clear {
+  margin-left: auto;
+  font-size: 11px;
+}
+.ndr-clear:disabled {
+  opacity: 0.4;
+}
+.ndr-row-action {
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+/* Rows scroll inside the wrap (max-height set inline from the available viewport space) */
+.ndr-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background: var(--color-background-elevated);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.ndr-table-wrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ndr-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ndr-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+.ndr-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+.ndr-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.ndr-table {
+  width: 100%;
+  min-width: 1150px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.ndr-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  background: var(--color-surface-muted);
+  padding: 12px 10px;
+}
+.ndr-table th:first-child {
+  width: 40px;
+}
+.ndr-table th:nth-child(2) {
+  width: 15%;
+}
+.ndr-table th:nth-child(3) {
+  width: 13%;
+}
+.ndr-table th:nth-child(4) {
+  width: 7%;
+}
+.ndr-table th:nth-child(5) {
+  width: 13%;
+}
+.ndr-table th:nth-child(6) {
+  width: 14%;
+}
+.ndr-table th:nth-child(7) {
+  width: 12%;
+}
+.ndr-table th:nth-child(8) {
+  width: 10%;
+}
+.ndr-table th:last-child {
+  width: 125px;
+}
+.ndr-table td {
+  padding: 18px 10px;
+  border-top: 1px solid var(--color-border-light);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 12px;
+}
+.ndr-table tr:hover td {
+  background: var(--color-surface-muted);
+}
+.ndr-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+.ndr-table small {
+  display: block;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.ndr-order-link {
+  font-weight: 600;
+}
+.ndr-badge {
+  display: inline-block;
+  border-radius: 4px;
+  border: 1px solid;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  margin: 2px 0;
+}
+.ndr-badge.rose {
+  background: #ffe9ee;
+  color: #c94566;
+  border-color: #edc2cd;
+}
+.ndr-badge.orange {
+  background: #fff0dc;
+  color: #a8621c;
+  border-color: #efd1ad;
+}
+.ndr-badge.blue {
+  background: #e8f3ff;
+  color: #3376b8;
+  border-color: #bcd8ee;
+}
+.ndr-badge.green {
+  background: #edf3e8;
+  color: #506841;
+  border-color: #c9d8be;
+}
+.ndr-contact {
+  display: inline-flex;
+  margin-left: 10px;
+  color: #16a568;
+  vertical-align: middle;
+}
+/* Pager footer attached to the bottom of the table card (matches All Orders / RTO) */
+.ndr-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 16px;
+  margin-top: -1px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 0 0 8px 8px;
+  background: var(--color-background-elevated);
+}
+.ndr-table-wrap:has(+ .ndr-footer:not(.ndr-footer--mobile)) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+/* Mobile: compact pager centred below the list, no card footer */
+.ndr-footer.ndr-footer--mobile {
+  justify-content: center;
+  padding: 12px 0 4px;
+  margin-top: 0;
+  border: 0;
+  background: transparent;
+}
+.ndr-empty {
+  text-align: center;
+  padding: 60px !important;
+}
+.ndr-empty svg {
+  margin: auto;
+}
+.ndr-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ndr-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ndr-dialog small {
+  display: block;
+  color: var(--color-muted);
+}
+.ndr-errors {
+  color: #b42335;
+  max-height: 200px;
+  overflow: auto;
+}
+.ndr-table th:nth-child(2) {
+  width: 12%;
+}
+.ndr-table th:nth-child(3) {
+  width: 12%;
+}
+.ndr-table th:nth-child(5) {
+  width: 12%;
+}
+.ndr-table th:nth-child(6) {
+  width: 13%;
+}
+.ndr-table th:nth-child(7) {
+  width: 11%;
+}
+.ndr-table th:nth-child(8) {
+  width: 9%;
+}
+.ndr-table th:nth-child(9) {
+  width: 10%;
+}
+@media (max-width: 767px) {
+  .ndr-header {
+    margin-bottom: 16px;
+  }
+  .ndr-filters > label {
+    flex-basis: 40%;
+  }
+  .ndr-filters .ant-picker {
+    max-width: none;
+    width: 100%;
+  }
+  .ndr-selection {
+    gap: 8px;
+    padding: 10px;
+  }
+  .ndr-selection strong {
+    width: 100%;
+  }
+  .ndr-filters .ndr-date {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .ndr-footer .ant-pagination {
+    flex-wrap: wrap;
+  }
+  .ndr-table {
+    min-width: 1100px;
+  }
+}

@@ -1,0 +1,157 @@
+import axios, { type InternalAxiosRequestConfig } from "axios";
+
+export const PRODUCTION_API_BASE_URL = "/api";
+
+export function getApiBaseUrl(): string {
+  if (import.meta.env.DEV) return "/api";
+  return (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, "") || PRODUCTION_API_BASE_URL;
+}
+
+export function toApiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const withoutApiPrefix = path.replace(/^\/?api(?=\/)/, "");
+  const normalizedPath = withoutApiPrefix.startsWith("/") ? withoutApiPrefix : `/${withoutApiPrefix}`;
+  return `${getApiBaseUrl()}${normalizedPath}`;
+}
+
+// ── In-memory access token ──
+// Stored in a module-level variable so it's never written to localStorage/sessionStorage.
+// It is cleared on page refresh, which triggers a silent re-auth via the httpOnly refresh cookie.
+
+let accessToken: string | null = null;
+
+export function setAccessToken(token: string | null): void {
+  accessToken = token;
+}
+
+export function getAccessToken(): string | null {
+  return accessToken;
+}
+
+// ── Session expiry callback ──
+// Called when the refresh token itself is expired/invalid and the user must re-login.
+// AuthContext registers a listener to clear the query cache → ProtectedRoute redirects.
+
+type SessionExpiredListener = () => void;
+let onSessionExpired: SessionExpiredListener | null = null;
+
+export function setOnSessionExpired(listener: SessionExpiredListener | null): void {
+  onSessionExpired = listener;
+}
+
+// ── Axios instance ──
+
+export const api = axios.create({
+  baseURL: getApiBaseUrl(),
+  timeout: 60_000,
+  headers: { "Content-Type": "application/json" },
+  withCredentials: true, // required for the httpOnly refresh cookie to be sent
+});
+
+// ── Request interceptor — attach Bearer token ──
+
+api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const token = getAccessToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// ── Response interceptor — silent token refresh on 401 ──
+
+// Tracks whether a refresh is already in-flight so concurrent 401s share one refresh call
+let isRefreshing = false;
+type RefreshSubscriber = { resolve: (token: string) => void; reject: (err: Error) => void };
+let refreshQueue: RefreshSubscriber[] = [];
+
+function drainQueue(token: string): void {
+  refreshQueue.forEach(({ resolve }) => resolve(token));
+  refreshQueue = [];
+}
+
+function rejectQueue(err: Error): void {
+  refreshQueue.forEach(({ reject }) => reject(err));
+  refreshQueue = [];
+}
+
+/**
+ * Exchanges the httpOnly refresh cookie for a new access token.
+ *
+ * Single-flight: concurrent callers share one /auth/refresh request. That is not
+ * just an optimisation — refresh tokens rotate on every use, so two parallel
+ * refreshes would invalidate each other and log the user out. Anything that
+ * needs a fresh token (the HTTP interceptor, the socket) must come through here.
+ */
+export function refreshAccessToken(): Promise<string> {
+  if (isRefreshing) {
+    return new Promise<string>((resolve, reject) => {
+      refreshQueue.push({ resolve, reject });
+    });
+  }
+
+  isRefreshing = true;
+
+  return api
+    .post<{ accessToken: string }>("/auth/refresh")
+    .then(({ data }) => {
+      setAccessToken(data.accessToken);
+      drainQueue(data.accessToken);
+      return data.accessToken;
+    })
+    .catch((refreshErr) => {
+      setAccessToken(null);
+      rejectQueue(refreshErr as Error);
+      // Don't nuke session immediately — let TanStack refetch /me to confirm
+      // This avoids permanent logout from transient network blips
+      onSessionExpired?.();
+      throw refreshErr;
+    })
+    .finally(() => {
+      isRefreshing = false;
+    });
+}
+
+api.interceptors.response.use(
+  (res) => res,
+  async (err) => {
+    const originalRequest = err.config as InternalAxiosRequestConfig & { _retry?: boolean };
+
+    const is401 = err.response?.status === 401;
+    const isRefreshEndpoint = originalRequest.url?.includes("/auth/refresh");
+    const hadToken = !!originalRequest.headers.Authorization;
+
+    // Only refresh if the request had a token (expired token scenario).
+    // Skip for login/public endpoints where 401 means bad credentials.
+    if (is401 && hadToken && !originalRequest._retry && !isRefreshEndpoint) {
+      originalRequest._retry = true;
+      const newToken = await refreshAccessToken();
+      originalRequest.headers.Authorization = `Bearer ${newToken}`;
+      return api(originalRequest);
+    }
+
+    // express-validator returns { errors: [{ msg, path, ... }] } on 400s.
+    // Surface those messages instead of axios's generic "Request failed with status code N".
+    const validationErrors = err.response?.data?.errors;
+    const validationMessage =
+      Array.isArray(validationErrors) && validationErrors.length > 0
+        ? validationErrors.map((e: { msg?: string }) => e?.msg).filter(Boolean).join(", ")
+        : null;
+
+    const message =
+      validationMessage ??
+      err.response?.data?.error ??
+      err.response?.data?.message ??
+      err.message ??
+      "Something went wrong";
+    const error = new Error(message);
+    // Preserve HTTP status so callers can distinguish 4xx from 5xx
+    (error as any).status = err.response?.status;
+    // Expose raw validation errors so bulk flows can map them per-row
+    // (e.g. path "orders[2].buyerName" → row index 2).
+    if (Array.isArray(validationErrors)) {
+      (error as any).validationErrors = validationErrors;
+    }
+    return Promise.reject(error);
+  },
+);
