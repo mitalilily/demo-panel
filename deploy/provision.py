@@ -46,6 +46,8 @@ env = {
     "EMAIL_FROM": "support@demo-panel.local", "SUPPORT_EMAIL": "support@demo-panel.local",
     "TRACKING_BASE_URL": "https://demo-panel-seller.72.60.96.97.sslip.io/track",
     "PUPPETEER_CACHE_DIR": "/opt/demo-panel/.cache/puppeteer",
+    "XDG_CONFIG_HOME": "/opt/demo-panel/.cache/chrome-config",
+    "XDG_CACHE_HOME": "/opt/demo-panel/.cache",
     "S3_BUCKET": "demo-panel-documents",
     "STORAGE_DRIVER": "local", "LOCAL_STORAGE_DIR": "/opt/demo-panel/data/uploads",
 }

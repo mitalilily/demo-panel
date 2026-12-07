@@ -78,3 +78,5 @@ The initial deployment supports password login and local persistent document sto
 Enable seller OTP UI with VITE_OTP_ENABLED=true only after email delivery is configured, then rebuild. Without email configuration, OTP and password recovery return an explicit unavailable message. Automated courier jobs remain disabled with RUN_CRONS=false until integrations are ready.
 
 The brand logo comes from the user-selected SearchCraft Digital website. The UI uses its teal and orange with neutral white and gray surfaces.
+
+PDF labels use the official Puppeteer-pinned Chrome in the project cache. The private XDG cache/config paths allow rendering under the dedicated service user. Run deploy/pdf-smoke-test.mjs from the server directory after installation to verify label output.
