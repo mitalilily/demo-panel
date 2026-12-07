@@ -11,7 +11,7 @@ async function request(origin, route, { method = "GET", body, token, cookie, exp
   const data = await response.json();
   assert.equal(response.status, expected, route + ": " + JSON.stringify(data).slice(0, 250));
   passed++;
-  return { data, cookie: response.headers.getSetCookie().map(value => value.split(";")[0]).join("; ") };
+  return { data, setCookies: response.headers.getSetCookie(), cookie: response.headers.getSetCookie().map(value => value.split(";")[0]).join("; ") };
 }
 for (const origin of [seller, admin, new URL(process.env.API_PUBLIC_URL || "http://127.0.0.1:5113/api").origin]) await request(origin, "/health");
 for (const origin of [seller, admin]) {
@@ -20,8 +20,15 @@ for (const origin of [seller, admin]) {
   assert.match(await response.text(), /Demo Panel/); passed++;
   assert.equal((await fetch(origin + "/.env")).status, 404); passed++;
 }
+for (const origin of [seller, admin]) {
+  const response = await fetch(origin + "/api/health", { headers: { Origin: origin } });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), origin);
+  assert.equal(response.headers.get("access-control-allow-credentials"), "true"); passed++;
+}
 await request(seller, "/orders", { expected: 401 });
 const s = await request(seller, "/auth/login", { method: "POST", body: { identifier: process.env.DEMO_SELLER_EMAIL, password: process.env.DEMO_SELLER_PASSWORD } });
+if (seller.startsWith("https:")) { assert.ok(s.setCookies.every(value => /;\s*Secure/i.test(value))); passed++; }
 assert.ok(s.data.accessToken); assert.ok(s.cookie.includes("demo_panel_rt=")); passed++;
 assert.match(s.data.user.merchantId, /^DP-MER-/); passed++;
 for (const route of ["/auth/me", "/dashboard/home", "/dashboard/summary", "/orders", "/wallet/balance", "/pickup-addresses", "/profile", "/label-settings", "/notifications", "/support-tickets"])
@@ -32,6 +39,7 @@ assert.ok(sr.data.accessToken); passed++;
 await request(seller, "/auth/refresh", { method: "POST", cookie: s.cookie, expected: 401 });
 await request(admin, "/admin/auth/login", { method: "POST", body: { email: process.env.DEMO_SELLER_EMAIL, password: process.env.DEMO_SELLER_PASSWORD }, expected: 403 });
 const a = await request(admin, "/admin/auth/login", { method: "POST", body: { email: process.env.BOOTSTRAP_ADMIN_EMAIL, password: process.env.BOOTSTRAP_ADMIN_PASSWORD } });
+if (admin.startsWith("https:")) { assert.ok(a.setCookies.every(value => /;\s*Secure/i.test(value))); passed++; }
 assert.equal(a.data.user.role, "superadmin"); assert.ok(a.cookie.includes("demo_panel_admin_rt=")); passed++;
 for (const route of ["/admin/auth/me", "/admin/dashboard", "/admin/orders", "/admin/users", "/admin/plans", "/admin/service-providers", "/admin/couriers", "/admin/locations", "/admin/wallets"])
   await request(admin, route, { token: a.data.accessToken });

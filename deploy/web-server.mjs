@@ -17,7 +17,7 @@ const server = http.createServer(async (req, res) => {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   if (/^\/(api(?:\/|$)|socket\.io(?:\/|$))/.test(req.url || "")) {
     const upstream = http.request({ hostname: "127.0.0.1", port: apiPort, path: req.url, method: req.method,
-      headers: { ...req.headers, "x-forwarded-for": req.socket.remoteAddress, "x-forwarded-proto": req.headers["x-forwarded-proto"] || "http" } }, response => {
+      headers: { ...req.headers, "x-forwarded-for": req.headers["x-forwarded-for"] || req.socket.remoteAddress, "x-forwarded-proto": req.headers["x-forwarded-proto"] || "http" } }, response => {
       res.writeHead(response.statusCode || 502, response.headers); response.pipe(res);
     });
     upstream.on("error", () => { if (!res.headersSent) res.writeHead(502); res.end("API temporarily unavailable"); });
