@@ -460,7 +460,7 @@ export default function ExpenseFormPage() {
                   )}
                 />
               </Field>
-              <Field label="Supply type" hint="Same state as DemoPanel → CGST + SGST; other state → IGST">
+              <Field label="Supply type" hint="Same state as SearchCraft → CGST + SGST; other state → IGST">
                 <Controller
                   control={control}
                   name="gstType"
@@ -608,7 +608,7 @@ export default function ExpenseFormPage() {
               type="info"
               showIcon
               message="Why this matters"
-              description="Only operating expenses reduce this month's profit. Laptops, deposits and prepaid bills sit on the balance sheet, so classifying them as expenses would understate DemoPanel's net profit."
+              description="Only operating expenses reduce this month's profit. Laptops, deposits and prepaid bills sit on the balance sheet, so classifying them as expenses would understate SearchCraft's net profit."
             />
           </div>
         )}

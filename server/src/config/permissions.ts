@@ -39,6 +39,10 @@ export type PermissionGroup =
   | "Reconciliation";
 
 export const PERMISSIONS = {
+  OPERATION_MANAGE: "operation.manage",
+  ORDER_BOOK: "order.book",
+  WEBHOOK_MANAGE: "webhook.manage",
+  INTERNATIONAL_MANAGE: "international.manage",
   // Orders
   ORDER_UPDATE_STATUS: "order.update_status",
   ORDER_CANCEL: "order.cancel",
@@ -126,6 +130,10 @@ export const PERMISSIONS = {
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
 export const PERMISSION_CATALOGUE: PermissionDef[] = [
+  { key: PERMISSIONS.OPERATION_MANAGE, group: "Orders", label: "Manage operations", description: "Manage recipients, warehouses, pickup requests and enquiries." },
+  { key: PERMISSIONS.ORDER_BOOK, group: "Orders", label: "Book seller shipments", description: "Save drafts, check seller rates and book shipments from seller wallets.", sensitive: true },
+  { key: PERMISSIONS.WEBHOOK_MANAGE, group: "Orders", label: "Manage webhook delivery", description: "Pause endpoints and redeliver failed events.", sensitive: true },
+  { key: PERMISSIONS.INTERNATIONAL_MANAGE, group: "KYC", label: "Manage international accounts", description: "Review international profiles, assign carriers and maintain seller rates.", sensitive: true },
   // Orders
   {
     key: PERMISSIONS.ORDER_UPDATE_STATUS,

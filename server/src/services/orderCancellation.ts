@@ -73,6 +73,7 @@ export async function cancelOrder(
     ],
   });
   if (!order) throw new CancellationError(404, "Order not found");
+  if (order.isDemoData) throw new CancellationError(409, "Sample shipments cannot send live courier cancellation requests.");
 
   if (order.cancellationStatus === "pending") {
     throw new CancellationError(409, "Cancellation is already pending with the courier");
@@ -125,11 +126,11 @@ export async function cancelOrder(
   let providerResult: { success: boolean; error?: string; pending?: boolean; message?: string };
 
   if (!provider) {
-    // If the courier provider is not integrated in DemoPanel (e.g. Amazon Logistics for Shopify orders, or unassigned courier),
-    // skip the courier cancellation API call and proceed to cancel locally in DemoPanel and in Shopify.
+    // If the courier provider is not integrated in SearchCraft (e.g. Amazon Logistics for Shopify orders, or unassigned courier),
+    // skip the courier cancellation API call and proceed to cancel locally in SearchCraft and in Shopify.
     if (order.channel === "shopify" || !order.serviceProvider || order.serviceProvider.toLowerCase() === "unassigned") {
       logger.warn(
-        `${TAG} Courier provider "${order.serviceProvider}" is not integrated in DemoPanel. Skipping courier cancellation and proceeding with local/Shopify cancellation (orderId=${order.orderId}, AWB=${order.awb}, channel=${order.channel}).`
+        `${TAG} Courier provider "${order.serviceProvider}" is not integrated in SearchCraft. Skipping courier cancellation and proceeding with local/Shopify cancellation (orderId=${order.orderId}, AWB=${order.awb}, channel=${order.channel}).`
       );
       providerResult = {
         success: true,

@@ -40,22 +40,22 @@ function calculateChargeableWeight(weightG: number, length: number, breadth: num
 }
 
 /**
- * True when DemoPanel booked the shipment (createOrder sets the AWB and the charged rate).
- * Orders fulfilled outside DemoPanel come in with a zero rate, even when they carry an AWB.
+ * True when SearchCraft booked the shipment (createOrder sets the AWB and the charged rate).
+ * Orders fulfilled outside SearchCraft come in with a zero rate, even when they carry an AWB.
  */
-function isBookedByDemoPanel(order: IOrder): boolean {
+function isBookedBySearchCraft(order: IOrder): boolean {
   return !!order.awb && (order.rate?.totalCharge ?? 0) > 0;
 }
 
 /**
- * Applies a cancellation that came from Shopify. A shipment DemoPanel booked goes through
+ * Applies a cancellation that came from Shopify. A shipment SearchCraft booked goes through
  * cancelOrder() so the courier is cancelled and the wallet refunded; any other order is
  * only marked cancelled here. Returns the latest copy of the order.
  */
 async function applyShopifyCancellation(order: IOrder, userId: string, reason: string): Promise<IOrder> {
   if (order.status === "cancelled") return order;
 
-  if (!isBookedByDemoPanel(order)) {
+  if (!isBookedBySearchCraft(order)) {
     order.status = "cancelled";
     order.cancelledAt = new Date();
     order.cancellationReason = reason;
@@ -140,7 +140,7 @@ export async function requireShopifyStoreAuth(req: ShopifyAppRequest, res: Respo
       logger.warn(`${TAG} Store authentication failed for invalid token='${rawToken || "none"}' (path=${req.path})`);
       res.status(401).json({
         success: false,
-        error: "Invalid or unrecognized DemoPanel storeToken. Please check your token in DemoPanel settings.",
+        error: "Invalid or unrecognized SearchCraft storeToken. Please check your token in SearchCraft settings.",
       });
       return;
     }
@@ -178,7 +178,7 @@ export async function handleShopifyVerifyToken(req: Request, res: Response) {
   });
 
   if (!store) {
-    throw new AppError(404, "Invalid DemoPanel storeToken");
+    throw new AppError(404, "Invalid SearchCraft storeToken");
   }
 
   if (rawShop) {
@@ -197,7 +197,7 @@ export async function handleShopifyVerifyToken(req: Request, res: Response) {
 
   res.json({
     success: true,
-    message: "DemoPanel integration active",
+    message: "SearchCraft integration active",
     shopDomain: store.shopDomain,
     storeName: store.storeName || (store.shopDomain ? store.shopDomain.split(".")[0] : "Shopify Store"),
   });
@@ -205,7 +205,7 @@ export async function handleShopifyVerifyToken(req: Request, res: Response) {
 
 /**
  * POST /api/v1/shopify-app/orders
- * Creates or synchronizes an order from the Shopify App into DemoPanel.
+ * Creates or synchronizes an order from the Shopify App into SearchCraft.
  * Supports both flat payloads and nested Shopify payloads (customer, shipping_address, package).
  */
 export async function handleShopifyCreateOrder(req: ShopifyAppRequest, res: Response) {
@@ -286,22 +286,22 @@ export async function handleShopifyCreateOrder(req: ShopifyAppRequest, res: Resp
     logger.info(`${TAG} Order '${clientOrderId}' already exists for user ${userId}. Updated Shopify status.`);
     return res.status(200).json({
       success: true,
-      message: "Order already synced in DemoPanel (status updated)",
+      message: "Order already synced in SearchCraft (status updated)",
       order: syncedOrder,
       isExisting: true,
     });
   }
 
-  // ── 2. Skip orders already fulfilled outside DemoPanel ──
+  // ── 2. Skip orders already fulfilled outside SearchCraft ──
   // If the order arrives already fulfilled it was booked by another platform (e.g. Add2Ship).
-  // Creating it in DemoPanel would surface it as a pending shipment — skip it instead.
+  // Creating it in SearchCraft would surface it as a pending shipment — skip it instead.
   const incomingFulfillmentStatus = (body.fulfillmentStatus || body.fulfillment_status || "").toString().toLowerCase();
   const incomingChannelStatus = (body.channelOrderStatus || "").toString().toLowerCase();
   if (incomingFulfillmentStatus === "fulfilled" || incomingChannelStatus === "fulfilled") {
-    logger.info(`${TAG} Order '${clientOrderId}' skipped — already fulfilled outside DemoPanel`);
+    logger.info(`${TAG} Order '${clientOrderId}' skipped — already fulfilled outside SearchCraft`);
     return res.status(200).json({
       success: true,
-      message: "Order skipped — already fulfilled outside DemoPanel",
+      message: "Order skipped — already fulfilled outside SearchCraft",
       skipped: true,
     });
   }
@@ -410,10 +410,10 @@ export async function handleShopifyCreateOrder(req: ShopifyAppRequest, res: Resp
   }
 
   if (!pickupAddressId) {
-    throw new AppError(400, "No active pickup address found. Please add a pickup address in DemoPanel under Manage Pickup Addresses before syncing orders.");
+    throw new AppError(400, "No active pickup address found. Please add a pickup address in SearchCraft under Manage Pickup Addresses before syncing orders.");
   }
 
-  // ── 6. Generate DemoPanel Order ID ──
+  // ── 6. Generate SearchCraft Order ID ──
   const orderDate = body.orderDate || new Date().toISOString().slice(0, 10);
   const orderId = await generateOrderId(new Date(`${orderDate}T00:00:00`));
 
@@ -445,7 +445,7 @@ export async function handleShopifyCreateOrder(req: ShopifyAppRequest, res: Resp
     fulfillmentStatus: body.fulfillmentStatus || (channelOrderStatus.toLowerCase() === "fulfilled" ? "fulfilled" : "unfulfilled"),
     customerNotes: body.customerNotes || body.note,
 
-    // Courier details (pending until seller ships in DemoPanel or fulfilled externally)
+    // Courier details (pending until seller ships in SearchCraft or fulfilled externally)
     awb: body.awb || body.trackingNumber || undefined,
     courierId: body.courierId || undefined,
     serviceProvider: body.serviceProvider || body.courierName || "unassigned",
@@ -494,7 +494,7 @@ export async function handleShopifyCreateOrder(req: ShopifyAppRequest, res: Resp
 
   res.status(201).json({
     success: true,
-    message: "Shopify order created successfully in DemoPanel",
+    message: "Shopify order created successfully in SearchCraft",
     order: newOrder,
   });
 }
@@ -535,7 +535,7 @@ export async function handleShopifyUpdateOrder(req: ShopifyAppRequest, res: Resp
   });
 
   if (!order) {
-    throw new AppError(404, `Order '${orderRef}' not found for this store in DemoPanel`);
+    throw new AppError(404, `Order '${orderRef}' not found for this store in SearchCraft`);
   }
 
   // Update Shopify-specific statuses
@@ -549,7 +549,7 @@ export async function handleShopifyUpdateOrder(req: ShopifyAppRequest, res: Resp
     order.fulfillmentStatus = body.fulfillmentStatus || body.fulfillment_status;
   }
 
-  // If status is cancelled, reflect cancellation in DemoPanel
+  // If status is cancelled, reflect cancellation in SearchCraft
   const isCancelled =
     body.channelOrderStatus?.toLowerCase() === "cancelled" ||
     body.status === "cancelled" ||
@@ -559,7 +559,7 @@ export async function handleShopifyUpdateOrder(req: ShopifyAppRequest, res: Resp
     const cancelledOrder = await applyShopifyCancellation(order, userId, body.cancelReason || "Cancelled in Shopify");
     return res.json({
       success: true,
-      message: "Order updated successfully in DemoPanel",
+      message: "Order updated successfully in SearchCraft",
       order: cancelledOrder,
     });
   }
@@ -569,20 +569,20 @@ export async function handleShopifyUpdateOrder(req: ShopifyAppRequest, res: Resp
     body.fulfillmentStatus === "fulfilled" ||
     body.channelOrderStatus?.toLowerCase() === "fulfilled";
 
-  if (isFulfilled && isBookedByDemoPanel(order)) {
-    // Echo of the fulfillment DemoPanel sent after booking; the courier flow already owns this order's status.
-    logger.debug(`${TAG} Order '${order.orderId}' fulfilled in Shopify by DemoPanel booking — status left as '${order.status}'`);
+  if (isFulfilled && isBookedBySearchCraft(order)) {
+    // Echo of the fulfillment SearchCraft sent after booking; the courier flow already owns this order's status.
+    logger.debug(`${TAG} Order '${order.orderId}' fulfilled in Shopify by SearchCraft booking — status left as '${order.status}'`);
   } else if (isFulfilled) {
-    // Order was fulfilled by another platform (e.g. Add2Ship). If it hasn't been processed by DemoPanel
+    // Order was fulfilled by another platform (e.g. Add2Ship). If it hasn't been processed by SearchCraft
     // (status "created" means never booked here), soft-delete it so it doesn't appear as a pending shipment.
     if (order.status === "created") {
       order.isDeleted = true;
       order.deletedAt = new Date();
       await order.save();
-      logger.info(`${TAG} Order '${order.orderId}' fulfilled externally — soft-deleted from DemoPanel`);
+      logger.info(`${TAG} Order '${order.orderId}' fulfilled externally — soft-deleted from SearchCraft`);
       return res.json({
         success: true,
-        message: "Order fulfilled externally and removed from DemoPanel",
+        message: "Order fulfilled externally and removed from SearchCraft",
       });
     }
     // For any other status the order has already been partially processed here; just log and leave it.
@@ -626,7 +626,7 @@ export async function handleShopifyUpdateOrder(req: ShopifyAppRequest, res: Resp
 
   res.json({
     success: true,
-    message: "Order updated successfully in DemoPanel",
+    message: "Order updated successfully in SearchCraft",
     order,
   });
 }
@@ -662,7 +662,7 @@ export async function handleShopifyShipmentEvent(req: ShopifyAppRequest, res: Re
   });
 
   if (!order) {
-    throw new AppError(404, `Order '${orderRef}' not found for this store in DemoPanel`);
+    throw new AppError(404, `Order '${orderRef}' not found for this store in SearchCraft`);
   }
 
   if (status) {

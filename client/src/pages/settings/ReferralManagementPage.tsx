@@ -359,7 +359,7 @@ export function ReferralManagementPage() {
       <div>
         <h2 className="text-xl font-bold text-foreground">Referral Management</h2>
         <p className="text-sm text-muted mt-1">
-          Generate your unique referral code and share it with people you want to bring into the DemoPanel Affiliate Partner Program.
+          Generate your unique referral code and share it with people you want to bring into the SearchCraft Affiliate Partner Program.
         </p>
       </div>
 

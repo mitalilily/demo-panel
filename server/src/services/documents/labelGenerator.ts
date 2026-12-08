@@ -3,6 +3,7 @@ import path from "node:path";
 import type { IOrder } from "../../models/Order.js";
 import { PickupAddress } from "../../models/PickupAddress.js";
 import { LabelSettings } from "../../models/LabelSettings.js";
+import { OperationalSetting } from "../../models/AdminOperations.js";
 import { Courier } from "../../models/Courier.js";
 import { downloadDocument } from "../storage.js";
 import logger from "../../config/logger.js";
@@ -35,8 +36,9 @@ export async function generateBulkLabels(orders: IOrder[]): Promise<Buffer> {
   if (orders.some(order => !order.awb)) throw new Error("A booked waybill is required to generate labels");
   if (orders.some(order => String(order.userId) !== String(orders[0].userId))) throw new Error("Labels must belong to one seller");
 
-  const settings = await LabelSettings.findOne({ userId: orders[0].userId }).lean()
-    ?? new LabelSettings({ userId: orders[0].userId }).toObject();
+  const sellerSettings = await LabelSettings.findOne({ userId: orders[0].userId }).lean();
+  const globalSettings = await OperationalSetting.findOne({ kind: "labels" }).lean();
+  const settings = sellerSettings ?? { ...new LabelSettings({ userId: orders[0].userId }).toObject(), ...globalSettings?.value };
   const pickupIds = [...new Set(orders.map(order => String(order.pickupAddressId)))];
   const pickups = await PickupAddress.find({ _id: { $in: pickupIds }, userId: orders[0].userId }).lean();
   const byId = new Map(pickups.map(pickup => [String(pickup._id), pickup]));

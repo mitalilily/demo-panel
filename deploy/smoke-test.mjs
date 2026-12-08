@@ -26,7 +26,7 @@ for (const origin of [seller, admin, new URL(process.env.API_PUBLIC_URL || "http
 for (const origin of [seller, admin]) {
   const response = await fetch(origin + "/login");
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /Demo Panel/); passed++;
+  assert.match(await response.text(), /SearchCraft/); passed++;
   assert.equal((await fetch(origin + "/.env")).status, 404); passed++;
 }
 for (const origin of [seller, admin]) {

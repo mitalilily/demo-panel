@@ -124,7 +124,7 @@ export default function ProviderCredentialsExpanded({ provider }: Props) {
             <div>
               <Text strong className="text-sm !text-foreground">Webhook Registration</Text>
               <Text className="text-muted block text-xs leading-tight">
-                Register DemoPanel as a webhook receiver on this Ekart account for real-time tracking updates
+                Register SearchCraft as a webhook receiver on this Ekart account for real-time tracking updates
               </Text>
             </div>
           </div>

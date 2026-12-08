@@ -10,7 +10,7 @@ async function main() {
   const local = process.env.STORAGE_DRIVER === "local";
   if (!local && !isStorageConfigured()) throw new Error("Storage is not configured.");
   const key = "smoke-tests/demo-panel-storage-" + Date.now() + ".txt";
-  const body = Buffer.from("Demo Panel storage verification " + new Date().toISOString());
+  const body = Buffer.from("SearchCraft storage verification " + new Date().toISOString());
   await uploadDocument(key, body, "text/plain");
   try {
     const downloaded = await downloadDocument(key);

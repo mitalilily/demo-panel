@@ -12,7 +12,7 @@ export interface ICourierNoteFile {
 }
 
 /**
- * A credit or debit note a courier company sends DemoPanel, kept as a record
+ * A credit or debit note a courier company sends SearchCraft, kept as a record
  * with the courier's own file. Credit = courier reduces what we owe; debit =
  * courier adds charges.
  */

@@ -308,7 +308,7 @@ export default function CourierPriorityPage() {
           <div>
             <h1 className="text-lg font-bold text-foreground">Courier Priority</h1>
             <p className="text-xs text-muted mt-0.5">
-              Choose which courier partners you use and how DemoPanel auto-selects them for normal and bulk orders
+              Choose which courier partners you use and how SearchCraft auto-selects them for normal and bulk orders
             </p>
           </div>
         </div>

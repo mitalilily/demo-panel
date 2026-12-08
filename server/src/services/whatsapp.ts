@@ -1,4 +1,5 @@
 import logger from "../config/logger.js";
+import { readSetting, decryptSettingSecret } from "./operationalSettings.js";
 
 /**
  * WhatsApp adapter — Meta Cloud API (free tier: 1,000 conversations/month).
@@ -23,6 +24,7 @@ export interface WhatsAppMessage {
   /** Optional template name for outside-24h messages. */
   templateName?: string;
   templateParams?: string[];
+  language?: string;
 }
 
 function normalizePhone(phone: string): string {
@@ -32,8 +34,10 @@ function normalizePhone(phone: string): string {
 }
 
 export async function sendWhatsApp(msg: WhatsAppMessage): Promise<boolean> {
-  const token = process.env.META_WHATSAPP_TOKEN;
-  const phoneId = process.env.META_WHATSAPP_PHONE_ID;
+  const configured = await readSetting("whatsapp", true);
+  if (configured.revision && !configured.value.enabled) return false;
+  const token = configured.value.encryptedToken ? decryptSettingSecret(configured.value.encryptedToken) : process.env.META_WHATSAPP_TOKEN;
+  const phoneId = configured.value.phoneNumberId || process.env.META_WHATSAPP_PHONE_ID;
 
   if (!token || !phoneId) {
     logger.warn(`${TAG} META_WHATSAPP_TOKEN/PHONE_ID not set — skipping send to ${msg.to}`);
@@ -49,7 +53,7 @@ export async function sendWhatsApp(msg: WhatsAppMessage): Promise<boolean> {
         type: "template",
         template: {
           name: msg.templateName,
-          language: { code: "en" },
+          language: { code: msg.language || "en" },
           components: msg.templateParams?.length
             ? [
                 {
@@ -68,7 +72,8 @@ export async function sendWhatsApp(msg: WhatsAppMessage): Promise<boolean> {
       };
 
   try {
-    const res = await fetch(`${API_BASE}/${phoneId}/messages`, {
+    const apiBase = configured.value.apiVersion ? `https://graph.facebook.com/${configured.value.apiVersion}` : API_BASE;
+    const res = await fetch(`${apiBase}/${phoneId}/messages`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

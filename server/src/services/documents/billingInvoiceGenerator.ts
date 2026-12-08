@@ -79,8 +79,8 @@ let PLATFORM_TERMS: string[] = [];
 
 // Loaded per render rather than at import: .env is read after this module is imported.
 function loadPlatformDetails(): void {
-  PLATFORM_LEGAL_NAME = process.env.INVOICE_PLATFORM_LEGAL_NAME || "Demo Panel";
-  PLATFORM_DISPLAY_NAME = process.env.INVOICE_PLATFORM_DISPLAY_NAME || "Demo Panel";
+  PLATFORM_LEGAL_NAME = process.env.INVOICE_PLATFORM_LEGAL_NAME || "SearchCraft";
+  PLATFORM_DISPLAY_NAME = process.env.INVOICE_PLATFORM_DISPLAY_NAME || "SearchCraft";
   PLATFORM_ADDRESS = process.env.INVOICE_PLATFORM_ADDRESS || "India";
   PLATFORM_GSTIN = process.env.INVOICE_PLATFORM_GSTIN || "";
   PLATFORM_PAN = process.env.INVOICE_PLATFORM_PAN || "";

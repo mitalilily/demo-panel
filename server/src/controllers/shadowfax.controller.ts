@@ -86,7 +86,7 @@ export async function handleShadowfaxUpdateReverseQc(req: Request, res: Response
 export async function handleShadowfaxCancelOrder(req: Request, res: Response) {
   const result = await provider.cancelShadowfaxOrder({
     requestId: String(req.body.request_id || req.body.requestId || ""),
-    cancelRemarks: String(req.body.cancel_remarks || req.body.cancelRemarks || "Cancelled from DemoPanel"),
+    cancelRemarks: String(req.body.cancel_remarks || req.body.cancelRemarks || "Cancelled from SearchCraft"),
   });
   res.json(result);
 }

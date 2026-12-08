@@ -2,7 +2,7 @@ import mongoose, { Schema, type Document } from "mongoose";
 
 export enum CodRemittanceStatus {
   PENDING = "pending",
-  /** Credited to the seller's DemoPanel wallet. */
+  /** Credited to the seller's SearchCraft wallet. */
   CREDITED = "credited",
   /** Paid to the seller directly by bank transfer — never touches the wallet. */
   SETTLED_BANK = "settled_bank",

@@ -15,7 +15,11 @@ export interface IWebhookDelivery extends Document {
   /** Number of delivery attempts so far */
   attempts: number;
   /** Final delivery status */
-  status: "pending" | "success" | "failed";
+  status: "pending" | "delivering" | "success" | "failed";
+  leaseId?: string;
+  leaseUntil?: Date;
+  redeliveryOf?: mongoose.Types.ObjectId;
+  attemptHistory: Array<{ attempt: number; at: Date; durationMs: number; status?: number; error?: string }>;
   /** When the next retry should happen (null if no retry needed) */
   nextRetryAt?: Date;
   error?: string;
@@ -62,11 +66,15 @@ const webhookDeliverySchema = new Schema<IWebhookDelivery>(
     },
     status: {
       type: String,
-      enum: ["pending", "success", "failed"],
+      enum: ["pending", "delivering", "success", "failed"],
       default: "pending",
     },
     nextRetryAt: Date,
     error: String,
+    leaseId: String,
+    leaseUntil: Date,
+    redeliveryOf: { type: Schema.Types.ObjectId, ref: "WebhookDelivery" },
+    attemptHistory: [{ _id: false, attempt: Number, at: Date, durationMs: Number, status: Number, error: String }],
   },
   { timestamps: true },
 );
@@ -74,6 +82,7 @@ const webhookDeliverySchema = new Schema<IWebhookDelivery>(
 webhookDeliverySchema.index({ webhookId: 1, createdAt: -1 });
 webhookDeliverySchema.index({ userId: 1, createdAt: -1 });
 webhookDeliverySchema.index({ status: 1, nextRetryAt: 1 });
+webhookDeliverySchema.index({ redeliveryOf: 1 }, { unique: true, partialFilterExpression: { redeliveryOf: { $type: "objectId" } } });
 
 export const WebhookDelivery = mongoose.model<IWebhookDelivery>(
   "WebhookDelivery",

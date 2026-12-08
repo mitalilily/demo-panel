@@ -141,7 +141,7 @@ export class FshipProvider extends BaseProvider {
     const meta = params.metaData || {};
     return {
       warehouseId: asNumber(meta.fshipWarehouseId || meta.pickAddressId || meta.pick_Address_ID, 0),
-      warehouseName: asString(meta.warehouseName || meta.pickupLocationName || address.contactName || "DemoPanel Warehouse"),
+      warehouseName: asString(meta.warehouseName || meta.pickupLocationName || address.contactName || "SearchCraft Warehouse"),
       contactName: address.contactName,
       addressLine1: address.addressLine1,
       addressLine2: address.addressLine2 || "",

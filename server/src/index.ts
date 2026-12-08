@@ -107,6 +107,10 @@ app.use("/api", routes);
 // ── Start ──
 async function start() {
   const database = await connectDB();
+  const { loadStatusOverrides } = await import("./services/operationalSettings.js");
+  await loadStatusOverrides();
+  const { startWebhookWorker } = await import("./services/webhookQueue.js");
+  startWebhookWorker();
   await seedAdminUser();
   await seedAdminRolePresets();
   await seedPlans();
@@ -132,7 +136,7 @@ async function start() {
     if (resumed.labels > 0) {
       entries.push(["Resumed labels", `${resumed.labels} batch(es)`]);
     }
-    logStartupSummary("DemoPanel API", entries);
+    logStartupSummary("SearchCraft API", entries);
   });
 }
 

@@ -111,6 +111,7 @@ export async function takeNdrAction(params: {
 }): Promise<void> {
   const order = await Order.findOne({ _id: params.orderId, ...(params.userId ? { userId: params.userId } : {}) });
   if (!order) throw new NdrError(404, "Order not found");
+  if (order.isDemoData) throw new NdrError(409, "Sample shipments cannot send live courier NDR requests.");
   if (order.status !== "ndr") {
     throw new NdrError(400, `Cannot take NDR action on order in "${order.status}" status`);
   }

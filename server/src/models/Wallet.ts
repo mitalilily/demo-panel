@@ -5,6 +5,7 @@ export interface IWallet extends Document {
   userId: mongoose.Types.ObjectId;
   balance: number;
   currency: string;
+  appliedRechargeIds: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,6 +27,7 @@ const walletSchema = new Schema<IWallet>(
       default: "INR",
       maxlength: 3,
     },
+    appliedRechargeIds: { type: [String], default: [], select: false },
   },
   { timestamps: true },
 );

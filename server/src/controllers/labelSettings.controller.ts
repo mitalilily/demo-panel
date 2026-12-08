@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { LabelSettings } from "../models/LabelSettings.js";
+import { OperationalSetting } from "../models/AdminOperations.js";
 import { Order } from "../models/Order.js";
 import { uploadDocument } from "../services/storage.js";
 import logger from "../config/logger.js";
@@ -35,7 +36,8 @@ export async function handleGetLabelSettings(req: Request, res: Response) {
   let settings = await LabelSettings.findOne({ userId: req.userId! }).lean();
 
   if (!settings) {
-    settings = await LabelSettings.create({ userId: req.userId! });
+    const defaults = await OperationalSetting.findOne({ kind: "labels" }).lean();
+    settings = await LabelSettings.create({ ...defaults?.value, userId: req.userId! });
     settings = settings.toObject();
   }
 

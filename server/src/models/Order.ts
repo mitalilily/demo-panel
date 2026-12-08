@@ -99,6 +99,7 @@ export interface IOrder extends Document {
   _id: mongoose.Types.ObjectId;
   userId: mongoose.Types.ObjectId;
   orderId: string;
+  isDemoData?: boolean;
   clientOrderId?: string;
   orderDate: string;
   orderType: OrderType;
@@ -294,6 +295,7 @@ const companyGstVerificationSchema = new Schema(
 
 const orderSchema = new Schema<IOrder>(
   {
+    isDemoData: { type: Boolean, default: false },
     userId: {
       type: Schema.Types.ObjectId,
       ref: "User",

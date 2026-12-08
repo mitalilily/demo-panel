@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Tag, Input, Select, Tooltip } from "antd";
+import { Tag, Input, Select, Tooltip, Button, message } from "antd";
+import { downloadResponse } from "@/features/operations/shared";
 import {
   Package,
   Search,
@@ -76,6 +77,8 @@ export default function OrdersPage() {
   const [searchParams] = useSearchParams();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(readStoredPageSize);
+  const [documentRows, setDocumentRows] = useState<OrderListItem[]>([]);
+  const [documentsBusy, setDocumentsBusy] = useState(false);
   const [sortField, setSortField] = useState<string | undefined>();
   const [sortOrder, setSortOrder] = useState<"asc" | "desc" | undefined>();
 
@@ -274,6 +277,8 @@ export default function OrdersPage() {
 
   const headerActions = (
     <div className="flex items-center gap-2">
+      {documentRows.length > 0 && <Select placeholder={`${documentRows.length} selected · documents`} style={{ width: 225 }} loading={documentsBusy} value={undefined} options={[{ value: "labels", label: "Download shipping labels" }, { value: "invoices", label: "Download invoices" }, { value: "manifest", label: "Download manifest PDF" }]} onChange={async type => { setDocumentsBusy(true); try { await downloadResponse("/orders/documents", `searchcraft-${type}.pdf`, { orderIds: documentRows.map(row => row._id), type }); } catch (error) { message.error((error as Error).message); } finally { setDocumentsBusy(false); } }} />}
+      <Button onClick={() => setDocumentRows(documentRows.length ? [] : orders.filter(row => Boolean(row.awb)))}>{documentRows.length ? "Clear selection" : "Select page"}</Button>
       <Tooltip title="Export CSV">
         <button
           type="button"
@@ -285,11 +290,11 @@ export default function OrdersPage() {
           <FileSpreadsheet size={18} />
         </button>
       </Tooltip>
-      <Tooltip title="Create Manual Order">
+      <Tooltip title="Create Shipment">
         <button
           type="button"
-          aria-label="Create Manual Order"
-          onClick={() => navigate("/manual-serviceability?tab=orders")}
+          aria-label="Create Shipment"
+          onClick={() => navigate("/orders/create")}
           className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-white bg-primary hover:bg-primary-hover shadow-sm hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <Plus size={20} />
@@ -449,6 +454,7 @@ export default function OrdersPage() {
         columns={showSkeleton ? skeletonColumns : columns}
         dataSource={showSkeleton ? skeletonRows : orders}
         rowKey="_id"
+        rowSelection={showSkeleton ? undefined : { selectedRowKeys: documentRows.map(row => row._id), onChange: (_, rows) => setDocumentRows(rows), getCheckboxProps: row => ({ disabled: !row.awb }) }}
         loading={false}
         size="middle"
         onChange={(_p, _f, sorter) => {
@@ -489,7 +495,7 @@ export default function OrdersPage() {
         scroll={isMobile ? { x: 1100 } : { x: 1100, y: tableBodyHeight }}
         mobileHref={showSkeleton ? undefined : (record) => `/orders/${record._id}`}
         onRow={(record) => (showSkeleton ? {} : {
-          onClick: () => navigate(`/orders/${record._id}`),
+          onClick: (event) => { if (!(event.target as HTMLElement).closest(".ant-checkbox-wrapper,.ant-table-selection-column,button,a")) navigate(`/orders/${record._id}`); },
           className: "cursor-pointer",
         })}
       />

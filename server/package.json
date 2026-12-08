@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "seed:sample": "tsx src/seeds/sampleData.ts",
+    "test:admin-operations": "tsx src/scripts/adminOperationsSmokeTest.ts",
     "dev": "tsx --watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",

@@ -1,4 +1,10 @@
 import { Router } from "express";
+import adminPortalRouter from "./adminPortal.js";
+import adminOperationsRouter from "./adminOperations.js";
+import adminConfigurationRouter from "./adminConfiguration.js";
+import adminBookingRouter from "./adminBooking.js";
+import adminExtendedOperationsRouter from "./adminExtendedOperations.js";
+import adminWebhookMonitorRouter from "./adminWebhookMonitor.js";
 import ratesRouter from "./rates.js";
 import authRouter from "./auth.js";
 import serviceProvidersRouter from "./serviceProviders.js";
@@ -115,6 +121,12 @@ router.use("/whatsapp", whatsappRouter);
 
 // ── Admin Routes ──
 router.use("/admin/auth", adminAuthRouter);
+router.use("/admin/portal", adminPortalRouter);
+router.use("/admin", adminOperationsRouter);
+router.use("/admin", adminConfigurationRouter);
+router.use("/admin", adminBookingRouter);
+router.use("/admin", adminExtendedOperationsRouter);
+router.use("/admin/webhooks", adminWebhookMonitorRouter);
 router.use("/admin/dashboard", adminDashboardRouter);
 router.use("/admin/service-providers", serviceProvidersRouter);
 router.use("/admin/couriers", couriersRouter);

@@ -9,7 +9,7 @@ import { normalizeShopDomain } from "../services/shopify.js";
 import { AppError } from "../utils/AppError.js";
 import logger from "../config/logger.js";
 
-const TAG = "[DemoPanelWebhooksController]";
+const TAG = "[SearchCraftWebhooksController]";
 
 function cleanPhone(rawPhone: unknown): string {
   if (!rawPhone) return "";
@@ -46,7 +46,7 @@ export async function handleIncomingOrderCreate(req: Request, res: Response) {
 
   const store = await resolveStore(domain);
   if (!store) {
-    throw new AppError(404, `No active DemoPanel store found for domain '${domain}'`);
+    throw new AppError(404, `No active SearchCraft store found for domain '${domain}'`);
   }
 
   const shopifyOrderId = (
@@ -86,7 +86,7 @@ export async function handleIncomingOrderCreate(req: Request, res: Response) {
     if (existing) {
       return res.status(200).json({
         success: true,
-        message: "Order already exists in DemoPanel",
+        message: "Order already exists in SearchCraft",
         shopify_order_id: shopifyOrderId,
         orderId: existing.orderId,
         order: existing,
@@ -170,7 +170,7 @@ export async function handleIncomingOrderCreate(req: Request, res: Response) {
 
   res.status(201).json({
     success: true,
-    message: "Order created successfully in DemoPanel",
+    message: "Order created successfully in SearchCraft",
     shopify_order_id: shopifyOrderId || order.channelOrderId,
     order_id: order.orderId,
     order,
@@ -198,17 +198,17 @@ export async function handleIncomingFulfillmentCreate(req: Request, res: Respons
   });
 
   if (!order) {
-    throw new AppError(404, `Order with shopify_order_id '${shopify_order_id}' not found in DemoPanel`);
+    throw new AppError(404, `Order with shopify_order_id '${shopify_order_id}' not found in SearchCraft`);
   }
 
-  const isBookedByDemoPanel = !!order.awb && (order.rate?.totalCharge ?? 0) > 0;
+  const isBookedBySearchCraft = !!order.awb && (order.rate?.totalCharge ?? 0) > 0;
 
-  if (isBookedByDemoPanel) {
-    // This is an echo of the fulfillment DemoPanel itself triggered; ignore it.
-    logger.debug(`${TAG} Ignoring fulfillment echo for DemoPanel-booked order '${order.orderId}'`);
+  if (isBookedBySearchCraft) {
+    // This is an echo of the fulfillment SearchCraft itself triggered; ignore it.
+    logger.debug(`${TAG} Ignoring fulfillment echo for SearchCraft-booked order '${order.orderId}'`);
     return res.json({
       success: true,
-      message: "Order already managed by DemoPanel",
+      message: "Order already managed by SearchCraft",
       demopanel_order_id: order._id,
       status: order.status,
       awb: order.awb,
@@ -220,14 +220,14 @@ export async function handleIncomingFulfillmentCreate(req: Request, res: Respons
     order.isDeleted = true;
     order.deletedAt = new Date();
     await order.save();
-    logger.info(`${TAG} Order '${order.orderId}' fulfilled externally — soft-deleted from DemoPanel`);
+    logger.info(`${TAG} Order '${order.orderId}' fulfilled externally — soft-deleted from SearchCraft`);
     return res.json({
       success: true,
-      message: "Order fulfilled externally and removed from DemoPanel",
+      message: "Order fulfilled externally and removed from SearchCraft",
     });
   }
 
-  // Order is in a state beyond "created" but not booked by DemoPanel — unusual; just log.
+  // Order is in a state beyond "created" but not booked by SearchCraft — unusual; just log.
   logger.info(`${TAG} Order '${order.orderId}' externally fulfilled — no status change (current: '${order.status}')`);
 
   order.fulfillmentStatus = status || "fulfilled";
@@ -239,7 +239,7 @@ export async function handleIncomingFulfillmentCreate(req: Request, res: Respons
 
   res.json({
     success: true,
-    message: "Fulfillment recorded successfully in DemoPanel",
+    message: "Fulfillment recorded successfully in SearchCraft",
     demopanel_order_id: order._id,
     status: order.status,
     awb: order.awb,
@@ -267,7 +267,7 @@ export async function handleIncomingShipmentCreate(req: Request, res: Response) 
   });
 
   if (!order) {
-    throw new AppError(404, `Order with shopify_order_id '${shopify_order_id}' not found in DemoPanel`);
+    throw new AppError(404, `Order with shopify_order_id '${shopify_order_id}' not found in SearchCraft`);
   }
 
   const awb = awb_number || tracking_number;
@@ -292,7 +292,7 @@ export async function handleIncomingShipmentCreate(req: Request, res: Response) 
 
   res.json({
     success: true,
-    message: "Shipment recorded successfully in DemoPanel",
+    message: "Shipment recorded successfully in SearchCraft",
     shopify_order_id,
     order_id: order.orderId,
     awb: order.awb,
@@ -323,7 +323,7 @@ export async function handleIncomingOrderStatus(req: Request, res: Response) {
   });
 
   if (!order) {
-    throw new AppError(404, `Order with shopify_order_id '${shopify_order_id}' not found in DemoPanel`);
+    throw new AppError(404, `Order with shopify_order_id '${shopify_order_id}' not found in SearchCraft`);
   }
 
   const normalizedStatus = String(status).trim().toLowerCase();

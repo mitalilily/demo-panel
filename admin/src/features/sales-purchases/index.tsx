@@ -82,7 +82,7 @@ export default function SalesPurchasesPage() {
       <TitleCard
         icon={ReceiptText}
         title="Sales & Purchases"
-        subtitle="DemoPanel Finance · what we bill sellers and what couriers and vendors bill us"
+        subtitle="SearchCraft Finance · what we bill sellers and what couriers and vendors bill us"
         right={
           <DateRangeFilter
             allowAllTime

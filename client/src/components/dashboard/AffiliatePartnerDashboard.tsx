@@ -709,7 +709,7 @@ export function AffiliatePartnerDashboard({ user }: { user: User }) {
             Welcome, {partner.name || user?.name || "Partner"}!
           </h1>
           <p className="text-sm text-muted mt-1 max-w-lg">
-            Refer merchants to DemoPanel. Earn{" "}
+            Refer merchants to SearchCraft. Earn{" "}
             <strong className="text-foreground">{partner.commissionRate}% commission</strong> on every fulfilled shipment.
           </p>
         </div>

@@ -128,6 +128,7 @@ export interface StatusBucket {
 
 // ── Dashboard Filters ──
 export interface DashboardFilters {
+  userId?: string;
   days?: number;
   /** Calendar range (YYYY-MM-DD, India time); takes precedence over `days`. */
   from?: string;

@@ -38,7 +38,7 @@ export async function seedAdminUser(): Promise<void> {
       role: UserRole.SUPERADMIN,
       firstName: "Demo",
       lastName: "Admin",
-      name: "Demo Panel Admin",
+      name: "SearchCraft Admin",
       isVerified: true,
       isActive: true,
       onboardingComplete: true,

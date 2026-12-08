@@ -256,7 +256,7 @@ export const courierStatusMap: Record<string, Record<string, OrderStatus>> = {
   // Shadowfax v4 tracking/push callbacks provide a machine status id (`status`
   // on order_details, `status_id` in tracking_details, or `event` in callbacks)
   // plus a human label. We map the documented marketplace and warehouse
-  // forward states into DemoPanel's order lifecycle.
+  // forward states into SearchCraft's order lifecycle.
   shadowfax: {
     new: "booked",
     assigned: "booked",

@@ -65,7 +65,7 @@ export async function sendReferralApprovalEmail({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>Welcome to DemoPanel Partner Network</title>
+    <title>Welcome to SearchCraft Partner Network</title>
     <style>
       @media only screen and (max-width: 620px) {
         .email-shell { padding: 12px 8px !important; }
@@ -79,7 +79,7 @@ export async function sendReferralApprovalEmail({
   </head>
   <body style="margin: 0; padding: 0; background-color: ${PAGE_BG}; -webkit-font-smoothing: antialiased; font-family: ${FONT};">
     <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all; font-size: 1px; line-height: 1px; color: ${PAGE_BG};">
-      Your DemoPanel Affiliate Partner application has been approved! Log in to view your dashboard.
+      Your SearchCraft Affiliate Partner application has been approved! Log in to view your dashboard.
     </div>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-shell" style="background-color: ${PAGE_BG}; padding: 32px 16px;">
@@ -88,19 +88,19 @@ export async function sendReferralApprovalEmail({
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="email-card"
                  style="max-width: 600px; width: 100%; background-color: ${SURFACE}; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); border: 1px solid ${BORDER};">
 
-            <!-- Top DemoPanel Brand Gradient -->
+            <!-- Top SearchCraft Brand Gradient -->
             <tr>
               <td style="height: 6px; line-height: 0; font-size: 0; background: linear-gradient(90deg, #546B41 0%, #99AD7A 50%, #DCCCAC 100%);">&nbsp;</td>
             </tr>
 
-            <!-- Header with Official DemoPanel Logo -->
+            <!-- Header with Official SearchCraft Logo -->
             <tr>
               <td style="padding: 28px 36px 18px; border-bottom: 1px solid #F1F5F9; background-color: #FFFFFF;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td align="left" valign="middle">
                       <a href="${clientUrl}" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block;">
-                        <img class="email-logo" src="${emailLogoUrl}" width="168" height="42" alt="DemoPanel Logistics"
+                        <img class="email-logo" src="${emailLogoUrl}" width="168" height="42" alt="SearchCraft Logistics"
                              style="display: block; width: 168px; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none; font-weight: bold; font-size: 20px; color: ${BRAND_PRIMARY};" />
                       </a>
                     </td>
@@ -124,12 +124,12 @@ export async function sendReferralApprovalEmail({
                 </div>
 
                 <h1 style="margin: 0 0 14px; font-family: ${FONT}; font-size: 22px; font-weight: 800; color: ${TEXT_PRIMARY}; line-height: 1.35;">
-                  Welcome to DemoPanel Partner Network!
+                  Welcome to SearchCraft Partner Network!
                 </h1>
 
                 <p style="margin: 0 0 18px; font-size: 14px; color: ${TEXT_SECONDARY}; line-height: 1.65;">
                   Dear <strong>${referral.name}</strong>,<br />
-                  We are pleased to inform you that your application for the <strong>DemoPanel Affiliate & Referral Program</strong> has been officially approved! You now have direct access to your dedicated partner dashboard to track referred merchants, track completed orders, and review commissions.
+                  We are pleased to inform you that your application for the <strong>SearchCraft Affiliate & Referral Program</strong> has been officially approved! You now have direct access to your dedicated partner dashboard to track referred merchants, track completed orders, and review commissions.
                 </p>
 
                 <!-- Credentials Card -->
@@ -167,7 +167,7 @@ export async function sendReferralApprovalEmail({
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                     <tr>
                       <td style="padding: 6px 0; font-size: 13px; color: ${TEXT_SECONDARY}; line-height: 1.6;">
-                        <strong>1. Share &amp; refer:</strong> Introduce ecommerce sellers, brands, and businesses to DemoPanel and help them get started with discounted shipping rates.
+                        <strong>1. Share &amp; refer:</strong> Introduce ecommerce sellers, brands, and businesses to SearchCraft and help them get started with discounted shipping rates.
                       </td>
                     </tr>
                     <tr>
@@ -199,7 +199,7 @@ export async function sendReferralApprovalEmail({
                   <a href="mailto:${supportEmail}" style="color: ${BRAND_PRIMARY}; text-decoration: none; font-weight: 600;">${supportEmail}</a>.
                 </p>
                 <p style="margin: 0; color: #94A3B8;">
-                  © ${new Date().getFullYear()} DemoPanel Logistics. All rights reserved.
+                  © ${new Date().getFullYear()} SearchCraft Logistics. All rights reserved.
                 </p>
               </td>
             </tr>
@@ -214,7 +214,7 @@ export async function sendReferralApprovalEmail({
   try {
     const success = await sendEmail({
       to: referral.email,
-      subject: `🎉 Congratulations! Your DemoPanel Affiliate Partner Application is Approved`,
+      subject: `🎉 Congratulations! Your SearchCraft Affiliate Partner Application is Approved`,
       html,
     });
     if (success) {
@@ -245,7 +245,7 @@ export async function sendReferralSubmissionEmail({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>DemoPanel Affiliate Application Received</title>
+    <title>SearchCraft Affiliate Application Received</title>
     <style>
       @media only screen and (max-width: 620px) {
         .email-shell { padding: 12px 8px !important; }
@@ -258,7 +258,7 @@ export async function sendReferralSubmissionEmail({
   </head>
   <body style="margin: 0; padding: 0; background-color: ${PAGE_BG}; -webkit-font-smoothing: antialiased; font-family: ${FONT};">
     <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all; font-size: 1px; line-height: 1px; color: ${PAGE_BG};">
-      Your DemoPanel Affiliate Partner application has been received. Log in to track your application status.
+      Your SearchCraft Affiliate Partner application has been received. Log in to track your application status.
     </div>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-shell" style="background-color: ${PAGE_BG}; padding: 32px 16px;">
@@ -277,7 +277,7 @@ export async function sendReferralSubmissionEmail({
                   <tr>
                     <td align="left" valign="middle">
                       <a href="${clientUrl}" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block;">
-                        <img class="email-logo" src="${emailLogoUrl}" width="168" height="42" alt="DemoPanel Logistics"
+                        <img class="email-logo" src="${emailLogoUrl}" width="168" height="42" alt="SearchCraft Logistics"
                              style="display: block; width: 168px; max-width: 100%; height: auto; border: 0;" />
                       </a>
                     </td>
@@ -299,12 +299,12 @@ export async function sendReferralSubmissionEmail({
                 </div>
 
                 <h1 style="margin: 0 0 14px; font-family: ${FONT}; font-size: 22px; font-weight: 800; color: ${TEXT_PRIMARY}; line-height: 1.35;">
-                  Welcome to the DemoPanel Partner Program!
+                  Welcome to the SearchCraft Partner Program!
                 </h1>
 
                 <p style="margin: 0 0 18px; font-size: 14px; color: ${TEXT_SECONDARY}; line-height: 1.65;">
                   Dear <strong>${referral.name}</strong>,<br />
-                  Thank you for applying to the <strong>DemoPanel Affiliate &amp; Referral Program</strong>. Your application and KYC documents are now under review. Our team will verify them within <strong>24–48 business hours</strong>.
+                  Thank you for applying to the <strong>SearchCraft Affiliate &amp; Referral Program</strong>. Your application and KYC documents are now under review. Our team will verify them within <strong>24–48 business hours</strong>.
                 </p>
 
                 <div style="margin: 24px 0; background-color: #F8FAFC; border: 1px solid ${BORDER}; border-radius: 12px; overflow: hidden;">
@@ -355,7 +355,7 @@ export async function sendReferralSubmissionEmail({
                   <a href="mailto:${supportEmail}" style="color: ${BRAND_PRIMARY}; text-decoration: none; font-weight: 600;">${supportEmail}</a>.
                 </p>
                 <p style="margin: 0; color: #94A3B8;">
-                  © ${new Date().getFullYear()} DemoPanel Logistics. All rights reserved.
+                  © ${new Date().getFullYear()} SearchCraft Logistics. All rights reserved.
                 </p>
               </td>
             </tr>
@@ -370,7 +370,7 @@ export async function sendReferralSubmissionEmail({
   try {
     const success = await sendEmail({
       to: referral.email,
-      subject: `Application Received — DemoPanel Affiliate Partner Program`,
+      subject: `Application Received — SearchCraft Affiliate Partner Program`,
       html,
     });
     if (success) {

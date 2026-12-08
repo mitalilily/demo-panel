@@ -296,7 +296,7 @@ export default function PurchaseRegisterPage() {
         {...BACK}
         icon={ShoppingCart}
         title="Purchase Register"
-        subtitle="What couriers and other vendors bill DemoPanel"
+        subtitle="What couriers and other vendors bill SearchCraft"
         right={
           <Button icon={<Download size={14} />} loading={exporting} onClick={exportCsv}>
             Export Excel

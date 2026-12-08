@@ -73,7 +73,7 @@ router.post(
 
 /**
  * POST /api/v1/channels/shopify/token/generate
- * Generates a fresh unique DemoPanel Store Token (UUID) for the logged-in seller.
+ * Generates a fresh unique SearchCraft Store Token (UUID) for the logged-in seller.
  */
 router.post(
   "/token/generate",
@@ -99,7 +99,7 @@ router.post(
 
       res.json({
         success: true,
-        message: "DemoPanel Store Token (UUID) generated successfully",
+        message: "SearchCraft Store Token (UUID) generated successfully",
         storeToken,
         shopDomain: cleanShop,
         store,
@@ -116,7 +116,7 @@ router.post(
 
     res.json({
       success: true,
-      message: "DemoPanel Store Token (UUID) generated successfully",
+      message: "SearchCraft Store Token (UUID) generated successfully",
       storeToken,
       shopDomain: existingStore?.shopDomain,
     });
@@ -125,7 +125,7 @@ router.post(
 
 /**
  * GET /api/v1/channels/shopify/token
- * Returns the current active DemoPanel Store Token (UUID) for the seller.
+ * Returns the current active SearchCraft Store Token (UUID) for the seller.
  */
 router.get(
   "/token",
@@ -183,7 +183,7 @@ router.post(
     });
 
     if (!store) {
-      throw new AppError(404, "Invalid DemoPanel Store Token");
+      throw new AppError(404, "Invalid SearchCraft Store Token");
     }
 
     // Verify shopDomain if provided by the Shopify app
@@ -203,7 +203,7 @@ router.post(
 
     res.json({
       success: true,
-      message: "DemoPanel integration active",
+      message: "SearchCraft integration active",
       shopDomain: store.shopDomain,
       storeName: store.storeName,
     });

@@ -23,12 +23,12 @@ try {
     seller = await User.create({
       email, passwordHash: await hashPassword(password), role: UserRole.USER,
       firstName: "Demo", lastName: "Seller", name: "Demo Seller",
-      businessName: "Demo Panel", merchantId: await generateMerchantId(),
+      businessName: "SearchCraft", merchantId: await generateMerchantId(),
       isVerified: true, isActive: true, onboardingComplete: true,
     });
   }
   await Wallet.updateOne({ userId: seller._id }, { $setOnInsert: { userId: seller._id, balance: 0, currency: "INR" } }, { upsert: true });
-  console.log("Demo Panel administrator, roles, plans, seller, and wallet are ready.");
+  console.log("SearchCraft administrator, roles, plans, seller, and wallet are ready.");
 } finally {
   await mongoose.disconnect();
 }

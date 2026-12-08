@@ -316,6 +316,7 @@ export async function pollTrackingUpdates(): Promise<{
     }
 
     const orders = await Order.find({
+      isDemoData: { $ne: true },
       serviceProvider: target.slug,
       status: { $in: ACTIVE_STATUSES },
     })

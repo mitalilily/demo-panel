@@ -2,7 +2,7 @@
  * Single source of truth for app theme.
  * No hardcoded colors elsewhere — use these tokens or CSS vars derived from them.
  *
- * Demo Panel uses SearchCraft Digital teal and orange on neutral surfaces.
+ * SearchCraft uses SearchCraft Digital teal and orange on neutral surfaces.
  */
 
 /* ── Color palette shape (shared by light & dark) ── */
@@ -69,14 +69,14 @@ export const lightColors: ColorPalette = {
   accentHover: "#168594",
   accentBg: "rgba(214, 231, 234, 0.28)",
 
-  text: "#193A46",
-  textSecondary: "#536B75",
+  text: "#17191F",
+  textSecondary: "#626872",
   textTertiary: "#70858E",
 
-  border: "#D6E7EA",
-  borderLight: "rgba(214, 231, 234, 0.72)",
+  border: "#DDE1E7",
+  borderLight: "#E7E8EB",
 
-  bg: "#F7FAFC",
+  bg: "#F7F8FA",
   bgElevated: "#FFFFFF",
 
   heroDark: "#168594",
@@ -154,8 +154,8 @@ export const darkColors: ColorPalette = {
 export const theme = {
   color: lightColors,
   fontFamily: {
-    sans: "'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif",
-    display: "'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif",
+    sans: "'Manrope', Arial, sans-serif",
+    display: "'Manrope', Arial, sans-serif",
   },
   radius: {
     sm: 6,

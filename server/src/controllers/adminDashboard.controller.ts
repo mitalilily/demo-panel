@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { objectId } from "../services/adminOperations.js";
 import type { QueryFilter } from "mongoose";
 import { Order } from "../models/Order.js";
 import { User, type IUser } from "../models/User.js";
@@ -58,6 +59,7 @@ export async function handleAdminDashboard(req: Request, res: Response) {
   // Build dynamic match with optional filters
   const scope = req.adminScope!;
   const baseFilter: Record<string, unknown> = scope.scopeFilter("userId");
+  if (req.query.userId) { const userId = objectId(req.query.userId, "Seller"); scope.assertCanAccessSeller(userId); baseFilter.userId = userId; }
   if (serviceProvider) baseFilter.serviceProvider = serviceProvider;
   if (paymentType) baseFilter.paymentType = paymentType;
 

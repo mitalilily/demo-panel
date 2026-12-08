@@ -16,7 +16,7 @@ function getBaseUrl(store?: IShopifyStore | null): string {
 
 /**
  * Only orders that came from Shopify are synced back to the Shopify app.
- * Orders created in DemoPanel are never pushed to Shopify.
+ * Orders created in SearchCraft are never pushed to Shopify.
  */
 function isShopifyOrder(order: IOrder): boolean {
   return order.channel === "shopify";
@@ -25,14 +25,14 @@ function isShopifyOrder(order: IOrder): boolean {
 /**
  * 1. Order Sync:
  * Checks whether a booked order should be synced back to the merchant's Shopify app.
- * Orders created in DemoPanel are skipped, so no order-create call is made for them.
+ * Orders created in SearchCraft are skipped, so no order-create call is made for them.
  */
 export async function syncOrderToShopify(
   order: IOrder
 ): Promise<{ shopifyOrderId?: string; success: boolean }> {
   try {
     if (!isShopifyOrder(order)) {
-      logger.debug(`${TAG} Order ${order.orderId} was created in DemoPanel — skipping Shopify sync`);
+      logger.debug(`${TAG} Order ${order.orderId} was created in SearchCraft — skipping Shopify sync`);
       return { success: false };
     }
 
@@ -56,7 +56,7 @@ export async function syncOrderToShopify(
 
 /**
  * 2. Fulfillment Create Webhook:
- * Notifies Shopify app when fulfillment is created in DemoPanel.
+ * Notifies Shopify app when fulfillment is created in SearchCraft.
  */
 export async function notifyShopifyFulfillment(
   order: IOrder,

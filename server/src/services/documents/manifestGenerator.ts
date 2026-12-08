@@ -88,7 +88,7 @@ function drawManifestHeader(
     doc.image(wordmark, CX, y0, { fit: [150, 36] });
   } else {
     doc.font(FONT_BOLD).fontSize(16).fillColor("#000000");
-    doc.text("DemoPanel Manifest", CX, y0, { width: CW / 2 - 5, lineBreak: false });
+    doc.text("SearchCraft Manifest", CX, y0, { width: CW / 2 - 5, lineBreak: false });
   }
 
   // Right: manifest info block (all four lines)
@@ -228,7 +228,7 @@ function drawFooter(doc: InstanceType<typeof PDFDocument>, y: number): void {
 // ── Public API ──
 
 /**
- * Generate a pickup manifest PDF matching the DemoPanel manifest design.
+ * Generate a pickup manifest PDF matching the SearchCraft manifest design.
  * Supports multi-page output when the order count exceeds one page.
  */
 export async function generateManifest(orders: IOrder[]): Promise<Buffer> {

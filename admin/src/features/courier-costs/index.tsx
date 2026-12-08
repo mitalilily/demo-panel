@@ -181,7 +181,7 @@ export default function CourierCostsPage() {
       <PageHeader
         card={false}
         title="Courier Rate Card"
-        subtitle="Set what each courier charges DemoPanel per shipment. Used for margin / PnL calculations."
+        subtitle="Set what each courier charges SearchCraft per shipment. Used for margin / PnL calculations."
         icon={DollarSign}
       />
 

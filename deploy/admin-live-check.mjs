@@ -1,0 +1,31 @@
+import "dotenv/config";
+import assert from "node:assert/strict";
+const base = process.env.ADMIN_URL;
+if (!base) throw new Error("ADMIN_URL is required");
+const login = await fetch(`${base}/api/admin/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: process.env.BOOTSTRAP_ADMIN_EMAIL, password: process.env.BOOTSTRAP_ADMIN_PASSWORD }) });
+assert.equal(login.status, 200);
+const token = (await login.json()).accessToken;
+let checks = 1;
+async function get(path) {
+  const result = await fetch(`${base}/api/admin${path}`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
+  assert.equal(result.status, 200, path); checks++; return result.json();
+}
+for (const path of ["/operations/recipients", "/operations/warehouses", "/operations/pickups", "/operations/enquiries", "/operations/recharges", "/couriers/brands", "/orders/drafts", "/weight-management/freezes", "/webhooks/health", "/webhooks/endpoints", "/webhooks/deliveries", "/role-presets", "/international", "/portal/dashboard", "/portal/sample-data", "/portal/reports/user_wise", "/portal/reports/shipping_summary", "/portal/reports/recharge_history", "/portal/reports/shipping_charges", "/portal/reports/billing_invoices", "/operational-settings/general", "/operational-settings/labels", "/operational-settings/dimensions", "/operational-settings/status_mapping", "/operational-settings/whatsapp", "/operational-settings/recharge"]) await get(path);
+const billing = await get("/portal/billing");
+assert(billing.invoices.count >= 12); assert(billing.recent.length > 0); checks += 2;
+const orders = await get("/orders?limit=100");
+const rows = orders.orders || orders.rows;
+assert(Array.isArray(rows) && rows.length > 0);
+const sample = rows.find(order => order.isDemoData && order.awb);
+assert(sample, "A sample shipment must be visible"); checks += 2;
+const sellerId = typeof sample.userId === "string" ? sample.userId : sample.userId._id;
+await get(`/portal/booking-options?userId=${sellerId}`);
+await get(`/international/sellers/${sellerId}`);
+const result = await fetch(`${base}/api/admin/orders/documents`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ type: "invoices", orderIds: [sample._id] }), signal: AbortSignal.timeout(30000) });
+assert.equal(result.status, 200); assert.equal(Buffer.from(await result.arrayBuffer()).subarray(0, 5).toString(), "%PDF-"); checks += 2;
+const report = await fetch(`${base}/api/admin/portal/reports/shipping_summary?download=1`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
+assert.equal(report.status, 200); assert.equal(Buffer.from(await report.arrayBuffer()).subarray(0, 2).toString(), "PK"); checks += 2;
+console.log(`PASS: ${checks} live admin checks, including populated Billing, all new modules, sample invoice PDF and Excel export.`);
+const shipments = await fetch(`${base}/api/admin/portal/shipments/export?status=delivered`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
+assert.equal(shipments.status, 200); assert.equal(Buffer.from(await shipments.arrayBuffer()).subarray(0, 2).toString(), "PK");
+console.log("PASS: dashboard shipment-stage Excel download.");

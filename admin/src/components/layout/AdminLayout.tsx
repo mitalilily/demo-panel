@@ -1,18 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import AdminHeader from "./AdminHeader";
 import { useTheme } from "@/contexts/ThemeContext";
 import { getThemeVarsStyle } from "@/theme";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
 
 export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const { mode } = useTheme();
+  const { mode, setMode } = useTheme();
+  useEffect(() => { setMode("light"); }, [setMode]);
+  const sample = useQuery({ queryKey: ["sample-data-included"], queryFn: async () => (await api.get("/portal/sample-data")).data, staleTime: 60000 });
 
   return (
     <div
-      className="min-h-screen bg-background flex"
+      className="portal-shell flex"
       style={getThemeVarsStyle(mode)}
       data-theme={mode}
     >
@@ -22,15 +26,17 @@ export default function AdminLayout() {
         collapsed={sidebarCollapsed}
       />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0">
         <AdminHeader
           onMobileMenuOpen={() => setMobileOpen(true)}
           sidebarCollapsed={sidebarCollapsed}
           onToggleSidebar={() => setSidebarCollapsed((c) => !c)}
         />
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <main className="portal-main portal-data-table">
+          {sample.data?.included && <div className="portal-sample-note">Preview data · Sample sellers and shipments are marked “Sample”. Live courier actions are disabled for these accounts.</div>}
           <Outlet />
         </main>
+        <footer className="portal-footer">© {new Date().getFullYear()} SEARCHCRAFT. All Rights Reserved.</footer>
       </div>
     </div>
   );

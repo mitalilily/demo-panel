@@ -76,7 +76,7 @@ export function CreditBillingPage() {
         amount: order.amount * 100,
         currency: order.currency,
         order_id: order.orderId,
-        name: "Demo Panel",
+        name: "SearchCraft",
         description: `Credit settlement - ${statement.statementNumber}`,
         prefill: {
           name: user?.name ?? "",

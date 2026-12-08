@@ -56,6 +56,7 @@ export async function manifestOrders(
   if (orders.length === 0) {
     throw new ManifestError(404, "No orders found");
   }
+  if (orders.some(order => order.isDemoData)) throw new ManifestError(409, "Sample shipments cannot send live courier manifest or pickup requests. Download the sample PDF from admin documents instead.");
 
   const errors: Array<{ awb: string; error: string }> = [];
   let processedCount = 0;

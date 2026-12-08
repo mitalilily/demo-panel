@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Alert, Button, DatePicker, Form, Input, InputNumber, Modal, Select, Tag, Upload as AntUpload } from "antd";
+import { Alert, Button, DatePicker, Form, Input, InputNumber, Modal, Drawer, Select, Tag, Upload as AntUpload } from "antd";
 import { Download, IndianRupee, Plus, Scale, Search, TriangleAlert, Upload } from "lucide-react";
 import PageHeader from "@/components/common/PageHeader";
 import CollapsibleFilters from "@/components/common/CollapsibleFilters";
@@ -10,6 +10,8 @@ import { formatCourierDisplay, formatCurrency, formatDate } from "@/lib/utils";
 import { weightReconciliationApi } from "./api";
 import { useAdminWeightDiscrepancies, useCreateWeightDiscrepancy, useImportWeightDiscrepancies, useUpdateWeightDiscrepancyStatus } from "./queries";
 import type { CreateWeightDiscrepancyPayload, WeightDiscrepancyItem } from "./types";
+
+import { Evidence } from "@/features/operations/ReviewPages";
 
 const STATUS_OPTIONS = ["pending", "accepted", "disputed", "resolved", "rejected"];
 const statusColors: Record<string, string> = {
@@ -158,6 +160,7 @@ export default function WeightReconciliationPage() {
   const [pageSize, setPageSize] = useState(10);
   const [sortField, setSortField] = useState<string | undefined>();
   const [sortOrder, setSortOrder] = useState<"asc" | "desc" | undefined>();
+  const [evidenceId, setEvidenceId] = useState<string>();
   const [addOpen, setAddOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [statusTarget, setStatusTarget] = useState<WeightDiscrepancyItem | null>(null);
@@ -234,8 +237,8 @@ export default function WeightReconciliationPage() {
       ),
     },
     { title: "Courier", dataIndex: "courierPartner", key: "courier", width: 110, render: (provider: string) => <span>{formatCourierDisplay(provider)}</span> },
-    { title: "Declared (gm)", dataIndex: "declaredWeightKg", key: "declaredWeightKg", width: 120, sorter: true, render: (v: number) => v.toFixed(2) },
-    { title: "Charged (gm)", dataIndex: "chargedWeightKg", key: "chargedWeightKg", width: 120, sorter: true, render: (v: number) => v.toFixed(2) },
+    { title: "Declared (kg)", dataIndex: "declaredWeightKg", key: "declaredWeightKg", width: 120, sorter: true, render: (v: number) => v.toFixed(2) },
+    { title: "Charged (kg)", dataIndex: "chargedWeightKg", key: "chargedWeightKg", width: 120, sorter: true, render: (v: number) => v.toFixed(2) },
     { title: "Difference", dataIndex: "differenceKg", key: "differenceKg", width: 110, sorter: true, render: (v: number) => <span className="font-semibold text-orange-600">+{v.toFixed(2)}</span> },
     { title: "Extra Charge", dataIndex: "extraCharge", key: "extraCharge", width: 130, align: "right", sorter: true, render: (v: number) => <span className="font-semibold">{formatCurrency(v)}</span> },
     { title: "Status", dataIndex: "status", key: "status", width: 105, render: (v: string) => <Tag color={statusColors[v]} bordered={false} className="capitalize">{v}</Tag> },
@@ -250,6 +253,7 @@ export default function WeightReconciliationPage() {
       mobileActions: true,
       render: (_, r) => (
         <div className="flex justify-end gap-1.5">
+          <Button size="small" onClick={() => setEvidenceId(r._id)}>Evidence</Button>
           <Button size="small" onClick={() => openStatusModal(r, "accepted")}>Accept</Button>
           <Button size="small" type="primary" onClick={() => openStatusModal(r, "resolved")}>Resolve</Button>
           <Button size="small" danger onClick={() => openStatusModal(r, "rejected")}>Reject</Button>
@@ -260,6 +264,7 @@ export default function WeightReconciliationPage() {
 
   return (
     <div className="space-y-5">
+      <Drawer title="Weight discrepancy evidence" open={!!evidenceId} onClose={() => setEvidenceId(undefined)} width={720}>{evidenceId && <Evidence kind="discrepancies" id={evidenceId} />}</Drawer>
       <PageHeader
         icon={Scale}
         title="Weight Reconciliation"

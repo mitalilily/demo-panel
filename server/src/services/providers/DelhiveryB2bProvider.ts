@@ -355,7 +355,7 @@ export class DelhiveryB2bProvider extends BaseProvider {
 
   async requestPickup(
     awb: string,
-    params: { pickupDate?: string; pickupTime?: string },
+    params: { pickupDate?: string; pickupTime?: string; expectedPackageCount?: number },
   ): Promise<{ success: boolean; error?: string }> {
     try {
       const headers = await this.authHeader();
@@ -379,7 +379,7 @@ export class DelhiveryB2bProvider extends BaseProvider {
           client_warehouse: clientWarehouse,
           pickup_date: pickupDate,
           start_time: startTime,
-          expected_package_count: 1,
+          expected_package_count: params.expectedPackageCount || 1,
         },
         { headers: { ...headers, "Content-Type": "application/json" }, timeout: HTTP_TIMEOUT_MEDIUM },
       );

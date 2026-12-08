@@ -46,7 +46,7 @@ export const shopifyApi = {
     return data.stores || [];
   },
 
-  /** Get active DemoPanel Store Token (UUID) for a shop */
+  /** Get active SearchCraft Store Token (UUID) for a shop */
   getToken: async (shop?: string): Promise<GetTokenResponse> => {
     const { data } = await api.get<GetTokenResponse>("/channels/shopify/token", {
       params: shop ? { shop } : undefined,
@@ -54,7 +54,7 @@ export const shopifyApi = {
     return data;
   },
 
-  /** Generate or regenerate a fresh DemoPanel Store Token (UUID) */
+  /** Generate or regenerate a fresh SearchCraft Store Token (UUID) */
   generateToken: async (payload: GenerateTokenPayload): Promise<GenerateTokenResponse> => {
     const { data } = await api.post<GenerateTokenResponse>("/channels/shopify/token/generate", payload);
     return data;

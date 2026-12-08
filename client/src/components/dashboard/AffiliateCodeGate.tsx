@@ -90,7 +90,7 @@ export function AffiliateCodeGate() {
           </form>
 
           <p className="text-xs text-muted mt-4">
-            Can't find your code? Check your approval email from DemoPanel or contact{" "}
+            Can't find your code? Check your approval email from SearchCraft or contact{" "}
             <a href="mailto:support@demo-panel.local" className="text-primary hover:underline">
               support@demo-panel.local
             </a>

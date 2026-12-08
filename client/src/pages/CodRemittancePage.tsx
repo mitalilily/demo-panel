@@ -684,7 +684,7 @@ export function CodRemittancePage() {
               iconBg="bg-cyan-600"
               label="Bank Advance"
               value={formatCurrency(stats.bankAdvance ?? 0)}
-              subtext="Outstanding advance from DemoPanel"
+              subtext="Outstanding advance from SearchCraft"
               index={4}
             />
           )}

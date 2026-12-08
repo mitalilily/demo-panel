@@ -117,7 +117,7 @@ export function IdentifierStep({
         <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-primary mb-4">
           Seller sign-in
         </span>
-        <h2 className="text-2xl sm:text-3xl font-semibold text-foreground leading-tight mb-2">Sign in to Demo Panel</h2>
+        <h2 className="text-2xl sm:text-3xl font-semibold text-foreground leading-tight mb-2">Sign in to SearchCraft</h2>
         <p className="text-sm leading-6 text-muted">
           {loginMethod === "password"
             ? "Sign in with your email or phone number"

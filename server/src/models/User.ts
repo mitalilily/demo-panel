@@ -25,6 +25,7 @@ export interface IUser extends Document {
   firstName?: string;
   lastName?: string;
   role: UserRole;
+  isDemoData?: boolean;
   /**
    * Team membership: when set, this user is a sub-account of `parentUserId`
    * (the seller) and operates within that seller's data scope. Owners have
@@ -95,6 +96,7 @@ const userSchema = new Schema<IUser>(
     firstName: { type: String, trim: true },
     lastName: { type: String, trim: true },
     role: { type: String, enum: USER_ROLES, default: UserRole.USER },
+    isDemoData: { type: Boolean, default: false },
     parentUserId: {
       type: Schema.Types.ObjectId,
       ref: "User",

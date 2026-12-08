@@ -323,7 +323,7 @@ function validateRow(raw: Record<string, string>, pickups: PickupAddress[]): Val
 export const b2cBulkConfig: BulkUploadConfig<B2CBase, B2CCourier, CreateOrderPayload> = {
   flow: "B2C",
   title: "Bulk B2C Upload",
-  subtitle: "Upload B2C orders using the DemoPanel order sheet format. Columns marked with * are mandatory.",
+  subtitle: "Upload B2C orders using the SearchCraft order sheet format. Columns marked with * are mandatory.",
   backTo: "/orders/b2c",
 
   requiredColumns: REQUIRED_COLUMNS,

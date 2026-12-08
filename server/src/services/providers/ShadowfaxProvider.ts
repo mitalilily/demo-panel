@@ -290,7 +290,7 @@ export class ShadowfaxProvider extends BaseProvider {
     return {
       ...(meta.shadowfaxClientRequestId ? { client_request_id: String(meta.shadowfaxClientRequestId) } : {}),
       client_order_number: params.orderId,
-      warehouse_name: String(meta.warehouseName || meta.pickupLocationName || returnAddress.name || "DemoPanel Warehouse"),
+      warehouse_name: String(meta.warehouseName || meta.pickupLocationName || returnAddress.name || "SearchCraft Warehouse"),
       warehouse_address: [returnAddress.address_line_1, returnAddress.address_line_2].filter(Boolean).join(", "),
       destination_pincode: returnAddress.pincode,
       ...(returnAddress.unique_code ? { unique_code: returnAddress.unique_code } : {}),

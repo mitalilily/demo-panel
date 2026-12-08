@@ -10,7 +10,7 @@ if (!["client", "admin"].includes(app)) throw new Error("PANEL must be client or
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", app, "dist");
 const port = Number(process.env.PORT || (app === "client" ? 5111 : 5112));
 const apiPort = Number(process.env.API_PORT || 5113);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webp": "image/webp", ".pdf": "application/pdf" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff2": "font/woff2", ".ttf": "font/ttf", ".webp": "image/webp", ".pdf": "application/pdf" };
 const server = http.createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
@@ -51,5 +51,5 @@ server.on("upgrade", (req, socket, head) => {
   upstream.on("error", () => socket.destroy());
   socket.on("error", () => upstream.destroy());
 });
-server.listen(port, process.env.HOST || "0.0.0.0", () => console.log("Demo Panel " + app + " listening on " + port));
+server.listen(port, process.env.HOST || "0.0.0.0", () => console.log("SearchCraft " + app + " listening on " + port));
 process.on("SIGTERM", () => server.close(() => process.exit(0)));

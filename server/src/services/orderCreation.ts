@@ -204,6 +204,7 @@ export interface CreateOrderOptions {
 
 export async function createOrder(input: CreateOrderInput, options: CreateOrderOptions = {}): Promise<IOrder> {
   const start = Date.now();
+  if (await User.exists({ _id: input.userId, isDemoData: true })) throw new OrderCreationError(409, "Sample seller accounts cannot create live courier shipments. Use a real seller account for live bookings.");
 
   // The rate comes from the client; a quote fetched for COD must not be charged on a prepaid order.
   if (input.paymentType === "prepaid" && input.rate.codCharges > 0) {
@@ -445,7 +446,7 @@ export async function createOrder(input: CreateOrderInput, options: CreateOrderO
   });
 
   // Validate the local order document before the external courier call. If a
-  // required DemoPanel field is missing, we fail before creating an AWB.
+  // required SearchCraft field is missing, we fail before creating an AWB.
   await new Order(buildOrderDocument({ awb: `PENDING-${orderId}`, provider: courier.serviceProvider })).validate();
 
   if (input.rate.totalCharge > 0) {
@@ -619,7 +620,7 @@ export async function createOrder(input: CreateOrderInput, options: CreateOrderO
     });
   }
 
-  // 10c. Mark Shopify orders fulfilled in the Shopify App (orders created in DemoPanel are skipped)
+  // 10c. Mark Shopify orders fulfilled in the Shopify App (orders created in SearchCraft are skipped)
   syncOrderToShopify(order)
     .then(({ success }) => {
       if (success) return notifyShopifyFulfillment(order);

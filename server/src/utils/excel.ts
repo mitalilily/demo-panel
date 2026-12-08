@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 
-// ── DemoPanel finance workbook styling (same green/tan palette as the admin Finance pages) ──
+// ── SearchCraft finance workbook styling (same green/tan palette as the admin Finance pages) ──
 
 const BRAND = "FF546B41";
 const BRAND_DARK = "FF3C4E2E";
@@ -200,7 +200,7 @@ function addSummarySheet(wb: ExcelJS.Workbook, title: string, subtitle: string, 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function buildFinanceWorkbook(opts: { title: string; subtitle: string; summary: SummaryItem[]; sheets: SheetSpec<any>[] }) {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Demo Panel";
+  wb.creator = "SearchCraft";
   wb.created = new Date();
   addSummarySheet(wb, opts.title, opts.subtitle, opts.summary);
   for (const sheet of opts.sheets) addTableSheet(wb, sheet);

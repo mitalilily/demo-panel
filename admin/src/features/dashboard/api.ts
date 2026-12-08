@@ -9,6 +9,7 @@ export const dashboardApi = {
     if (filters?.to) params.to = filters.to;
     if (filters?.serviceProvider) params.serviceProvider = filters.serviceProvider;
     if (filters?.paymentType) params.paymentType = filters.paymentType;
+    if (filters?.userId) params.userId = filters.userId;
     const { data } = await api.get("/dashboard", { params });
     return data as AdminDashboardData;
   },

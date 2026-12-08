@@ -140,7 +140,7 @@ export function ConnectStorePage() {
   // Shopify form state
   const [storeUrl, setStoreUrl] = useState("");
 
-  // DemoPanel Store Token (UUID) state
+  // SearchCraft Store Token (UUID) state
   const [generatedUuid, setGeneratedUuid] = useState<string>("");
   const [savingStore, setSavingStore] = useState(false);
 
@@ -211,8 +211,8 @@ export function ConnectStorePage() {
     }
     const newUuid = crypto.randomUUID();
     setGeneratedUuid(newUuid);
-    toast.success("DemoPanel Store Token (UUID) Generated!", {
-      description: "Click 'Done & Save' to link and save your store in DemoPanel.",
+    toast.success("SearchCraft Store Token (UUID) Generated!", {
+      description: "Click 'Done & Save' to link and save your store in SearchCraft.",
     });
   };
 
@@ -236,7 +236,7 @@ export function ConnectStorePage() {
         setGeneratedUuid(res.storeToken);
       }
       toast.success("Shopify Store Saved Successfully!", {
-        description: `Linked ${cleanUrl}. Store Token is active in DemoPanel.`,
+        description: `Linked ${cleanUrl}. Store Token is active in SearchCraft.`,
       });
       await fetchBackendStores();
       setShopifyModalOpen(false);
@@ -302,7 +302,7 @@ export function ConnectStorePage() {
                 {store.storeToken && (
                   <div className="px-3 py-2 rounded-lg bg-background-elevated border border-border-light flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-xs uppercase font-bold text-muted tracking-wider">DemoPanel Store Token (UUID)</div>
+                      <div className="text-xs uppercase font-bold text-muted tracking-wider">SearchCraft Store Token (UUID)</div>
                       <div className="text-xs font-mono font-medium text-primary select-all truncate">{store.storeToken}</div>
                     </div>
                     <Button
@@ -504,13 +504,13 @@ export function ConnectStorePage() {
                 className="font-medium text-[#168594] dark:text-[#73C6CC] border-[#168594]/50 dark:border-[#73C6CC]/50 hover:border-[#168594] dark:hover:border-[#73C6CC] hover:text-[#168594] dark:hover:text-[#73C6CC]"
                 icon={<KeyRound size={16} />}
               >
-                Generate DemoPanel Store Token (UUID)
+                Generate SearchCraft Store Token (UUID)
               </Button>
             </div>
           ) : (
             <div className="space-y-1.5 pt-1">
               <label className="block text-xs font-semibold text-foreground dark:text-gray-200">
-                DemoPanel Store Token (UUID)
+                SearchCraft Store Token (UUID)
               </label>
               <div className="flex items-center gap-2 p-2.5 rounded-xl border border-border-light bg-background-elevated">
                 <span className="flex-1 font-mono text-xs font-semibold text-primary truncate select-all px-1">

@@ -1,3 +1,4 @@
+@import "./portal.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -435,7 +436,7 @@
   border: 1px solid color-mix(in srgb, var(--color-danger) 20%, transparent) !important;
 }
 
-/* Demo Panel workspace: calm surfaces and a consistent operational hierarchy. */
+/* SearchCraft workspace: calm surfaces and a consistent operational hierarchy. */
 html { color-scheme: light; }
 body { margin: 0; font-size: 16px; line-height: 1.5; }
 h1, h2, h3 { font-weight: 600; letter-spacing: -.025em; }

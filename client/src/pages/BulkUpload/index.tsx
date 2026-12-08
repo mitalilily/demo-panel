@@ -1038,7 +1038,7 @@ export function BulkUploadWizard<TBase, TCourier extends GenericCourierOption, T
               children: (
                 <div className="pt-1">
                   <p className="text-xs text-muted">
-                    Use the same column names as the DemoPanel order sheet. Optional pickup/courier fields can be blank; the system will use your primary pickup and courier-priority setting.
+                    Use the same column names as the SearchCraft order sheet. Optional pickup/courier fields can be blank; the system will use your primary pickup and courier-priority setting.
                   </p>
                   <div className="mt-3 max-h-[360px] overflow-y-auto pr-1">
                     <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">

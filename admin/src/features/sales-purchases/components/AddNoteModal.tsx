@@ -115,7 +115,7 @@ export default function AddNoteModal({ kind, open, onClose }: { kind: CourierNot
     >
       <p className="text-xs text-muted mb-4">
         {kind === "credit"
-          ? "The courier has reduced what DemoPanel owes. Enter the details from their credit note and upload their file."
+          ? "The courier has reduced what SearchCraft owes. Enter the details from their credit note and upload their file."
           : "The courier has added charges. Enter the details from their debit note and upload their file."}
       </p>
 

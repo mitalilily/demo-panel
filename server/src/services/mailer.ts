@@ -26,7 +26,7 @@ export async function sendEmail(params: SendEmailParams): Promise<boolean> {
 
 async function sendEmailViaSmtp(params: SendEmailParams): Promise<boolean> {
   const from = process.env.EMAIL_FROM ?? process.env.SMTP_USER;
-  const fromName = process.env.EMAIL_FROM_NAME ?? "Demo Panel";
+  const fromName = process.env.EMAIL_FROM_NAME ?? "SearchCraft";
   const port = Number(process.env.SMTP_PORT ?? 465);
   const secure = (process.env.SMTP_SECURE ?? String(port === 465)).toLowerCase() === "true";
 
@@ -60,7 +60,7 @@ async function sendEmailViaSmtp(params: SendEmailParams): Promise<boolean> {
 async function sendEmailViaBrevo(params: SendEmailParams): Promise<boolean> {
   const apiKey = process.env.BREVO_API_KEY;
   const from = process.env.EMAIL_FROM ?? "support@demo-panel.local";
-  const fromName = process.env.EMAIL_FROM_NAME ?? "Demo Panel";
+  const fromName = process.env.EMAIL_FROM_NAME ?? "SearchCraft";
 
   if (!apiKey) {
     logger.warn(`${TAG} BREVO_API_KEY not configured — skipping email to ${params.to}`);

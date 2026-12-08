@@ -847,7 +847,7 @@ export default function SellerAdvancesDashboardPage() {
               <Input placeholder="Seller's receiving bank" />
             </Form.Item>
             <Form.Item name="ourBankName" label="Our Bank Name">
-              <Input placeholder="DemoPanel's sending bank" />
+              <Input placeholder="SearchCraft's sending bank" />
             </Form.Item>
           </div>
           <Form.Item name="notes" label="Notes">

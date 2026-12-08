@@ -1,12 +1,11 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useSearchParams } from "react-router-dom";
 import AdminLayout from "@/components/layout/AdminLayout";
 import { PermissionRoute, ProtectedRoute, SuperadminRoute } from "@/components/auth/ProtectedRoute";
 import { PERMISSIONS } from "@/features/admin-staff/permissions";
 const LoginPage = lazy(() => import("@/features/auth/LoginPage"));
 const ForgotPasswordPage = lazy(() => import("@/features/auth/ForgotPasswordPage"));
-const DashboardPage = lazy(() => import("@/features/dashboard"));
-import ComingSoon from "@/components/common/ComingSoon";
+const DashboardPage = lazy(() => import("@/features/dashboard/ReferenceDashboard"));
 const OrdersPage = lazy(() => import("@/features/orders"));
 const OrderDetailPage = lazy(() => import("@/features/orders/components/OrderDetailPage"));
 const ServiceProvidersPage = lazy(() => import("@/features/service-providers"));
@@ -60,6 +59,7 @@ const WeightReconciliationPage = lazy(() => import("@/features/weight-reconcilia
 const RateCalculatorPage = lazy(() => import("@/features/rate-calculator"));
 const OrderTrackingPage = lazy(() => import("@/features/order-tracking"));
 const ReportsPage = lazy(() => import("@/features/reports"));
+const OperationalReportsPage = lazy(() => import("@/features/operations/OperationalReportsPage"));
 const BlogsListPage = lazy(() => import("@/features/blogs").then(m => ({ default: m.BlogsListPage })));
 const BlogEditorPage = lazy(() => import("@/features/blogs").then(m => ({ default: m.BlogEditorPage })));
 const SupportTicketsPage = lazy(() => import("@/features/support-tickets"));
@@ -71,6 +71,18 @@ const CreateTeamMemberPage = lazy(() => import("@/features/admin-staff/CreatePag
 const TeamMemberDetailPage = lazy(() => import("@/features/admin-staff/DetailPage"));
 const ActivityLogPage = lazy(() => import("@/features/activity-log"));
 const AccountSettingsPage = lazy(() => import("@/features/account"));
+const BillingPage = lazy(() => import("@/features/operations/BillingPage"));
+const OperationsPage = lazy(() => import("@/features/operations/OperationsPage"));
+const BookingPage = lazy(() => import("@/features/operations/BookingPage"));
+const InternationalPage = lazy(() => import("@/features/operations/InternationalPage"));
+const OperationalSettingsPage = lazy(() => import("@/features/operations/ConfigurationPage").then(m => ({ default: m.OperationalSettingsPage })));
+const CourierBrandsPage = lazy(() => import("@/features/operations/ConfigurationPage").then(m => ({ default: m.CourierBrandsPage })));
+const StaffRolesPage = lazy(() => import("@/features/operations/ConfigurationPage").then(m => ({ default: m.StaffRolesPage })));
+const WeightFreezesPage = lazy(() => import("@/features/operations/ReviewPages").then(m => ({ default: m.WeightFreezesPage })));
+const WebhookMonitorPage = lazy(() => import("@/features/operations/ReviewPages").then(m => ({ default: m.WebhookMonitorPage })));
+const ApiIntegrationPage = lazy(() => import("@/features/operations/ReviewPages").then(m => ({ default: m.ApiIntegrationPage })));
+
+function ReportsRouter() { const [params] = useSearchParams(); const report = params.get("report"); return report && report !== "orders" ? <OperationalReportsPage key={report} /> : <ReportsPage />; }
 
 export default function App() {
   return (
@@ -84,11 +96,26 @@ export default function App() {
       <Route element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
         {/* Dashboard */}
         <Route index element={<DashboardPage />} />
+        <Route path="billing" element={<BillingPage />} />
 
         {/* Orders & Reports */}
         <Route path="orders" element={<OrdersPage />} />
+        <Route path="orders/create" element={<PermissionRoute permission={PERMISSIONS.ORDER_BOOK}><BookingPage /></PermissionRoute>} />
+        <Route path="orders/bulk-create" element={<PermissionRoute permission={PERMISSIONS.ORDER_BOOK}><BookingPage bulk /></PermissionRoute>} />
+        <Route path="recipients" element={<OperationsPage key="recipients" resource="recipients" />} />
+        <Route path="warehouses" element={<OperationsPage key="warehouses" resource="warehouses" />} />
+        <Route path="pickup-requests" element={<OperationsPage key="pickups" resource="pickups" />} />
+        <Route path="contact-enquiries" element={<SuperadminRoute><OperationsPage key="enquiries" resource="enquiries" /></SuperadminRoute>} />
+        <Route path="recharge-requests" element={<PermissionRoute permission={PERMISSIONS.WALLET_VIEW}><OperationsPage key="recharges" resource="recharges" /></PermissionRoute>} />
+        <Route path="courier-brands" element={<SuperadminRoute><CourierBrandsPage /></SuperadminRoute>} />
+        <Route path="staff-roles" element={<SuperadminRoute><StaffRolesPage /></SuperadminRoute>} />
+        <Route path="operational-settings" element={<SuperadminRoute><OperationalSettingsPage /></SuperadminRoute>} />
+        <Route path="weight-freezes" element={<PermissionRoute permission={PERMISSIONS.WEIGHT_DISCREPANCY_MANAGE}><WeightFreezesPage /></PermissionRoute>} />
+        <Route path="weight-discrepancies" element={<WeightReconciliationPage />} />
+        <Route path="international" element={<PermissionRoute permission={PERMISSIONS.INTERNATIONAL_MANAGE}><InternationalPage /></PermissionRoute>} />
+        <Route path="webhooks" element={<PermissionRoute permission={PERMISSIONS.WEBHOOK_MANAGE}><WebhookMonitorPage /></PermissionRoute>} />
         <Route path="orders/:id" element={<OrderDetailPage />} />
-        <Route path="reports" element={<ReportsPage />} />
+        <Route path="reports" element={<ReportsRouter />} />
         <Route path="activity-log" element={<SuperadminRoute><ActivityLogPage /></SuperadminRoute>} />
 
         {/* Operations */}
@@ -155,12 +182,12 @@ export default function App() {
         <Route path="courier-ar/:id" element={<PermissionRoute permission={PERMISSIONS.COURIER_AR_MANAGE}><BatchDetailPage /></PermissionRoute>} />
         <Route path="courier-billing" element={<PermissionRoute permission={PERMISSIONS.COURIER_BILLING_MANAGE}><CourierBillingPage /></PermissionRoute>} />
         <Route path="courier-billing/:id" element={<PermissionRoute permission={PERMISSIONS.COURIER_BILLING_MANAGE}><CourierInvoiceDetailPage /></PermissionRoute>} />
-        <Route path="dispute-management" element={<ComingSoon title="Dispute Management" />} />
+        <Route path="dispute-management" element={<WeightReconciliationPage />} />
 
         {/* Tools */}
         <Route path="rate-calculator" element={<RateCalculatorPage />} />
         <Route path="order-tracking" element={<OrderTrackingPage />} />
-        <Route path="api-integration" element={<ComingSoon title="API Integration" />} />
+        <Route path="api-integration" element={<ApiIntegrationPage />} />
 
         {/* Blogs — superadmin only */}
         <Route path="blogs" element={<SuperadminRoute><BlogsListPage /></SuperadminRoute>} />

@@ -8,6 +8,10 @@ import {
   PanelLeftOpen,
   CheckCheck,
   Settings as SettingsIcon,
+  Search,
+  Plus,
+  Calculator,
+  Truck,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
@@ -33,7 +37,8 @@ interface AdminHeaderProps {
 }
 
 function getDisplayName(user: User): string {
-  if (user.firstName && user.lastName) return `${user.firstName} ${user.lastName}`;
+  if (user.firstName && user.lastName)
+    return `${user.firstName} ${user.lastName}`;
   return user.name ?? "Admin";
 }
 
@@ -41,15 +46,25 @@ function getInitials(user: User | null): string {
   if (!user) return "AD";
   const name = getDisplayName(user);
   if (name !== "Admin") {
-    return name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
   }
   return (user.email?.[0] ?? "A").toUpperCase();
 }
 
-export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onToggleSidebar }: AdminHeaderProps) {
+export default function AdminHeader({
+  onMobileMenuOpen,
+  sidebarCollapsed,
+  onToggleSidebar,
+}: AdminHeaderProps) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const pageTitle = getActiveLabel(pathname);
+  const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -90,10 +105,18 @@ export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onTogg
   useEffect(() => {
     if (!menuOpen && !bellOpen) return;
     function handleClickOutside(e: MouseEvent) {
-      if (menuOpen && menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      if (
+        menuOpen &&
+        menuRef.current &&
+        !menuRef.current.contains(e.target as Node)
+      ) {
         setMenuOpen(false);
       }
-      if (bellOpen && bellRef.current && !bellRef.current.contains(e.target as Node)) {
+      if (
+        bellOpen &&
+        bellRef.current &&
+        !bellRef.current.contains(e.target as Node)
+      ) {
         setBellOpen(false);
       }
     }
@@ -101,14 +124,18 @@ export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onTogg
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [menuOpen, bellOpen]);
 
-  const handleItemClick = (id: string, readAt: string | null, link?: string) => {
+  const handleItemClick = (
+    id: string,
+    readAt: string | null,
+    link?: string,
+  ) => {
     if (!readAt) markRead.mutate(id);
     setBellOpen(false);
     if (link) navigate(link);
   };
 
   return (
-    <header className="sticky top-0 z-20 h-14 bg-background-elevated border-b border-border-light flex items-center justify-between px-4 sm:px-6 shrink-0">
+    <header className="portal-header">
       {/* Left */}
       <div className="flex items-center gap-1">
         <button
@@ -128,18 +155,49 @@ export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onTogg
             <PanelLeftClose className="w-[18px] h-[18px]" />
           )}
         </button>
-        <h1 className="text-sm font-semibold text-foreground ml-1">{pageTitle}</h1>
+        <h1 className="text-sm font-semibold text-foreground ml-1">
+          {pageTitle}
+        </h1>
       </div>
 
       {/* Right */}
-      <div className="flex items-center gap-1.5">
-        <ThemeToggle />
+      <div className="portal-header-tools">
+        <form
+          className="portal-global-search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (search.trim())
+              navigate(`/orders?search=${encodeURIComponent(search.trim())}`);
+          }}
+        >
+          <Search size={17} />
+          <input
+            aria-label="Search orders by AWB or order ID"
+            placeholder="Search Order By AWB Number & Order Id"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </form>
+        <div className="portal-quick-actions">
+          <Link to="/orders/create" title="Add an Order">
+            <Plus size={18} />
+          </Link>
+          <Link to="/rate-calculator" title="Rate Calculator">
+            <Calculator size={18} />
+          </Link>
+          <Link to="/order-tracking" title="Track Shipments">
+            <Truck size={18} />
+          </Link>
+        </div>
+        <span className="hidden">
+          <ThemeToggle />
+        </span>
 
         {/* Notification bell */}
         <div className="relative" ref={bellRef}>
           <button
             onClick={() => setBellOpen((v) => !v)}
-            className="relative p-2 rounded-lg hover:bg-background text-muted hover:text-foreground transition-colors duration-150"
+            className="portal-bell"
             title="Notifications"
           >
             <Bell className="w-[18px] h-[18px]" />
@@ -154,7 +212,9 @@ export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onTogg
             <div className="absolute right-0 mt-2 w-[360px] max-h-[480px] rounded-lg border border-border-light bg-background-elevated shadow-lg overflow-hidden flex flex-col">
               <div className="px-3 py-2.5 border-b border-border-light flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-foreground">Notifications</span>
+                  <span className="text-xs font-semibold text-foreground">
+                    Notifications
+                  </span>
                   {unreadCount > 0 && (
                     <span className="text-xs font-semibold text-accent bg-accent/10 px-1.5 py-0.5 rounded-full">
                       {unreadCount} new
@@ -184,7 +244,9 @@ export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onTogg
 
               <div className="overflow-y-auto flex-1">
                 {isLoading ? (
-                  <div className="py-8 text-center text-xs text-muted">Loading…</div>
+                  <div className="py-8 text-center text-xs text-muted">
+                    Loading…
+                  </div>
                 ) : items.length === 0 ? (
                   <div className="px-4 py-8 text-center">
                     <Bell className="w-8 h-8 text-muted/40 mx-auto mb-2" />
@@ -215,7 +277,9 @@ export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onTogg
                                 {timeAgo(n.createdAt)}
                               </span>
                             </div>
-                            <p className="text-xs text-muted mt-0.5 line-clamp-2">{n.body}</p>
+                            <p className="text-xs text-muted mt-0.5 line-clamp-2">
+                              {n.body}
+                            </p>
                           </div>
                         </div>
                       </li>
@@ -239,9 +303,15 @@ export default function AdminHeader({ onMobileMenuOpen, sidebarCollapsed, onTogg
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="w-8 h-8 rounded-full bg-primary-bg flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-primary/30 transition-all duration-150"
+            className="portal-profile"
           >
-            <span className="text-xs font-semibold text-primary">{getInitials(user)}</span>
+            <span className="portal-avatar">{getInitials(user)}</span>
+            <span>
+              <strong>
+                {user ? getDisplayName(user) : "SearchCraft Admin"}
+              </strong>
+              <small>Admin</small>
+            </span>
           </button>
 
           {menuOpen && (

@@ -1,3 +1,4 @@
+import { DashboardOperations } from "@/features/operations/OperationalReportsPage";
 import { useState } from "react";
 import { Typography, Card, Table, Tag, Tabs, Select } from "antd";
 import {
@@ -997,6 +998,8 @@ export default function DashboardPage() {
           )}
         </Card>
       </div>
+
+      <DashboardOperations from={dateFrom} to={dateTo} />
 
       {/* ── 7. Top States ── */}
       <Card className="!border-border" title={`Top States (${periodLabel})`}>

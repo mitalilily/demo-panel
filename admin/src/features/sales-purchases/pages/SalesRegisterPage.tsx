@@ -168,7 +168,7 @@ export default function SalesRegisterPage() {
         {...BACK}
         icon={ArrowUpFromLine}
         title="Sales Register"
-        subtitle="Every freight invoice DemoPanel issued to sellers"
+        subtitle="Every freight invoice SearchCraft issued to sellers"
         right={
           <Button icon={<Download size={14} />} loading={exporting} onClick={exportCsv}>
             Export Excel

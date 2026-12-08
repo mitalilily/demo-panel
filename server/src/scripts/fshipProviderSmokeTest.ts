@@ -19,7 +19,7 @@ const payload = provider.buildForwardOrderPayload(
     paymentType: "cod",
     orderDate: "2026-09-09",
     pickup: {
-      contactName: "DemoPanel Warehouse",
+      contactName: "SearchCraft Warehouse",
       phone: "9999999999",
       addressLine1: "Warehouse Address",
       city: "Delhi",

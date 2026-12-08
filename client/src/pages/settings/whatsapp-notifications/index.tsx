@@ -136,7 +136,7 @@ function WhatsappBubble({ body, buttons }: { body: string; buttons: TemplatePrev
           />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-[12px] font-semibold text-white truncate">DemoPanel</p>
+          <p className="text-[12px] font-semibold text-white truncate">SearchCraft</p>
         </div>
         <span className="text-[9px] bg-[#25D366] text-white px-1.5 py-0.5 rounded-full font-medium">Official</span>
       </div>
@@ -298,7 +298,7 @@ function LandingScreen({ onGetStarted }: { onGetStarted: () => void }) {
       </div>
 
       <p className="text-xs text-muted text-center">
-        Messages are charged at ₹0.99 per message, deducted automatically from your DemoPanel wallet.
+        Messages are charged at ₹0.99 per message, deducted automatically from your SearchCraft wallet.
       </p>
     </div>
   );

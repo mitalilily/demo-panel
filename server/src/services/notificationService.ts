@@ -6,9 +6,8 @@ import { NotificationPreference } from "../models/NotificationPreference.js";
 import { User, UserRole } from "../models/User.js";
 import { renderTemplate } from "../utils/template.js";
 import { sendEmail } from "./mailer.js";
-// WhatsApp channel is not supported at the moment — keep the import commented
-// so it can be re-enabled once the Meta Cloud API integration is ready.
-// import { sendWhatsApp } from "./whatsapp.js";
+import { sendWhatsApp } from "./whatsapp.js";
+import { readSetting } from "./operationalSettings.js";
 import { emitToUser } from "./realtime.js";
 
 const TAG = "[Notify]";
@@ -55,7 +54,8 @@ export async function notify(input: NotifyInput): Promise<void> {
 
   // Global template variables — available to every event template so copy
   // and redirect links stay in sync with deployment config.
-  const BRAND = "Demo Panel";
+  const companySettings = await readSetting("general");
+  const BRAND = companySettings.value.companyName || "SearchCraft";
   const APP_URL = process.env.CLIENT_URL ?? "http://localhost:5173";
   const ADMIN_URL = process.env.ADMIN_URL ?? "http://localhost:5174";
   const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL ?? "support@demo-panel.local";
@@ -111,7 +111,8 @@ export async function notify(input: NotifyInput): Promise<void> {
   }
 
   // ── Email ──
-  if (channels.email && eventDef.email) {
+  const sampleAccount = userId ? await User.exists({ _id: userId, isDemoData: true }) : null;
+  if (!sampleAccount && channels.email && eventDef.email) {
     const to = input.overrideEmail ?? user?.email;
     if (to) {
       const subject = renderTemplate(eventDef.email.subject, mergedData);
@@ -121,18 +122,16 @@ export async function notify(input: NotifyInput): Promise<void> {
     }
   }
 
-  // ── WhatsApp (disabled) ──
-  // WhatsApp delivery is currently unsupported. The preference UI hides the
-  // channel and the send call is commented out until the Meta Cloud API
-  // integration is finalised.
-  // if (channels.whatsapp && eventDef.whatsapp) {
-  //   const to = input.overridePhone ?? user?.phone;
-  //   if (to) {
-  //     const body = renderTemplate(eventDef.whatsapp.body, mergedData);
-  //     const ok = await sendWhatsApp({ to, body });
-  //     if (ok) delivered.push("whatsapp");
-  //   }
-  // }
+  if (!sampleAccount && channels.whatsapp && eventDef.whatsapp) {
+    const to = input.overridePhone ?? user?.phone;
+    if (to) {
+      const configuration = await readSetting("whatsapp");
+      const template = configuration.value.templates?.find((row: any) => row.event === eventDef.key);
+      const body = renderTemplate(eventDef.whatsapp.body, mergedData);
+      const ok = await sendWhatsApp({ to, body, ...(template ? { templateName: template.name, language: template.language } : {}) });
+      if (ok) delivered.push("whatsapp");
+    }
+  }
 
   logger.info(`${TAG} ${eventDef.key} → user=${userId ?? "anon"} delivered=[${delivered.join(",")}]`);
 }

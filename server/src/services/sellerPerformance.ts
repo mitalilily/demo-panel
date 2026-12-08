@@ -11,7 +11,7 @@ import { attemptedCond, attemptedKpiFields, hadAttemptCond, percentOf } from "./
  * Seller Performance: each seller's operational and financial health for a
  * period — NOT profit. Revenue, courier cost and margin are Seller P&L's job
  * (see sellerPnl.ts); this module never computes or returns them, so the two
- * pages stay distinct, as DemoPanel treats them.
+ * pages stay distinct, as SearchCraft treats them.
  *
  * Delivery Rate / NDR Rate / RTO Rate all share one denominator — "attempted"
  * orders, i.e. ones that reached (or are at) the customer's door — using the
@@ -249,7 +249,7 @@ export interface SellerTopProduct {
 /**
  * Some product names in the catalog were saved with their UTF-8 bytes
  * mis-decoded as Latin-1 before being re-saved (e.g. the apostrophe in
- * "Women's" became "â€™") — this re-decodes them back to the real text.
+ * "Women's" became "’") — this re-decodes them back to the real text.
  * Re-decoding is only attempted on strings that actually contain a byte in
  * that range, and the result is discarded (original kept) unless it comes
  * back clean, so a name that was never mis-decoded is never touched. This

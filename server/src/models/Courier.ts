@@ -3,6 +3,7 @@ import mongoose, { Schema, type Document } from "mongoose";
 export interface ICourier extends Document {
   _id: mongoose.Types.ObjectId;
   name: string;
+  brandId?: mongoose.Types.ObjectId | null;
   serviceProvider: string;
   courierType: "manual" | "delivery";
   businessType: string[];
@@ -15,6 +16,7 @@ export interface ICourier extends Document {
 
 const courierSchema = new Schema<ICourier>(
   {
+    brandId: { type: Schema.Types.ObjectId, ref: "CourierBrand", default: null, index: true },
     name: {
       type: String,
       required: true,
