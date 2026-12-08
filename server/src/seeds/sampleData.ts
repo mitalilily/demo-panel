@@ -8,6 +8,7 @@ import { Order } from "../models/Order.js";
 import { Courier } from "../models/Courier.js";
 import { PickupAddress } from "../models/PickupAddress.js";
 import { Wallet } from "../models/Wallet.js";
+import { BankAccount, BankAccountStatus } from "../models/BankAccount.js";
 import {
   WalletTransaction,
   TransactionType,
@@ -145,6 +146,24 @@ try {
       ) {
         existing.isDemoData = true;
         existing.businessName = businesses[s];
+        existing.contactNumber ||= "9990001000";
+        existing.set({
+          name: "Aanya Sample",
+          firstName: "Aanya",
+          lastName: "Sample",
+          brandName: "Cedar Lifestyle (Sample)",
+          address: "101 Sample Business Park, Fort (Demo address)",
+          city: "Mumbai",
+          state: "Maharashtra",
+          pincode: "400001",
+          supportEmail: "support@sample.searchcraft.invalid",
+          website: "https://app.searchcraftdigital.tech",
+          sellsOn: ["Website", "Marketplace"],
+          monthlyShipmentVolume: "100-500",
+          integrationsOfInterest: ["Shopify", "WooCommerce"],
+          onboardingComplete: true,
+          isVerified: true,
+        });
         await existing.save();
         seller = existing;
       }
@@ -164,6 +183,18 @@ try {
     });
     const userId = seller._id;
     sampleSellerIds.push(userId);
+    await sample(BankAccount, `bank-${s}`, {
+      userId,
+      type: "bank_account",
+      accountHolderName: `${businesses[s]} - DEMO ONLY`,
+      accountNumber: `00000000000${s}`,
+      ifscCode: "DEMO0000000",
+      bankName: "Sample Bank (Fictitious)",
+      branchName: "Demo Branch - not a real bank account",
+      accountType: "current",
+      isPrimary: true,
+      status: BankAccountStatus.PENDING,
+    });
     await KycDocument.updateOne(
       { userId },
       {

@@ -22,9 +22,9 @@ else:
     credentials.chmod(0o600)
 access = secure / "panel-access.txt"
 access.write_text(
-    "Demo Panel access\n\nSeller: https://demo-panel-seller.72.60.96.97.sslip.io\nEmail: " + values["seller_email"] +
+    "Demo Panel access\n\nSeller: https://app.searchcraftdigital.tech\nEmail: " + values["seller_email"] +
     "\nPassword: " + values["seller_password"] +
-    "\n\nAdmin: https://demo-panel-admin.72.60.96.97.sslip.io\nEmail: " + values["admin_email"] +
+    "\n\nAdmin: https://admin.searchcraftdigital.tech\nEmail: " + values["admin_email"] +
     "\nPassword: " + values["admin_password"] + "\n"
 )
 access.chmod(0o600)
@@ -36,15 +36,15 @@ init.write_text('db.getSiblingDB("demo_panel").createUser({user: "demo_panel_app
 init.chmod(0o644)
 env = {
     "NODE_ENV": "production", "HOST": "127.0.0.1", "PORT": "5113",
-    "CLIENT_URL": "https://demo-panel-seller.72.60.96.97.sslip.io", "ADMIN_URL": "https://demo-panel-admin.72.60.96.97.sslip.io",
-    "API_PUBLIC_URL": "https://demo-panel-api.72.60.96.97.sslip.io/api",
+    "CLIENT_URL": "https://app.searchcraftdigital.tech", "ADMIN_URL": "https://admin.searchcraftdigital.tech",
+    "API_PUBLIC_URL": "https://api.searchcraftdigital.tech/api",
     "MONGODB_URI": "mongodb://demo_panel_app:" + values["database_app"] + "@127.0.0.1:27390/demo_panel?authSource=demo_panel&retryWrites=false",
     "JWT_SECRET": values["jwt"], "METRICS_TOKEN": values["metrics"], "COOKIE_SECURE": "true",
     "BOOTSTRAP_ADMIN_EMAIL": values["admin_email"], "BOOTSTRAP_ADMIN_PASSWORD": values["admin_password"],
     "DEMO_SELLER_EMAIL": values["seller_email"], "DEMO_SELLER_PASSWORD": values["seller_password"],
-    "RUN_CRONS": "false", "LOG_LEVEL": "info", "EMAIL_FROM_NAME": "Demo Panel",
+    "RUN_CRONS": "false", "LOG_LEVEL": "info", "EMAIL_FROM_NAME": "SearchCraft",
     "EMAIL_FROM": "support@demo-panel.local", "SUPPORT_EMAIL": "support@demo-panel.local",
-    "TRACKING_BASE_URL": "https://demo-panel-seller.72.60.96.97.sslip.io/track",
+    "TRACKING_BASE_URL": "https://app.searchcraftdigital.tech/track",
     "PUPPETEER_CACHE_DIR": "/opt/demo-panel/.cache/puppeteer",
     "XDG_CONFIG_HOME": "/opt/demo-panel/.cache/chrome-config",
     "XDG_CACHE_HOME": "/opt/demo-panel/.cache",

@@ -108,8 +108,8 @@ const wrap = (bodyHtml: string, opts: WrapOptions = {}): string => {
                 <a href="{{appUrl}}" target="_blank" rel="noopener"
                    style="text-decoration: none; display: inline-block;">
                   <img src="{{emailLogoUrl}}"
-                       width="260" alt="{{brand}}"
-                       style="display: block; width: 260px; max-width: 100%; height: auto; border: 0;" />
+                       width="72" alt="{{brand}}"
+                       style="display: block; width: 72px; max-width: 100%; height: auto; border: 0;" />
                 </a>
               </td>
             </tr>

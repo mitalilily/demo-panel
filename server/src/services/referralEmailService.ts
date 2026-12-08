@@ -71,7 +71,7 @@ export async function sendReferralApprovalEmail({
         .email-shell { padding: 12px 8px !important; }
         .email-card { border-radius: 12px !important; }
         .email-content { padding: 20px 18px !important; }
-        .email-logo { width: 140px !important; }
+        .email-logo { width: 64px !important; height: auto !important; }
         .cta-btn { display: block !important; width: 100% !important; text-align: center !important; padding: 14px 20px !important; box-sizing: border-box !important; }
         .info-col { width: 100% !important; display: block !important; }
       }
@@ -100,8 +100,8 @@ export async function sendReferralApprovalEmail({
                   <tr>
                     <td align="left" valign="middle">
                       <a href="${clientUrl}" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block;">
-                        <img class="email-logo" src="${emailLogoUrl}" width="168" height="42" alt="SearchCraft Logistics"
-                             style="display: block; width: 168px; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none; font-weight: bold; font-size: 20px; color: ${BRAND_PRIMARY};" />
+                        <img class="email-logo" src="${emailLogoUrl}" width="72" height="72" alt="SearchCraft Logistics"
+                             style="display: block; width: 72px; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none; font-weight: bold; font-size: 20px; color: ${BRAND_PRIMARY};" />
                       </a>
                     </td>
                     <td align="right" valign="middle">
@@ -251,7 +251,7 @@ export async function sendReferralSubmissionEmail({
         .email-shell { padding: 12px 8px !important; }
         .email-card { border-radius: 12px !important; }
         .email-content { padding: 20px 18px !important; }
-        .email-logo { width: 140px !important; }
+        .email-logo { width: 64px !important; height: auto !important; }
         .cta-btn { display: block !important; width: 100% !important; text-align: center !important; padding: 14px 20px !important; box-sizing: border-box !important; }
       }
     </style>
@@ -277,8 +277,8 @@ export async function sendReferralSubmissionEmail({
                   <tr>
                     <td align="left" valign="middle">
                       <a href="${clientUrl}" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block;">
-                        <img class="email-logo" src="${emailLogoUrl}" width="168" height="42" alt="SearchCraft Logistics"
-                             style="display: block; width: 168px; max-width: 100%; height: auto; border: 0;" />
+                        <img class="email-logo" src="${emailLogoUrl}" width="72" height="72" alt="SearchCraft Logistics"
+                             style="display: block; width: 72px; max-width: 100%; height: auto; border: 0;" />
                       </a>
                     </td>
                     <td align="right" valign="middle">

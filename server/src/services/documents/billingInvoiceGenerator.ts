@@ -280,7 +280,8 @@ function drawHeader(doc: PDFKit.PDFDocument) {
   const logoPath = getLogoPath();
   try {
     if (!logoPath) throw new Error("Invoice logo not found");
-    doc.image(logoPath, PAGE.margin + 12, 26, { width: 170 });
+    doc.image(logoPath, PAGE.margin + 12, 34, { fit: [56, 48] });
+    doc.font("Helvetica-Bold").fontSize(17).fillColor("#fff8ec").text("SearchCraft", PAGE.margin + 72, 48);
   } catch {
     doc.font("Helvetica-Bold").fontSize(20).fillColor("#fff8ec").text(PLATFORM_DISPLAY_NAME.toLowerCase(), PAGE.margin + 16, 48);
   }

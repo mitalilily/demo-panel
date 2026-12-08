@@ -4,9 +4,9 @@ Seller operations, administration, and an Express API, branded for SearchCraft D
 
 | Application | VPS address |
 | --- | --- |
-| Seller | https://demo-panel-seller.72.60.96.97.sslip.io |
-| Administration | https://demo-panel-admin.72.60.96.97.sslip.io |
-| API health | https://demo-panel-api.72.60.96.97.sslip.io/api/health |
+| Seller | https://app.searchcraftdigital.tech |
+| Administration | https://admin.searchcraftdigital.tech |
+| API health | https://api.searchcraftdigital.tech/api/health |
 
 The application uses Node 24, React, Vite, TypeScript, and MongoDB. Project collections use the demo_panel_ prefix, and generated business references use DP-.
 
@@ -55,7 +55,7 @@ Everything for this project lives under /opt/demo-panel:
 | demo-panel-mongo | MongoDB container, loopback port 27390 |
 | demo-panel-pm2.service | Startup service for three application processes |
 
-Demo Panel has its own Nginx virtual-host file. Existing project configurations remain unchanged. The temporary sslip.io hostnames resolve directly to this VPS; the application is hosted entirely on the VPS.
+Demo Panel has its own Nginx virtual-host file. Existing project configurations remain unchanged. The SearchCraft subdomains resolve directly to this VPS. Existing temporary aliases redirect to the matching SearchCraft domain. DNS, certificates and demo access are documented in [deploy/SEARCHCRAFT-DOMAIN.md](deploy/SEARCHCRAFT-DOMAIN.md).
 
     sudo -u demo-panel env PM2_HOME=/opt/demo-panel/.pm2 \
       PATH=/opt/demo-panel/runtime/node/bin:/usr/bin:/bin pm2 ls
