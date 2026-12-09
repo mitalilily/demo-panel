@@ -60,8 +60,8 @@ export interface ColorPalette {
 /* ── Light palette ── */
 
 export const lightColors: ColorPalette = {
-  primary: "#168594",
-  primaryHover: "#106A77",
+  primary: "#087C88",
+  primaryHover: "#06636D",
   primaryBg: "rgba(22, 133, 148, 0.16)",
   primaryLight: "#D6E7EA",
 
@@ -71,9 +71,9 @@ export const lightColors: ColorPalette = {
 
   text: "#17191F",
   textSecondary: "#626872",
-  textTertiary: "#70858E",
+  textTertiary: "#5D707A",
 
-  border: "#DDE1E7",
+  border: "#81919D",
   borderLight: "#E7E8EB",
 
   bg: "#F7F8FA",
@@ -154,8 +154,8 @@ export const darkColors: ColorPalette = {
 export const theme = {
   color: lightColors,
   fontFamily: {
-    sans: "'Manrope', Arial, sans-serif",
-    display: "'Manrope', Arial, sans-serif",
+    sans: "'Manrope UI', Arial, sans-serif",
+    display: "'Manrope UI', Arial, sans-serif",
   },
   radius: {
     sm: 6,

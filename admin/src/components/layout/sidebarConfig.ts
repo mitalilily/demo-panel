@@ -1,465 +1,96 @@
-import {
-  AlertTriangle,
-  Bell,
-  BookOpen,
-  Calculator,
-  ClipboardList,
-  Coins,
-  CreditCard,
-  Gift,
-  HelpCircle,
-  LayoutDashboard,
-  MapPin,
-  PackageOpen,
-  PenSquare,
-  PenTool,
-  Receipt,
-  Search,
-  ShieldCheck,
-  Scale,
-  Star,
-  Truck,
-  Undo2,
-  UserCircle2,
-  UserCog,
-  Users,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { LayoutDashboard, Package, Scale, Banknote, ReceiptText, Warehouse, ChartNoAxesCombined, Calculator, Settings2, UsersRound, BookOpenText, LifeBuoy, Truck, FileBarChart, CircleUserRound, Bell, ShieldCheck, ClipboardList, Globe2, Webhook, History, Wallet, CreditCard } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { PERMISSIONS } from "@/features/admin-staff/permissions";
-
-export interface NavItem {
-  label: string;
-  path: string;
-  icon: LucideIcon;
-  /** When set, only users with this role see the entry. Default: visible to all admins. */
-  requiresRole?: "superadmin";
-  /** When set, only users with this permission see the entry (superadmins always do). */
-  requiresPermission?: string;
-}
-
-export interface NavGroup {
-  label: string;
-  icon: LucideIcon;
-  items: NavItem[];
-  /** When set, only users with this role see the group. */
-  requiresRole?: "superadmin";
-}
-
+export interface NavItem { label:string; path:string; icon:LucideIcon; requiresRole?:"superadmin"; requiresPermission?:string; }
+export interface NavGroup { label:string; icon:LucideIcon; items:NavItem[]; requiresRole?:"superadmin"; }
 export type SidebarEntry = NavItem | NavGroup;
-
-function isGroup(entry: SidebarEntry): entry is NavGroup {
-  return "items" in entry;
-}
-
-export { isGroup };
-
-/**
- * Sidebar groups, organized by user task instead of internal data model.
- *
- * Sequence runs from "most-frequent daily work" to "rare admin / setup":
- *   1. Dashboard          — first thing they see
- *   2. Order Management   — day-to-day order work (Orders, NDR, RTO, Tracking)
- *   3. Sellers            — managing seller accounts (Sellers, Plans*, Team Members*)
- *   4. Support            — tickets (sits with seller-facing daily work)
- *   5. Finance            — money flows (Invoices, COD Remittance, Wallet)
- *   6. Insights           — Reports, Activity Log*
- *   7. Tools              — utilities (Rate Calculator)
- *   8. Configuration*     — platform setup (couriers, pricing, plans, serviceability)
- *   9. Marketing*         — Blogs
- *   10. Settings          — Account / Notifications
- *
- * Items marked * are superadmin-only.
- */
-export const sidebarConfig: SidebarEntry[] = [
-  { label: "Dashboard", path: "/", icon: LayoutDashboard },
-  { label: "Billing", path: "/billing", icon: Receipt },
-  {
-    label: "Operational Reports",
-    icon: BookOpen,
-    items: [
-      {
-        label: "User Wise Report",
-        path: "/reports?report=user_wise",
-        icon: Users,
-        requiresPermission: PERMISSIONS.REPORT_PREVIEW,
-      },
-      {
-        label: "Shipping Summary",
-        path: "/reports?report=shipping_summary",
-        icon: Truck,
-        requiresPermission: PERMISSIONS.REPORT_PREVIEW,
-      },
-      {
-        label: "Recharge History",
-        path: "/reports?report=recharge_history",
-        icon: CreditCard,
-        requiresPermission: PERMISSIONS.WALLET_VIEW_TRANSACTIONS,
-      },
-      {
-        label: "Shipping Charges",
-        path: "/reports?report=shipping_charges",
-        icon: Receipt,
-        requiresPermission: PERMISSIONS.DASHBOARD_VIEW_FINANCIALS,
-      },
-      {
-        label: "Billing Invoice Report",
-        path: "/reports?report=billing_invoices",
-        icon: Receipt,
-        requiresPermission: PERMISSIONS.INVOICE_VIEW,
-      },
-    ],
-  },
-
-  {
-    label: "Order Management",
-    icon: PackageOpen,
-    items: [
-      { label: "Orders", path: "/orders", icon: PackageOpen },
-      {
-        label: "Create Shipment",
-        path: "/orders/create",
-        icon: PackageOpen,
-        requiresPermission: PERMISSIONS.ORDER_BOOK,
-      },
-      {
-        label: "Bulk Booking",
-        path: "/orders/bulk-create",
-        icon: ClipboardList,
-        requiresPermission: PERMISSIONS.ORDER_BOOK,
-      },
-      { label: "Recipients", path: "/recipients", icon: Users },
-      { label: "Warehouses", path: "/warehouses", icon: MapPin },
-      { label: "Pickup Requests", path: "/pickup-requests", icon: Truck },
-      {
-        label: "Weight Freezes",
-        path: "/weight-freezes",
-        icon: Scale,
-        requiresPermission: PERMISSIONS.WEIGHT_DISCREPANCY_MANAGE,
-      },
-      {
-        label: "International",
-        path: "/international",
-        icon: Truck,
-        requiresPermission: PERMISSIONS.INTERNATIONAL_MANAGE,
-      },
-      {
-        label: "Failed Deliveries (NDR)",
-        path: "/ops/ndr",
-        icon: AlertTriangle,
-      },
-      { label: "Returns (RTO)", path: "/ops/rto", icon: Undo2 },
-      { label: "Order Tracking", path: "/order-tracking", icon: Search },
-    ],
-  },
-
-  {
-    label: "Sellers",
-    icon: Users,
-    items: [
-      { label: "Sellers", path: "/users-management", icon: Users },
-      {
-        label: "Plans",
-        path: "/plans",
-        icon: Star,
-        requiresRole: "superadmin",
-      },
-      {
-        label: "Team Members",
-        path: "/team-members",
-        icon: UserCog,
-        requiresRole: "superadmin",
-      },
-      {
-        label: "Staff Roles",
-        path: "/staff-roles",
-        icon: ShieldCheck,
-        requiresRole: "superadmin",
-      },
-    ],
-  },
-
-  {
-    label: "Referrals",
-    path: "/referrals",
-    icon: Gift,
-    requiresRole: "superadmin",
-  },
-
-  { label: "Support", path: "/support-tickets", icon: HelpCircle },
-  {
-    label: "Recharge Requests",
-    path: "/recharge-requests",
-    icon: CreditCard,
-    requiresPermission: PERMISSIONS.WALLET_VIEW,
-  },
-  {
-    label: "Contact Enquiries",
-    path: "/contact-enquiries",
-    icon: BookOpen,
-    requiresRole: "superadmin",
-  },
-  {
-    label: "Courier Brands",
-    path: "/courier-brands",
-    icon: Truck,
-    requiresRole: "superadmin",
-  },
-  {
-    label: "Operational Settings",
-    path: "/operational-settings",
-    icon: Wrench,
-    requiresRole: "superadmin",
-  },
-  {
-    label: "Webhook Delivery",
-    path: "/webhooks",
-    icon: Wrench,
-    requiresPermission: PERMISSIONS.WEBHOOK_MANAGE,
-  },
-
-  {
-    label: "Finance",
-    icon: Receipt,
-    items: [
-      {
-        label: "Finance Dashboard",
-        path: "/finance",
-        icon: LayoutDashboard,
-        requiresRole: "superadmin",
-      },
-      { label: "Invoices", path: "/billing-invoices", icon: Receipt },
-      { label: "COD Remittance", path: "/cod-remittance", icon: Coins },
-      { label: "Prepaid Credit", path: "/credit-billing", icon: CreditCard },
-      { label: "Wallet", path: "/wallet", icon: Coins },
-    ],
-  },
-
-  {
-    label: "Reconciliation",
-    icon: Scale,
-    items: [
-      {
-        label: "Weight Discrepancies",
-        path: "/weight-reconciliation",
-        icon: Scale,
-      },
-      {
-        label: "Courier A/R",
-        path: "/courier-ar",
-        icon: Receipt,
-        requiresPermission: PERMISSIONS.COURIER_AR_MANAGE,
-      },
-    ],
-  },
-
-  {
-    label: "Insights",
-    icon: ClipboardList,
-    items: [
-      { label: "Reports", path: "/reports", icon: ClipboardList },
-      {
-        label: "Activity Log",
-        path: "/activity-log",
-        icon: ShieldCheck,
-        requiresRole: "superadmin",
-      },
-    ],
-  },
-
-  {
-    label: "Tools",
-    icon: Calculator,
-    items: [
-      { label: "Rate Calculator", path: "/rate-calculator", icon: Calculator },
-    ],
-  },
-
-  {
-    label: "Configuration",
-    icon: Wrench,
-    requiresRole: "superadmin",
-    items: [
-      { label: "Couriers", path: "/couriers", icon: Truck },
-      { label: "Service Providers", path: "/service-providers", icon: Wrench },
-      { label: "Serviceability", path: "/serviceability", icon: MapPin },
-      // { label: "Manual Serviceability", path: "/manual-serviceability", icon: Route },
-      { label: "B2C Pricing", path: "/pricing/b2c", icon: CreditCard },
-      { label: "B2B Pricing", path: "/pricing/b2b", icon: CreditCard },
-    ],
-  },
-
-  {
-    label: "Marketing",
-    icon: PenTool,
-    requiresRole: "superadmin",
-    items: [
-      { label: "All Blogs", path: "/blogs", icon: BookOpen },
-      { label: "Create Blog", path: "/create-blog", icon: PenSquare },
-    ],
-  },
-
-  {
-    label: "Settings",
-    icon: UserCircle2,
-    items: [
-      { label: "My Account", path: "/account", icon: UserCircle2 },
-      { label: "Notifications", path: "/notifications", icon: Bell },
-      {
-        label: "Notification Settings",
-        path: "/notifications/settings",
-        icon: Wrench,
-      },
-    ],
-  },
+export function isGroup(entry:SidebarEntry):entry is NavGroup { return "items" in entry; }
+export const sidebarConfig:SidebarEntry[] = [
+  {label:"Overview",path:"/",icon:LayoutDashboard},
+  {label:"Shipments",icon:Package,items:[
+    {label:"All shipments",path:"/orders",icon:Package},
+    {label:"Create shipment",path:"/orders/create",icon:Package,requiresPermission:PERMISSIONS.ORDER_BOOK},
+    {label:"Bulk booking",path:"/orders/bulk-create",icon:ClipboardList,requiresPermission:PERMISSIONS.ORDER_BOOK},
+    {label:"Failed deliveries (NDR)",path:"/ops/ndr",icon:Truck},
+    {label:"Returns (RTO)",path:"/ops/rto",icon:Truck},
+    {label:"Track a shipment",path:"/order-tracking",icon:Truck},
+    {label:"International",path:"/international",icon:Globe2,requiresPermission:PERMISSIONS.INTERNATIONAL_MANAGE},
+  ]},
+  {label:"COD remittance",icon:Banknote,items:[
+    {label:"Remittances",path:"/cod-remittance",icon:Banknote,requiresPermission:PERMISSIONS.COD_REMITTANCE_VIEW},
+    {label:"COD overview",path:"/seller-cod/overview",icon:ChartNoAxesCombined,requiresPermission:PERMISSIONS.COD_REMITTANCE_VIEW},
+    {label:"Seller ledger",path:"/seller-cod/ledger",icon:ReceiptText,requiresPermission:PERMISSIONS.COD_REMITTANCE_VIEW},
+    {label:"Courier receipts",path:"/seller-cod/courier-receipts",icon:ReceiptText,requiresPermission:PERMISSIONS.COD_REMITTANCE_VIEW},
+    {label:"Seller advances",path:"/seller-cod/advances",icon:CreditCard,requiresPermission:PERMISSIONS.COD_REMITTANCE_VIEW},
+  ]},
+  {label:"Weight discrepancies",icon:Scale,items:[
+    {label:"Discrepancies & disputes",path:"/weight-reconciliation",icon:Scale},
+    {label:"Weight freezes",path:"/weight-freezes",icon:Scale,requiresPermission:PERMISSIONS.WEIGHT_DISCREPANCY_MANAGE},
+  ]},
+  {label:"Warehouse",path:"/warehouses",icon:Warehouse},
+  {label:"Billing",icon:ReceiptText,items:[
+    {label:"Billing overview",path:"/billing",icon:ReceiptText},
+    {label:"Seller invoices",path:"/billing-invoices",icon:ReceiptText},
+    {label:"Prepaid credit",path:"/credit-billing",icon:CreditCard},
+    {label:"Seller wallets",path:"/wallet",icon:Wallet,requiresPermission:PERMISSIONS.WALLET_VIEW},
+    {label:"Courier billing",path:"/courier-billing",icon:ReceiptText,requiresPermission:PERMISSIONS.COURIER_BILLING_MANAGE},
+  ]},
+  {label:"Finance dashboard",path:"/finance",icon:ChartNoAxesCombined,requiresRole:"superadmin"},
+  {label:"Accounting",icon:Calculator,items:[
+    {label:"Expenses",path:"/expenses",icon:ReceiptText,requiresPermission:PERMISSIONS.EXPENSE_VIEW},
+    {label:"Expense register",path:"/expenses/register",icon:ReceiptText,requiresPermission:PERMISSIONS.EXPENSE_VIEW},
+    {label:"Sales & purchases",path:"/sales-purchases",icon:ReceiptText,requiresPermission:PERMISSIONS.SALES_PURCHASE_VIEW},
+    {label:"Seller profitability",path:"/seller-pnl",icon:ChartNoAxesCombined,requiresRole:"superadmin"},
+    {label:"Seller performance",path:"/seller-performance",icon:ChartNoAxesCombined,requiresRole:"superadmin"},
+    {label:"Courier costs",path:"/courier-costs",icon:Truck,requiresRole:"superadmin"},
+  ]},
+  {label:"Rates & couriers",icon:Truck,requiresRole:"superadmin",items:[
+    {label:"Couriers",path:"/couriers",icon:Truck},
+    {label:"Service providers",path:"/service-providers",icon:Truck},
+    {label:"Courier brands",path:"/courier-brands",icon:Truck},
+    {label:"Serviceability",path:"/serviceability",icon:Globe2},
+    {label:"B2C pricing",path:"/pricing/b2c",icon:ReceiptText},
+    {label:"B2B pricing",path:"/pricing/b2b",icon:ReceiptText},
+  ]},
+  {label:"Staff",icon:UsersRound,requiresRole:"superadmin",items:[
+    {label:"Team members",path:"/team-members",icon:UsersRound},
+    {label:"Staff roles",path:"/staff-roles",icon:ShieldCheck},
+  ]},
+  {label:"Blogs",icon:BookOpenText,requiresRole:"superadmin",items:[
+    {label:"All articles",path:"/blogs",icon:BookOpenText},
+    {label:"Write an article",path:"/create-blog",icon:BookOpenText},
+  ]},
+  {label:"Reports",icon:FileBarChart,items:[
+    {label:"Reports overview",path:"/reports",icon:FileBarChart,requiresPermission:PERMISSIONS.REPORT_PREVIEW},
+    {label:"Seller report",path:"/reports?report=user_wise",icon:FileBarChart,requiresPermission:PERMISSIONS.REPORT_PREVIEW},
+    {label:"Shipping summary",path:"/reports?report=shipping_summary",icon:FileBarChart,requiresPermission:PERMISSIONS.REPORT_PREVIEW},
+    {label:"Shipping charges",path:"/reports?report=shipping_charges",icon:ReceiptText,requiresPermission:PERMISSIONS.DASHBOARD_VIEW_FINANCIALS},
+    {label:"Recharge history",path:"/reports?report=recharge_history",icon:ReceiptText,requiresPermission:PERMISSIONS.WALLET_VIEW_TRANSACTIONS},
+    {label:"Invoice report",path:"/reports?report=billing_invoices",icon:ReceiptText,requiresPermission:PERMISSIONS.INVOICE_VIEW},
+  ]},
+  {label:"Rate calculator",path:"/rate-calculator",icon:Calculator},
+  {label:"Support tickets",path:"/support-tickets",icon:LifeBuoy},
+  {label:"Settings",icon:Settings2,items:[
+    {label:"My account",path:"/account",icon:CircleUserRound},
+    {label:"Notifications",path:"/notifications",icon:Bell},
+    {label:"Notification settings",path:"/notifications/settings",icon:Settings2},
+    {label:"Operational settings",path:"/operational-settings",icon:Settings2,requiresRole:"superadmin"},
+    {label:"Delivery webhooks",path:"/webhooks",icon:Webhook,requiresPermission:PERMISSIONS.WEBHOOK_MANAGE},
+    {label:"Activity log",path:"/activity-log",icon:History,requiresRole:"superadmin"},
+    {label:"Referral partners",path:"/referrals",icon:UsersRound,requiresRole:"superadmin"},
+    {label:"Plans",path:"/plans",icon:ClipboardList,requiresRole:"superadmin"},
+  ]},
 ];
-
-const referenceOrder = [
-  { label: "Dashboard", paths: ["/"] },
-  {
-    label: "Shipment Booking",
-    paths: [
-      "/orders",
-      "/orders/create",
-      "/orders/bulk-create",
-      "/ops/ndr",
-      "/ops/rto",
-      "/weight-reconciliation",
-      "/weight-freezes",
-    ],
-    icon: PackageOpen,
-  },
-  {
-    label: "Rate Card",
-    paths: [
-      "/couriers",
-      "/service-providers",
-      "/courier-brands",
-      "/serviceability",
-      "/pricing/b2c",
-      "/pricing/b2b",
-    ],
-    icon: Truck,
-  },
-  {
-    label: "Billing & Remittance",
-    paths: [
-      "/billing",
-      "/billing-invoices",
-      "/cod-remittance",
-      "/credit-billing",
-      "/wallet",
-      "/courier-billing",
-    ],
-    icon: Receipt,
-  },
-  { label: "Recipient / Customer", paths: ["/recipients"] },
-  {
-    label: "Seller Onboarding",
-    paths: ["/users-management", "/plans", "/referrals"],
-    icon: Users,
-  },
-  {
-    label: "Staff Management",
-    paths: ["/staff-roles", "/team-members"],
-    icon: UserCog,
-  },
-  { label: "Warehouse", paths: ["/warehouses"] },
-  { label: "Pickup Request", paths: ["/pickup-requests"] },
-  { label: "Contact Form Details", paths: ["/contact-enquiries"] },
-  { label: "Ticket Request", paths: ["/support-tickets"] },
-  { label: "Recharge Requests", paths: ["/recharge-requests"] },
-  {
-    label: "Report",
-    paths: [
-      "/reports",
-      "/reports?report=user_wise",
-      "/reports?report=shipping_summary",
-      "/reports?report=recharge_history",
-      "/reports?report=shipping_charges",
-      "/reports?report=billing_invoices",
-    ],
-    icon: ClipboardList,
-  },
-  {
-    label: "Setting",
-    paths: [
-      "/operational-settings",
-      "/international",
-      "/activity-log",
-      "/webhooks",
-      "/account",
-      "/notifications",
-      "/notifications/settings",
-    ],
-    icon: Wrench,
-  },
-];
-function referenceNavigation(): SidebarEntry[] {
-  const all = sidebarConfig.flatMap((entry) =>
-    isGroup(entry) ? entry.items : [entry],
-  );
-  const used = new Set(referenceOrder.flatMap((entry) => entry.paths));
-  const entries: SidebarEntry[] = referenceOrder.flatMap<SidebarEntry>((group) => {
-    const items = group.paths
-      .map((path) => all.find((item) => item.path === path))
-      .filter((item): item is NavItem => !!item);
-    if (!items.length) return [];
-    return group.icon
-      ? [{ label: group.label, icon: group.icon, items }]
-      : [{ ...items[0], label: group.label }];
-  });
-  const remaining = all.filter((item) => !used.has(item.path));
-  if (remaining.length)
-    entries.push({
-      label: "More Tools & Finance",
-      icon: Calculator,
-      items: remaining,
-    });
-  return entries;
+// Hidden navigation entries remain valid routes with their existing permissions.
+export const hiddenNavigationPaths=["/recharge-requests","/users-management","/recipients","/contact-enquiries","/pickup-requests","/courier-ar"];
+export function visibleSidebarConfig(isSuperadmin:boolean,can:(permission:string)=>boolean):SidebarEntry[] {
+ const allowed=(e:{requiresRole?:"superadmin";requiresPermission?:string})=>(!e.requiresRole||isSuperadmin)&&(!e.requiresPermission||can(e.requiresPermission));
+ return sidebarConfig.filter(allowed).map(e=>isGroup(e)?{...e,items:e.items.filter(allowed)}:e).filter(e=>!isGroup(e)||e.items.length>0);
 }
-
-/**
- * Filters the sidebar config for the current viewer's role. Pass `true` for
- * superadmin to see everything; otherwise restricted entries are hidden.
- */
-export function visibleSidebarConfig(
-  isSuperadmin: boolean,
-  can: (permission: string) => boolean,
-): SidebarEntry[] {
-  const allowed = (entry: {
-    requiresRole?: "superadmin";
-    requiresPermission?: string;
-  }) =>
-    (!entry.requiresRole ||
-      (entry.requiresRole === "superadmin" && isSuperadmin)) &&
-    (!entry.requiresPermission || can(entry.requiresPermission));
-
-  return (
-    referenceNavigation()
-      .filter(allowed)
-      .map((entry) =>
-        isGroup(entry)
-          ? { ...entry, items: entry.items.filter(allowed) }
-          : entry,
-      )
-      // A group whose items are all hidden disappears too
-      .filter((entry) => !isGroup(entry) || entry.items.length > 0)
-  );
-}
-
-/** Find the label of the currently active nav item */
-export function getActiveLabel(pathname: string): string {
-  for (const entry of sidebarConfig) {
-    if (isGroup(entry)) {
-      for (const item of entry.items) {
-        if (pathname === item.path) return item.label;
-      }
-    } else {
-      if (entry.path === "/" && pathname === "/") return entry.label;
-      if (entry.path !== "/" && pathname.startsWith(entry.path))
-        return entry.label;
-    }
-  }
-  return "Dashboard";
+export function getActiveLabel(pathname:string):string {
+ const all=sidebarConfig.flatMap(e=>isGroup(e)?e.items:[e]);
+ const match=all.filter(i=>!i.path.includes("?")&&(pathname===i.path||(i.path!=="/"&&pathname.startsWith(i.path+"/")))).sort((a,b)=>b.path.length-a.path.length)[0];
+ if(match)return match.label;
+ const titles:Record<string,string>={"/users-management":"Seller information","/recipients":"Recipients","/pickup-requests":"Pickup requests","/recharge-requests":"Recharge requests","/contact-enquiries":"Contact enquiries","/courier-ar":"Courier A/R","/weight-discrepancies":"Weight discrepancies"};
+ return titles[pathname]||"Workspace";
 }

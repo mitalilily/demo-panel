@@ -1,17 +1,2 @@
-import { motion } from "framer-motion";
-
-interface ErrorBannerProps {
-  message: string;
-}
-
-export function ErrorBanner({ message }: ErrorBannerProps) {
-  return (
-    <motion.p
-      initial={{ opacity: 0, y: -4 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="text-xs text-red-500 font-medium bg-red-50 rounded-lg px-3 py-2"
-    >
-      {message}
-    </motion.p>
-  );
-}
+import { CircleAlert } from "lucide-react";
+export function ErrorBanner({message}:{message:string}) { return <p className="auth-error" role="alert"><CircleAlert size={17} aria-hidden="true"/>{message}</p>; }

@@ -61,8 +61,8 @@ export interface ColorPalette {
 /* ── Light palette ── */
 
 export const lightColors: ColorPalette = {
-  primary: "#168594",
-  primaryHover: "#106A77",
+  primary: "#087C88",
+  primaryHover: "#06636D",
   primaryBg: "rgba(22, 133, 148, 0.16)",
   primaryLight: "#D6E7EA",
 
@@ -72,9 +72,9 @@ export const lightColors: ColorPalette = {
 
   text: "#193A46",
   textSecondary: "#536B75",
-  textTertiary: "#70858E",
+  textTertiary: "#5D707A",
 
-  border: "#D6E7EA",
+  border: "#81919D",
   borderLight: "rgba(214, 231, 234, 0.72)",
 
   bg: "#F7FAFC",
@@ -157,8 +157,8 @@ export const darkColors: ColorPalette = {
 export const theme = {
   color: lightColors, // kept for backward compat / static references
   fontFamily: {
-    sans: "'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif",
-    display: "'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif",
+    sans: "'Manrope UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif",
+    display: "'Manrope UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif",
   },
   radius: {
     sm: 6,

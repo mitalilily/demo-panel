@@ -27,6 +27,9 @@ export function getAntdTheme(mode: ThemeMode): ThemeConfig {
       colorTextTertiary: colors.textTertiary,
       borderRadius: theme.radius.md,
       fontFamily: theme.fontFamily.sans,
+      controlHeight: 40,
+      controlHeightSM: 32,
+      fontSize: 13,
       ...(mode === "dark" && {
         colorBgContainer: darkColors.bgElevated,
         colorBgElevated: darkColors.bgElevated,

@@ -2,8 +2,8 @@ import { useState, useEffect, useCallback, type ReactNode } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Tooltip } from "antd";
-import { useTheme } from "@/contexts/ThemeContext";
-import { getThemeVarsStyle } from "@/theme";
+import MobileBottomSheet from "../../../../shared/FilterDrawer";
+import LabeledFilter from "../../../../shared/LabeledFilter";
 
 export interface FilterItem {
   /** Unique key for the filter */
@@ -50,26 +50,6 @@ export default function CollapsibleFilters({
   const [expanded, setExpanded] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Lock body scroll when bottom sheet is open
-  useEffect(() => {
-    if (mobileOpen) {
-      const scrollY = window.scrollY;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.left = "0";
-      document.body.style.right = "0";
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.position = "";
-        document.body.style.top = "";
-        document.body.style.left = "";
-        document.body.style.right = "";
-        document.body.style.overflow = "";
-        window.scrollTo(0, scrollY);
-      };
-    }
-  }, [mobileOpen]);
-
   // Close on Escape
   useEffect(() => {
     if (!mobileOpen) return;
@@ -85,11 +65,14 @@ export default function CollapsibleFilters({
   const allFilters = [...primary, ...mobileOnlyFilters, ...secondary];
 
   return (
-    <div className="w-full">
+    <div className="workspace-filters w-full">
       {/* ── Mobile layout (< lg) ── */}
       <div className="lg:hidden">
         <div className="flex items-center gap-2 flex-wrap">
           <button
+            type="button"
+            aria-label="Open filters"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
             className={`
               relative flex items-center justify-center w-9 h-9 rounded-lg border transition-colors shrink-0
@@ -124,11 +107,10 @@ export default function CollapsibleFilters({
 
       {/* ── Desktop layout (lg+) ── */}
       <div className="hidden lg:block space-y-3">
-        <div className={`flex items-end gap-2 ${compactRow ? "flex-nowrap" : "flex-wrap"} ${alignRight ? "justify-end" : ""}`}>
+        <div className={`workspace-filter-row ${alignRight ? "justify-end" : ""}`}>
           {primary.map((f) => (
-            <div key={f.key} className={`space-y-1 ${compactRow ? "min-w-0 flex-1" : ""}`} style={{ width: f.width ?? "180px", ...(compactRow ? { flexBasis: f.width ?? "180px" } : {}) }}>
-              <label className="text-xs font-medium text-muted">{f.label}</label>
-              {f.render}
+            <div key={f.key} className={`workspace-filter-field ${compactRow ? "min-w-0" : ""}`} style={{ flex: `0 1 ${f.width ?? "180px"}`, minWidth: "140px" }}>
+              <LabeledFilter label={f.label}>{f.render}</LabeledFilter>
             </div>
           ))}
           {secondary.length > 0 && (
@@ -161,126 +143,14 @@ export default function CollapsibleFilters({
         </div>
 
         {expanded && secondary.length > 0 && (
-          <div className="flex items-end gap-3 flex-wrap">
+          <div className="workspace-filter-row">
             {secondary.map((f) => (
-              <div key={f.key} className="space-y-1" style={{ width: f.width ?? "180px" }}>
-                <label className="text-xs font-medium text-muted">{f.label}</label>
-                {f.render}
+              <div key={f.key} className="workspace-filter-field" style={{ width: f.width ?? "180px" }}>
+                <LabeledFilter label={f.label}>{f.render}</LabeledFilter>
               </div>
             ))}
           </div>
         )}
-      </div>
-    </div>
-  );
-}
-
-/* ── Bottom Sheet sub-component ── */
-
-function MobileBottomSheet({
-  filters,
-  activeCount,
-  onClose,
-  onApply,
-  onClearAll,
-}: {
-  filters: FilterItem[];
-  activeCount: number;
-  onClose: () => void;
-  onApply?: () => void;
-  onClearAll?: () => void;
-}) {
-  const [visible, setVisible] = useState(false);
-  const { mode } = useTheme();
-
-  // Trigger enter animation on mount
-  useEffect(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => setVisible(true));
-    });
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setVisible(false);
-    setTimeout(onClose, 250);
-  }, [onClose]);
-
-  return (
-    <div className="fixed inset-0 z-[1000] flex flex-col justify-end" style={getThemeVarsStyle(mode)} data-theme={mode}>
-      {/* Backdrop */}
-      <div
-        onClick={handleClose}
-        className={`absolute inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity duration-250 ${
-          visible ? "opacity-100" : "opacity-0"
-        }`}
-      />
-
-      {/* Sheet */}
-      <div
-        className={`relative bg-background-elevated rounded-t-2xl shadow-2xl transition-transform duration-250 ease-out max-h-[85vh] flex flex-col ${
-          visible ? "translate-y-0" : "translate-y-full"
-        }`}
-      >
-        {/* Drag indicator */}
-        <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-full bg-border" />
-        </div>
-
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 pb-3 border-b border-border-light">
-          <div className="flex items-center gap-2.5">
-            <SlidersHorizontal size={16} className="text-foreground" />
-            <span className="text-sm font-semibold text-foreground">Filters</span>
-            {activeCount > 0 && (
-              <span className="flex items-center justify-center h-5 min-w-[20px] px-1.5 rounded-full bg-primary text-xs font-bold text-white">
-                {activeCount}
-              </span>
-            )}
-          </div>
-          <button
-            onClick={handleClose}
-            className="flex items-center justify-center w-8 h-8 rounded-full text-muted hover:text-foreground hover:bg-background transition-colors"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Filter list — scrollable */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
-          {filters.map((f) => (
-            <div key={f.key} className="space-y-1.5">
-              <label className="text-xs font-medium text-muted">{f.label}</label>
-              {f.render}
-            </div>
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div className="px-5 py-4 border-t border-border-light flex items-center gap-3">
-          {onClearAll && (
-            <button
-              onClick={() => {
-                onClearAll();
-                handleClose();
-              }}
-              className="flex-1 h-10 rounded-xl border border-border-light text-sm font-medium text-muted hover:text-foreground hover:border-border transition-colors"
-            >
-              Clear all
-            </button>
-          )}
-          <button
-            onClick={() => {
-              onApply?.();
-              handleClose();
-            }}
-            className={`${onClearAll ? "flex-1" : "w-full"} h-10 rounded-xl bg-primary text-sm font-semibold text-white hover:bg-primary/90 transition-colors`}
-          >
-            Show results
-          </button>
-        </div>
-
-        {/* Safe area padding for notched phones */}
-        <div className="pb-[env(safe-area-inset-bottom)]" />
       </div>
     </div>
   );

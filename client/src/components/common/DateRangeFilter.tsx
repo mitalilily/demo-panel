@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { DatePicker, Select } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 
@@ -78,6 +78,9 @@ export function formatDateRangeLabel(from: string, to: string): string {
 }
 
 interface DateRangeFilterProps {
+  id?: string;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
   /** Start date (YYYY-MM-DD); empty string means no date filter. */
   from: string;
   /** End date (YYYY-MM-DD); empty string means no date filter. */
@@ -90,7 +93,10 @@ interface DateRangeFilterProps {
   className?: string;
 }
 
-export function DateRangeFilter({ from, to, onChange, allowAllTime = false, height, className = "" }: DateRangeFilterProps) {
+export function DateRangeFilter({ from, to, onChange, allowAllTime = false, height, className = "", id, "aria-label": ariaLabel = "Date range", "aria-labelledby": ariaLabelledBy }: DateRangeFilterProps) {
+  const generatedId = useId();
+  const startId = id ?? generatedId;
+  const endId = `${startId}-end`;
   const [customMode, setCustomMode] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -129,8 +135,11 @@ export function DateRangeFilter({ from, to, onChange, allowAllTime = false, heig
   const style = height ? { height } : undefined;
 
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={`workspace-date-range flex items-center gap-2 ${className}`} role="group" aria-label={ariaLabel} aria-labelledby={ariaLabelledBy}>
+      <label className="sr-only" htmlFor={startId}>{ariaLabel}: start date</label>
+      <label className="sr-only" htmlFor={endId}>{ariaLabel}: end date</label>
       <DatePicker.RangePicker
+        id={{ start: startId, end: endId }}
         value={from && to ? [dayjs(from), dayjs(to)] : null}
         onChange={handleRangeChange}
         open={pickerOpen}
@@ -142,6 +151,7 @@ export function DateRangeFilter({ from, to, onChange, allowAllTime = false, heig
         style={style}
       />
       <Select<DateRangePreset>
+        aria-label={`${ariaLabel} preset`}
         value={preset}
         onChange={handlePresetChange}
         options={options}

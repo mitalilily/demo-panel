@@ -19,7 +19,11 @@ export default defineConfig(({ mode }) => {
         "/api": {
           target: apiUrl,
           changeOrigin: true,
-          secure: false,
+          secure: apiUrl.startsWith("https://"),
+          configure: (proxy) => {
+            // Local previews forward to the explicitly configured API, without a browser Origin.
+            if (apiUrl.startsWith("https://")) proxy.on("proxyReq", request => request.removeHeader("origin"));
+          },
         },
       },
     },

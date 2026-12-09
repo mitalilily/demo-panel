@@ -10,6 +10,8 @@ import App from "./App";
 import AppSpinner from "./components/common/AppSpinner";
 import { getAntdTheme, injectThemeVars } from "./theme";
 import "./index.css";
+import "../../shared/workspace.css";
+import { MotionConfig } from "framer-motion";
 
 // Read saved theme before first paint to avoid light-mode flash
 const savedTheme = localStorage.getItem("demopanel-admin-theme");
@@ -39,6 +41,7 @@ function AntdThemeGate({ children }: { children: React.ReactNode }) {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <MotionConfig reducedMotion="user">
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AntdThemeGate>
@@ -52,5 +55,6 @@ createRoot(document.getElementById("root")!).render(
         </AntdThemeGate>
       </ThemeProvider>
     </QueryClientProvider>
+  </MotionConfig>
   </StrictMode>,
 );

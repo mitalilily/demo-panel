@@ -64,6 +64,7 @@ export default function AdminHeader({
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const pageTitle = getActiveLabel(pathname);
+  useEffect(() => { document.title = `${pageTitle} · SearchCraft Admin`; requestAnimationFrame(() => { const main=document.getElementById("workspace-content"); main?.focus({preventScroll:true}); if(main) main.scrollTop=0; }); }, [pathname,pageTitle]);
   const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
@@ -139,6 +140,7 @@ export default function AdminHeader({
       {/* Left */}
       <div className="flex items-center gap-1">
         <button
+          aria-label="Open navigation"
           onClick={onMobileMenuOpen}
           className="lg:hidden p-2 -ml-2 rounded-lg hover:bg-background text-muted hover:text-foreground transition-colors duration-150"
         >

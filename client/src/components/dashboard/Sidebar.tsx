@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { Drawer } from "antd";
 import { SidebarNavGroup } from "./SidebarNavGroup";
 import { AppLogo } from "@/components/common/AppLogo";
 import { SidebarNavItem } from "./SidebarNavItem";
@@ -67,7 +67,7 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed }: SidebarProps) 
   return (
     <>
       {/* Desktop sidebar */}
-      <aside
+      <aside aria-label="Seller navigation"
         className={`hidden lg:flex flex-col overflow-hidden bg-white dark:bg-[var(--color-bg-elevated)] border-r border-[#D6E7EA] dark:border-border-light h-screen sticky top-0 shrink-0 transition-[width] duration-200 ease-in-out ${
           collapsed ? "w-[68px]" : "w-[248px]"
         }`}
@@ -80,39 +80,9 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed }: SidebarProps) 
         <SidebarContent collapsed={collapsed} />
       </aside>
 
-      {/* Mobile sidebar overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              className="fixed inset-0 bg-black/30 z-40 lg:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={onMobileClose}
-            />
-            <motion.aside
-              initial={{ x: -260 }}
-              animate={{ x: 0 }}
-              exit={{ x: -260 }}
-              transition={{ type: "spring", damping: 26, stiffness: 300 }}
-              drag="x"
-              dragConstraints={{ left: -260, right: 0 }}
-              dragElastic={0.1}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -80) onMobileClose();
-              }}
-              className="fixed inset-y-0 left-0 w-[248px] overflow-hidden bg-white dark:bg-[var(--color-bg-elevated)] z-50 shadow-xl lg:hidden flex flex-col"
-            >
-              <div className="flex items-center h-[76px] px-4 border-b border-[#D6E7EA] shrink-0">
-                <AppLogo size="sm" to="/home" />
-              </div>
-
-              <SidebarContent onItemClick={onMobileClose} />
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
+      <Drawer open={mobileOpen} onClose={onMobileClose} placement="left" width={264} title={<AppLogo size="sm" to="/home"/>} rootClassName="seller-mobile-drawer" styles={{body:{padding:0,display:"flex",flexDirection:"column"},header:{padding:16}}}>
+        <SidebarContent onItemClick={onMobileClose}/>
+      </Drawer>
     </>
   );
 }

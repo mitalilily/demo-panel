@@ -12,8 +12,8 @@ export function SidebarNavGroup({ label, items, collapsed, onItemClick }: Sideba
   return (
     <div className={collapsed ? "" : "py-3"}>
       {!collapsed && (
-        <p className="px-3 mb-1.5 text-xs font-bold uppercase tracking-wider text-[#536B75]/80 select-none">
-          {label}
+        <p className="px-3 mb-1.5 text-xs font-medium text-[#536B75]/80 select-none">
+          {label.charAt(0) + label.slice(1).toLowerCase()}
         </p>
       )}
       <div className="space-y-0.5">

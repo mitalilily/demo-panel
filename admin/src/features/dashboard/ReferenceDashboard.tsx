@@ -33,7 +33,6 @@ import {
   Plus,
 } from "lucide-react";
 import { useAdminDashboard } from "./queries";
-import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
 import {
   QueryError,
@@ -44,7 +43,7 @@ import {
 } from "@/features/operations/shared";
 
 const stages = [
-  { name: "All Shipment", statuses: [], icon: Package, color: "#1585cf" },
+  { name: "All shipments", statuses: [], icon: Package, color: "#1585cf" },
   {
     name: "Pending Pickup",
     statuses: ["created", "processing", "booked", "pickup_initiated"],
@@ -78,8 +77,7 @@ const stages = [
   },
 ];
 export default function ReferenceDashboard() {
-  const { user } = useAuth(),
-    [from, setFrom] = useState(dayjs().subtract(6, "day").format("YYYY-MM-DD")),
+  const [from, setFrom] = useState(dayjs().subtract(6, "day").format("YYYY-MM-DD")),
     [to, setTo] = useState(dayjs().format("YYYY-MM-DD")),
     [userId, setUserId] = useState<string>(),
     [courier, setCourier] = useState<string>();
@@ -106,7 +104,6 @@ export default function ReferenceDashboard() {
       count: count(stage.statuses),
       color: stage.color,
     }));
-  const name = user?.firstName || user?.name || "Admin";
   const info = (
     title: string,
     rows: Array<[string, string | number]>,
@@ -129,6 +126,7 @@ export default function ReferenceDashboard() {
       <div className="portal-dashboard-filters">
         <SellerSelect value={userId} allowClear onChange={setUserId} />
         <Select
+          aria-label="Courier"
           allowClear
           placeholder="All Couriers"
           value={courier}
@@ -138,7 +136,10 @@ export default function ReferenceDashboard() {
             label: row.courier.replace(/_/g, " "),
           }))}
         />
+        <label className="sr-only" htmlFor="overview-date-from">Overview start date</label>
+        <label className="sr-only" htmlFor="overview-date-to">Overview end date</label>
         <DatePicker.RangePicker
+          id={{start:"overview-date-from",end:"overview-date-to"}}
           allowClear={false}
           value={[dayjs(from), dayjs(to)]}
           onChange={(dates) => {
@@ -152,12 +153,12 @@ export default function ReferenceDashboard() {
       <QueryError error={dashboard.error || portal.error} />
       <section className="portal-welcome">
         <div>
-          <small>WELCOME BACK</small>
+
           <h2>
-            Hello, {name} <span aria-hidden>👋</span>
+            Shipping overview
           </h2>
           <p>
-            Here’s what’s happening across your logistics network today.
+            The shipment picture for your selected period.
             <br />
             You have <strong>{total} active orders</strong> and{" "}
             <strong>
@@ -211,7 +212,7 @@ export default function ReferenceDashboard() {
                     </small>
                   )}
                 </div>
-                <button className="portal-stage-download" onClick={() => { const params = new URLSearchParams({ from, to, ...(stage.statuses.length ? { status: stage.statuses.join(",") } : {}), ...(userId ? { userId } : {}), ...(courier ? { serviceProvider: courier } : {}) }); void downloadResponse(`/portal/shipments/export?${params}`, "searchcraft-shipments.xlsx").catch(error => message.error(error.message)); }}><Download size={12} /> Download</button>
+                <button aria-label={`Download ${stage.name.toLowerCase()} report`} className="portal-stage-download" onClick={() => { const params = new URLSearchParams({ from, to, ...(stage.statuses.length ? { status: stage.statuses.join(",") } : {}), ...(userId ? { userId } : {}), ...(courier ? { serviceProvider: courier } : {}) }); void downloadResponse(`/portal/shipments/export?${params}`, "searchcraft-shipments.xlsx").catch(error => message.error(error.message)); }}><Download size={12} /> Download</button>
                 <span className="stage-icon">
                   <stage.icon size={21} />
                 </span>
@@ -389,8 +390,8 @@ export default function ReferenceDashboard() {
                 ["Pending KYC Requests", data?.pendingActions.kycPending || 0],
                 ["Pending Request Clients", extra?.pendingClients || 0],
               ],
-              "/users-management?tab=not_onboarded",
-              "Review Requests",
+              "/reports?report=user_wise",
+              "View seller report",
             )}
             {info(
               "NDR Status",
@@ -486,7 +487,7 @@ export default function ReferenceDashboard() {
                   Order pipeline by client
                 </small>
               </div>
-              <Link to="/users-management" className="portal-inline-link">
+              <Link to="/reports?report=user_wise" className="portal-inline-link">
                 View all <ArrowRight size={12} className="inline" />
               </Link>
             </div>

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import type { User } from "@/contexts/AuthContext";
 import { AppLogo } from "@/components/common/AppLogo";
@@ -136,52 +135,22 @@ export function SignUpPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-white">
-      {/* Left branding panel (desktop only) */}
+    <div className="searchcraft-auth">
       <BrandingPanel />
-
-      {/* Right form panel */}
-      <div className="flex-1 flex flex-col bg-white">
-        {/* Mobile logo bar */}
-        <div className="lg:hidden flex items-center justify-between px-5 h-16 border-b border-[#D6E7EA] bg-white">
-          <AppLogo size="sm" />
-          <Link to="/" className="text-xs font-semibold text-[#536B75] hover:text-[#168594] transition-colors no-underline">
-            Seller workspace
-          </Link>
+      <main className="auth-main" id="auth-content">
+        <div className="auth-mobile-brand"><AppLogo size="md" /></div>
+        <div className="auth-form">
+          {step === "identifier" ? (
+            <IdentifierStep loginMethod={loginMethod} identifier={identifier} initialPassword={initialPassword} loading={loading} error={error}
+              onLoginMethodChange={switchLoginMethod} onIdentifierChange={setIdentifier} onOtpSubmit={handleIdentifierSubmit}
+              onPasswordSubmit={handlePasswordSubmit} onGoogleSuccess={afterLogin}/>
+          ) : (
+            <OtpVerificationStep identifier={identifier} isNewUser={isNewUser} loading={loading} error={error} resendTimer={resendTimer}
+              onBack={goBack} onOtpComplete={handleOtpComplete} onResend={handleResend}/>
+          )}
         </div>
-
-        <div className="flex-1 flex items-center justify-center px-5 sm:px-8 py-10 sm:py-16">
-          <div className="w-full max-w-[440px]">
-            <AnimatePresence mode="wait">
-              {step === "identifier" ? (
-                <IdentifierStep
-                  loginMethod={loginMethod}
-                  identifier={identifier}
-                  initialPassword={initialPassword}
-                  loading={loading}
-                  error={error}
-                  onLoginMethodChange={switchLoginMethod}
-                  onIdentifierChange={setIdentifier}
-                  onOtpSubmit={handleIdentifierSubmit}
-                  onPasswordSubmit={handlePasswordSubmit}
-                  onGoogleSuccess={afterLogin}
-                />
-              ) : (
-                <OtpVerificationStep
-                  identifier={identifier}
-                  isNewUser={isNewUser}
-                  loading={loading}
-                  error={error}
-                  resendTimer={resendTimer}
-                  onBack={goBack}
-                  onOtpComplete={handleOtpComplete}
-                  onResend={handleResend}
-                />
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
+        <footer className="auth-footer">© {new Date().getFullYear()} SearchCraft Digital</footer>
+      </main>
     </div>
   );
 }

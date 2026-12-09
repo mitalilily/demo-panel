@@ -11,6 +11,8 @@ import { Toaster } from "sonner";
 import App from "./App";
 import { getAntdTheme, injectThemeVars } from "./theme";
 import "./index.css";
+import "../../shared/workspace.css";
+import { MotionConfig } from "framer-motion";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? "";
 
@@ -20,6 +22,7 @@ const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <MotionConfig reducedMotion="user">
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
@@ -36,5 +39,6 @@ createRoot(document.getElementById("root")!).render(
         </ThemeProvider>
       </QueryClientProvider>
     </GoogleOAuthProvider>
+  </MotionConfig>
   </StrictMode>,
 );

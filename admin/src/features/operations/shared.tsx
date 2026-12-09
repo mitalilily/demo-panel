@@ -68,6 +68,7 @@ export function SellerSelect(props: {
   });
   return (
     <Select
+      aria-label="Seller"
       {...props}
       showSearch
       allowClear={props.allowClear}

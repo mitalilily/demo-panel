@@ -17,6 +17,7 @@ import {
   CheckCircle2,
   CircleDot,
   ArrowUpRight,
+  ArrowRight,
   RefreshCw,
   PieChart as PieChartIcon,
 } from "lucide-react";
@@ -323,7 +324,6 @@ interface SetupStep {
 
 // ── Seller Dashboard Content ──
 function SellerDashboardContent() {
-  const { user } = useAuth();
   const { data: homeData, isLoading } = useHome();
   const { data: kyc } = useKyc();
   const { data: pickupAddresses } = usePickupAddresses();
@@ -331,12 +331,6 @@ function SellerDashboardContent() {
   const { data: companyProfile } = useCompanyProfile();
   const { data: labelSettings } = useLabelSettings();
 
-  const greeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 12) return "Good morning";
-    if (hour < 17) return "Good afternoon";
-    return "Good evening";
-  };
 
   // ── Setup checklist ──
   const kycVerified = kyc?.status === "verified";
@@ -378,150 +372,15 @@ function SellerDashboardContent() {
     <div className="max-w-7xl mx-auto space-y-6">
       <KycBanner />
 
-      {/* ── Welcome ── */}
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-        <h2 className="text-xl font-bold text-foreground">
-          {greeting()}, {user?.name ?? user?.firstName ?? "there"}!
-        </h2>
-        <p className="text-sm text-muted mt-0.5">Here's your daily overview.</p>
-      </motion.div>
-
-       {/* ── Row 1: Stat Cards (left-accent style, compact) ── */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <header className="seller-home-heading"><h1>Shipping overview</h1><p>Orders, deliveries and the details that need your attention.</p><Link className="seller-create-action" to="/orders/create"><Plus size={17}/>Create shipment</Link></header>
+      <div className="seller-stat-row">
         {[
-          { label: "Orders Today", value: stats?.ordersToday ?? 0, icon: <Package className="w-4 h-4" />, color: "#168594" },
-          { label: "In Transit", value: stats?.inTransit ?? 0, icon: <Truck className="w-4 h-4" />, color: "#3B82F6" },
-          { label: "NDR Pending", value: stats?.ndrPending ?? 0, icon: <AlertTriangle className="w-4 h-4" />, color: "#10B981" },
-          { label: "RTO Active", value: stats?.rtoPending ?? 0, icon: <RotateCcw className="w-4 h-4" />, color: "#D97706" },
-        ].map((card, i) => {
-          const color = card.color.startsWith("#") ? card.color.slice(0, 7) : card.color;
-          return (
-            <motion.div
-              key={card.label}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: i * 0.04 }}
-              className="relative rounded-xl border border-border overflow-hidden cursor-default"
-              style={{
-                backgroundColor: `${color}09`,
-                boxShadow: `0 2px 10px ${color}18, 0 1px 3px ${color}10`,
-              }}
-            >
-              {/* Top accent line */}
-              <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ backgroundColor: color }} />
-
-              {/* Left dot-grid fade */}
-              <div
-                className="absolute left-0 top-0 bottom-0 w-20 pointer-events-none"
-                style={{
-                  backgroundImage: `radial-gradient(circle, ${color}28 1.2px, transparent 1.2px)`,
-                  backgroundSize: "10px 10px",
-                  WebkitMaskImage: "linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 100%)",
-                  maskImage: "linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 100%)",
-                }}
-              />
-
-              {/* Right dot-grid fade */}
-              <div
-                className="absolute right-0 top-0 bottom-0 w-20 pointer-events-none"
-                style={{
-                  backgroundImage: `radial-gradient(circle, ${color}28 1.2px, transparent 1.2px)`,
-                  backgroundSize: "10px 10px",
-                  WebkitMaskImage: "linear-gradient(to left, rgba(0,0,0,0.7) 0%, transparent 100%)",
-                  maskImage: "linear-gradient(to left, rgba(0,0,0,0.7) 0%, transparent 100%)",
-                }}
-              />
-
-              {/* Content */}
-              <div className="relative px-4 pt-4 pb-3">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="text-muted text-xs leading-none">{card.label}</span>
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                    style={{
-                      backgroundColor: `${color}18`,
-                      border: `1.5px solid ${color}35`,
-                      color,
-                    }}
-                  >
-                    {card.icon}
-                  </div>
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <div className="text-xl sm:text-2xl font-bold text-foreground leading-none">
-                    {card.value}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
-
-        {/* Wallet — distinct, clearly clickable */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.16 }}
-          className="col-span-2 sm:col-span-1"
-        >
-          <Link
-            to="/wallet"
-            className="group relative block rounded-xl overflow-hidden border border-border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 no-underline"
-            style={{
-              backgroundColor: "#16859409",
-              boxShadow: "0 2px 10px #16859418, 0 1px 3px #16859410",
-            }}
-          >
-            {/* Top accent line */}
-            <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ backgroundColor: "#168594" }} />
-
-            {/* Left dot-grid fade */}
-            <div
-              className="absolute left-0 top-0 bottom-0 w-20 pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(circle, #16859428 1.2px, transparent 1.2px)",
-                backgroundSize: "10px 10px",
-                WebkitMaskImage: "linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 100%)",
-                maskImage: "linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 100%)",
-              }}
-            />
-
-            {/* Right dot-grid fade */}
-            <div
-              className="absolute right-0 top-0 bottom-0 w-20 pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(circle, #16859428 1.2px, transparent 1.2px)",
-                backgroundSize: "10px 10px",
-                WebkitMaskImage: "linear-gradient(to left, rgba(0,0,0,0.7) 0%, transparent 100%)",
-                maskImage: "linear-gradient(to left, rgba(0,0,0,0.7) 0%, transparent 100%)",
-              }}
-            />
-
-            <div className="relative px-4 pt-4 pb-3">
-              <div className="flex items-start justify-between gap-3">
-                <span className="text-muted text-xs leading-none">Wallet</span>
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                  style={{
-                    backgroundColor: "#16859418",
-                    border: "1.5px solid #16859435",
-                    color: "#168594",
-                  }}
-                >
-                  <Wallet className="w-4 h-4 text-primary" />
-                </div>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <div className="text-xl sm:text-2xl font-bold text-foreground leading-none">
-                  {formatCurrency(wallet?.balance ?? 0)}
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-0.5 mt-1.5 text-xs font-semibold text-primary group-hover:gap-1 transition-all">
-                <Plus className="w-2.5 h-2.5" /> Recharge
-              </span>
-            </div>
-          </Link>
-        </motion.div>
+          {label:"Orders today",value:stats?.ordersToday??0,icon:Package},
+          {label:"In transit",value:stats?.inTransit??0,icon:Truck},
+          {label:"NDR pending",value:stats?.ndrPending??0,icon:AlertTriangle},
+          {label:"RTO active",value:stats?.rtoPending??0,icon:RotateCcw},
+        ].map(({label,value,icon:Icon})=><div className="seller-stat" key={label}><span>{label}<Icon size={18}/></span><strong>{value}</strong></div>)}
+        <Link to="/wallet" className="seller-stat seller-wallet-stat"><span>Wallet balance<Wallet size={18}/></span><strong>{formatCurrency(wallet?.balance??0)}</strong><span className="seller-stat-link">View wallet<ArrowRight size={14}/></span></Link>
       </div>
 
       {/* ── Profile Setup (if incomplete) ── */}

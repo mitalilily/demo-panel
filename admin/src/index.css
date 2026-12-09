@@ -26,12 +26,7 @@
     color: #F7FAFC;
   }
 
-  /* Smooth color transitions for theme — disabled during circle-reveal swap */
-  [data-theme] *,
-  [data-theme] *::before,
-  [data-theme] *::after {
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, box-shadow 0.3s ease;
-  }
+
 
   /* Hide number input spinners and prevent scroll-to-change */
   input[type="number"] {

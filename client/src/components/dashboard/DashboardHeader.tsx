@@ -50,6 +50,7 @@ export function DashboardHeader({ onMobileMenuOpen, sidebarCollapsed, onToggleSi
   const pageTitle = user?.isReferralOnly && pathname === "/home"
     ? "Affiliate Partner Dashboard"
     : getActiveLabel(pathname);
+  useEffect(() => { document.title = `${pageTitle} · SearchCraft Seller`; requestAnimationFrame(() => { const main=document.getElementById("workspace-content"); main?.focus({preventScroll:true}); if(main) main.scrollTop=0; }); }, [pathname,pageTitle]);
   const { data: walletData } = useWalletBalance({ enabled: !user?.isReferralOnly });
 
   const initials = user?.name
@@ -120,6 +121,7 @@ export function DashboardHeader({ onMobileMenuOpen, sidebarCollapsed, onToggleSi
       {/* Left */}
       <div className={`flex items-center gap-1 min-w-0 shrink-0 ${searchOpen ? "hidden sm:flex" : ""}`}>
         <button
+          aria-label="Open navigation"
           onClick={onMobileMenuOpen}
           className="lg:hidden p-2 -ml-2 rounded-lg hover:bg-background text-muted hover:text-foreground transition-colors"
         >

@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useId } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import type { NavChildItem } from "./sidebarConfig";
@@ -16,8 +17,10 @@ interface SidebarNavItemProps {
 
 export function SidebarNavItem({ label, href, icon: Icon, collapsed, onClick, children }: SidebarNavItemProps) {
   const { pathname } = useLocation();
+  const childListId = useId();
   const [expanded, setExpanded] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
+  const [popoverPosition,setPopoverPosition] = useState({left:0,top:0});
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -47,11 +50,29 @@ export function SidebarNavItem({ label, href, icon: Icon, collapsed, onClick, ch
     return () => document.removeEventListener("mousedown", handler);
   }, [popoverOpen]);
 
+  useEffect(() => {
+    if(!popoverOpen)return;
+    const frame=requestAnimationFrame(()=>popoverRef.current?.querySelector<HTMLAnchorElement>("a[href]")?.focus());
+    function keys(event:KeyboardEvent){
+      const links=Array.from(popoverRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]")??[]);
+      if(event.key==="Escape"){event.preventDefault();setPopoverOpen(false);triggerRef.current?.focus();}
+      if(event.key==="Tab"&&event.shiftKey&&document.activeElement===links[0]){event.preventDefault();setPopoverOpen(false);triggerRef.current?.focus();}
+      else if(event.key==="Tab"&&!event.shiftKey&&document.activeElement===links[links.length-1]){
+        const trigger=triggerRef.current;
+        const all=Array.from(document.querySelectorAll<HTMLElement>("a[href],button:not(:disabled),input,select,[tabindex='0']")).filter(e=>e.offsetParent!==null&&!popoverRef.current?.contains(e));
+        event.preventDefault();setPopoverOpen(false);all[all.indexOf(trigger!)+1]?.focus();
+      }
+    }
+    document.addEventListener("keydown",keys);
+    return()=>{cancelAnimationFrame(frame);document.removeEventListener("keydown",keys);};
+  },[popoverOpen]);
+
   // No children — simple nav item
   if (!children) {
     return (
       <Link
         to={href}
+        aria-current={active ? "page" : undefined}
         onClick={onClick}
         title={collapsed ? label : undefined}
         className={`group relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 no-underline ${
@@ -81,7 +102,8 @@ export function SidebarNavItem({ label, href, icon: Icon, collapsed, onClick, ch
       <div className="relative">
         <button
           ref={triggerRef}
-          onClick={() => setPopoverOpen((o) => !o)}
+          onClick={() => { const rect=triggerRef.current?.getBoundingClientRect(); if(rect)setPopoverPosition({left:rect.right+8,top:Math.min(rect.top,window.innerHeight-340)}); setPopoverOpen(o=>!o); }}
+          aria-expanded={popoverOpen}
           title={label}
           className={`group relative flex items-center justify-center w-full px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${
             active
@@ -99,17 +121,20 @@ export function SidebarNavItem({ label, href, icon: Icon, collapsed, onClick, ch
           />
         </button>
 
-        <AnimatePresence>
+        {createPortal(<AnimatePresence>
           {popoverOpen && (
             <motion.div
               ref={popoverRef}
+              role="navigation"
+              aria-label={`${label} navigation`}
               initial={{ opacity: 0, x: -4, scale: 0.97 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -4, scale: 0.97 }}
               transition={{ duration: 0.15 }}
-              className="absolute left-full top-0 ml-2 w-48 bg-white border border-[#73C6CC]/40 rounded-lg shadow-xl z-50 py-1.5 overflow-hidden"
+              style={{left:popoverPosition.left,top:Math.max(8,popoverPosition.top)}}
+              className="fixed max-h-[80dvh] overflow-y-auto w-60 bg-white border border-[#73C6CC]/40 rounded-lg shadow-xl z-50 py-1.5 overflow-hidden"
             >
-              <p className="px-3 py-1.5 text-xs font-semibold text-[#73C6CC] uppercase tracking-wider">
+              <p className="px-3 py-1.5 text-xs font-semibold text-[#536B75]">
                 {label}
               </p>
               {children.map((child) => {
@@ -146,7 +171,7 @@ export function SidebarNavItem({ label, href, icon: Icon, collapsed, onClick, ch
               })}
             </motion.div>
           )}
-        </AnimatePresence>
+        </AnimatePresence>, document.body)}
       </div>
     );
   }
@@ -155,6 +180,8 @@ export function SidebarNavItem({ label, href, icon: Icon, collapsed, onClick, ch
   return (
     <div>
       <button
+        aria-expanded={expanded}
+        aria-controls={childListId}
         onClick={() => setExpanded((e) => !e)}
         className={`group relative flex items-center gap-3 w-full px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${
           active
@@ -184,7 +211,7 @@ export function SidebarNavItem({ label, href, icon: Icon, collapsed, onClick, ch
             transition={{ duration: 0.2, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="ml-[18px] pl-3 border-l border-[#D6E7EA] mt-1 mb-1 space-y-0.5">
+            <div id={childListId} className="ml-[18px] pl-3 border-l border-[#D6E7EA] mt-1 mb-1 space-y-0.5">
               {children.map((child) => {
                 const ChildIcon = child.icon;
                 const childActive = child.href === href ? pathname === child.href : pathname.startsWith(child.href);
