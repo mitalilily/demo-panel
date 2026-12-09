@@ -39,6 +39,7 @@ app.use(helmet());
 app.use(morgan(":method :url :status :res[content-length] – :response-time ms", { stream: morganStream }));
 const allowedOrigins = [
   process.env.CLIENT_URL,
+  process.env.FRANCHISE_URL,
   process.env.ADMIN_URL
 ].filter(Boolean);
 
@@ -118,6 +119,8 @@ async function start() {
   await loadCourierCostsFromDb();
   const resumed = await resumeInterruptedBatches();
   const crons = startAllCrons();
+  const { startFranchiseWorker } = await import("./services/franchise.js");
+  startFranchiseWorker();
   const httpServer = createServer(app);
   httpServer.requestTimeout = HTTP_REQUEST_TIMEOUT_MS;
   httpServer.headersTimeout = HTTP_HEADERS_TIMEOUT_MS;

@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Document } from "mongoose";
+import { PickupAddress } from "./PickupAddress.js";
 import { regex } from "../config/regex.js";
 
 // ── Constants ──
@@ -123,6 +124,7 @@ export interface IOrder extends Document {
 
   // Addresses
   pickupAddressId: mongoose.Types.ObjectId;
+  pickupSnapshot?: { pincode: string; city: string; state: string };
   deliveryAddress: IOrderAddress;
   rtoAddress?: IOrderAddress;
 
@@ -526,5 +528,12 @@ orderSchema.pre("findOne", excludeSoftDeleted);
 orderSchema.pre("findOneAndUpdate", excludeSoftDeleted);
 orderSchema.pre("findOneAndDelete", excludeSoftDeleted);
 orderSchema.pre("countDocuments", excludeSoftDeleted);
+
+orderSchema.add({ pickupSnapshot: { pincode: String, city: String, state: String } });
+orderSchema.pre("validate", async function () {
+  if (!this.isNew || this.pickupSnapshot?.pincode || !this.pickupAddressId) return;
+  const pickup = await PickupAddress.findById(this.pickupAddressId).select("pincode city state").lean();
+  if (pickup) this.pickupSnapshot = { pincode: pickup.pincode, city: pickup.city, state: pickup.state };
+});
 
 export const Order = mongoose.model<IOrder>("Order", orderSchema, "demo_panel_orders");

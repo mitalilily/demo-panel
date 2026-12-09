@@ -244,3 +244,33 @@ button,a{touch-action:manipulation}
 .workspace-page-actions{min-width:0;max-width:100%}.workspace-page-actions>div{min-width:0;max-width:100%}
 .workspace-loading{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}.workspace-loading-toolbar{min-width:0}.workspace-loading-toolbar span{flex:1;min-width:0;max-width:160px}.workspace-loading-table{min-width:0;max-width:100%}
 .workspace-shell .ant-segmented{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}.workspace-shell .ant-segmented-group{min-width:max-content}
+
+/* SearchCraft's full palette: strong service and financial landmarks. */
+:root{--sc-accent:#087c88;--sc-focus:#bd4b0b}
+.seller-stat-row .seller-stat{background:#123b56;color:#fff;border:0}
+.seller-stat-row .seller-stat:nth-child(2){background:#087580}
+.seller-stat-row .seller-stat:nth-child(3){background:#bd4b0b}
+.seller-stat-row .seller-stat:nth-child(4){background:#0094a2;color:#071f2b}
+.seller-stat-row .seller-stat:nth-child(5){background:#f4b441;color:#173349}
+.seller-stat-row .seller-stat>span:first-child,.seller-stat-row .seller-stat .seller-stat-link{color:inherit}
+.seller-stat-row .seller-stat .seller-stat-link{font-weight:650}
+.portal-shell.workspace-shell .portal-welcome{background:#123b56}
+.portal-shell.workspace-shell .portal-welcome-wallet{background:#087580}
+.portal-shell.workspace-shell .portal-shipment-card{background:#123b56;color:#fff;border:0}
+.portal-shell.workspace-shell .portal-shipment-card:nth-child(5n+2){background:#087580}
+.portal-shell.workspace-shell .portal-shipment-card:nth-child(5n+3){background:#bd4b0b}
+.portal-shell.workspace-shell .portal-shipment-card:nth-child(5n+4){background:#0094a2;color:#071f2b}
+.portal-shell.workspace-shell .portal-shipment-card:nth-child(5n){background:#f4b441;color:#173349}
+.portal-shell.workspace-shell .portal-shipment-card :is(h3,strong,span,.stage-icon,.portal-stage-download){color:inherit!important}
+.portal-shell.workspace-shell .portal-shipment-card>span:first-child{color:inherit;font-weight:650}
+.portal-shell.workspace-shell .portal-shipment-card .stage-icon{opacity:.7}
+.portal-shell.workspace-shell .portal-kpi{background:#edf5f7;border-color:#abcbd3}
+.portal-shell.workspace-shell .portal-nav-link.is-active,.portal-shell.workspace-shell .portal-nav-children a.is-active{background:#087580;color:#fff}
+.portal-shell.workspace-shell .portal-nav-link.is-current-group{color:#65d7df}
+.workspace-shell .ant-table-thead>tr>th{background:#e6eff4!important;color:#173349!important}
+.searchcraft-auth .auth-showcase{background:#123b56;color:#fff}
+.searchcraft-auth .auth-showcase-story>p,.searchcraft-auth .auth-showcase>footer{color:#d6eaf0}
+.searchcraft-auth .auth-world{background:#e6f3f5;border-radius:16px}
+.searchcraft-auth .world-caption{color:#20313f}
+
+.searchcraft-auth .auth-showcase-story h2{color:#fff}.workspace-shell input::placeholder,.searchcraft-auth input::placeholder{color:#657681;opacity:1}

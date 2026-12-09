@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T05:52:53.319228+00:00",
+  "title": "Design System: SearchCraft",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(15.0% 0.0339 206.85)",
+          "oklch(27.0% 0.061 206.85)",
+          "oklch(39.0% 0.0881 206.85)",
+          "oklch(51.0% 0.0904 206.85)",
+          "oklch(63.0% 0.0904 206.85)",
+          "oklch(75.0% 0.0753 206.85)",
+          "oklch(87.0% 0.0392 206.85)",
+          "oklch(95.0% 0.0151 206.85)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Primary Hover",
+        "tonalRamp": [
+          "oklch(15.0% 0.0288 207.11)",
+          "oklch(27.0% 0.0519 207.11)",
+          "oklch(39.0% 0.0749 207.11)",
+          "oklch(51.0% 0.0768 207.11)",
+          "oklch(63.0% 0.0768 207.11)",
+          "oklch(75.0% 0.064 207.11)",
+          "oklch(87.0% 0.0333 207.11)",
+          "oklch(95.0% 0.0128 207.11)"
+        ]
+      },
+      "network-navy": {
+        "role": "secondary",
+        "displayName": "Network Navy",
+        "tonalRamp": [
+          "oklch(15.0% 0.0245 241.55)",
+          "oklch(27.0% 0.0441 241.55)",
+          "oklch(39.0% 0.0637 241.55)",
+          "oklch(51.0% 0.0654 241.55)",
+          "oklch(63.0% 0.0654 241.55)",
+          "oklch(75.0% 0.0545 241.55)",
+          "oklch(87.0% 0.0283 241.55)",
+          "oklch(95.0% 0.0109 241.55)"
+        ]
+      },
+      "sidebar-navy": {
+        "role": "secondary",
+        "displayName": "Sidebar Navy",
+        "tonalRamp": [
+          "oklch(15.0% 0.02 247.58)",
+          "oklch(27.0% 0.0359 247.58)",
+          "oklch(39.0% 0.0519 247.58)",
+          "oklch(51.0% 0.0532 247.58)",
+          "oklch(63.0% 0.0532 247.58)",
+          "oklch(75.0% 0.0443 247.58)",
+          "oklch(87.0% 0.0231 247.58)",
+          "oklch(95.0% 0.0089 247.58)"
+        ]
+      },
+      "metric-teal": {
+        "role": "secondary",
+        "displayName": "Metric Teal",
+        "tonalRamp": [
+          "oklch(15.0% 0.0324 206.48)",
+          "oklch(27.0% 0.0583 206.48)",
+          "oklch(39.0% 0.0843 206.48)",
+          "oklch(51.0% 0.0864 206.48)",
+          "oklch(63.0% 0.0864 206.48)",
+          "oklch(75.0% 0.072 206.48)",
+          "oklch(87.0% 0.0374 206.48)",
+          "oklch(95.0% 0.0144 206.48)"
+        ]
+      },
+      "partner-teal": {
+        "role": "secondary",
+        "displayName": "Partner Teal",
+        "tonalRamp": [
+          "oklch(15.0% 0.031 204.87)",
+          "oklch(27.0% 0.0558 204.87)",
+          "oklch(39.0% 0.0806 204.87)",
+          "oklch(51.0% 0.0827 204.87)",
+          "oklch(63.0% 0.0827 204.87)",
+          "oklch(75.0% 0.0689 204.87)",
+          "oklch(87.0% 0.0358 204.87)",
+          "oklch(95.0% 0.0138 204.87)"
+        ]
+      },
+      "freight-orange": {
+        "role": "secondary",
+        "displayName": "Freight Orange",
+        "tonalRamp": [
+          "oklch(15.0% 0.0602 42.99)",
+          "oklch(27.0% 0.1084 42.99)",
+          "oklch(39.0% 0.1566 42.99)",
+          "oklch(51.0% 0.1606 42.99)",
+          "oklch(63.0% 0.1606 42.99)",
+          "oklch(75.0% 0.1338 42.99)",
+          "oklch(87.0% 0.0696 42.99)",
+          "oklch(95.0% 0.0268 42.99)"
+        ]
+      },
+      "route-cyan": {
+        "role": "secondary",
+        "displayName": "Route Cyan",
+        "tonalRamp": [
+          "oklch(15.0% 0.0391 206.57)",
+          "oklch(27.0% 0.0704 206.57)",
+          "oklch(39.0% 0.1017 206.57)",
+          "oklch(51.0% 0.1043 206.57)",
+          "oklch(63.0% 0.1043 206.57)",
+          "oklch(75.0% 0.0869 206.57)",
+          "oklch(87.0% 0.0452 206.57)",
+          "oklch(95.0% 0.0174 206.57)"
+        ]
+      },
+      "route-cyan-ink": {
+        "role": "secondary",
+        "displayName": "Route Cyan Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0141 233.44)",
+          "oklch(27.0% 0.0254 233.44)",
+          "oklch(39.0% 0.0367 233.44)",
+          "oklch(51.0% 0.0377 233.44)",
+          "oklch(63.0% 0.0377 233.44)",
+          "oklch(75.0% 0.0314 233.44)",
+          "oklch(87.0% 0.0163 233.44)",
+          "oklch(95.0% 0.0063 233.44)"
+        ]
+      },
+      "earnings-gold": {
+        "role": "secondary",
+        "displayName": "Earnings Gold",
+        "tonalRamp": [
+          "oklch(15.0% 0.0548 78.2)",
+          "oklch(27.0% 0.0986 78.2)",
+          "oklch(39.0% 0.1424 78.2)",
+          "oklch(51.0% 0.146 78.2)",
+          "oklch(63.0% 0.146 78.2)",
+          "oklch(75.0% 0.1217 78.2)",
+          "oklch(87.0% 0.0633 78.2)",
+          "oklch(95.0% 0.0243 78.2)"
+        ]
+      },
+      "earnings-ink": {
+        "role": "secondary",
+        "displayName": "Earnings Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0196 244.37)",
+          "oklch(27.0% 0.0353 244.37)",
+          "oklch(39.0% 0.051 244.37)",
+          "oklch(51.0% 0.0523 244.37)",
+          "oklch(63.0% 0.0523 244.37)",
+          "oklch(75.0% 0.0436 244.37)",
+          "oklch(87.0% 0.0227 244.37)",
+          "oklch(95.0% 0.0087 244.37)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0127 244.07)",
+          "oklch(27.0% 0.0229 244.07)",
+          "oklch(39.0% 0.0331 244.07)",
+          "oklch(51.0% 0.0339 244.07)",
+          "oklch(63.0% 0.0339 244.07)",
+          "oklch(75.0% 0.0283 244.07)",
+          "oklch(87.0% 0.0147 244.07)",
+          "oklch(95.0% 0.0057 244.07)"
+        ]
+      },
+      "secondary-ink": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0116 238.15)",
+          "oklch(27.0% 0.0209 238.15)",
+          "oklch(39.0% 0.0302 238.15)",
+          "oklch(51.0% 0.031 238.15)",
+          "oklch(63.0% 0.031 238.15)",
+          "oklch(75.0% 0.0259 238.15)",
+          "oklch(87.0% 0.0134 238.15)",
+          "oklch(95.0% 0.0052 238.15)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15.0% 0.0 89.88)",
+          "oklch(27.0% 0.0 89.88)",
+          "oklch(39.0% 0.0 89.88)",
+          "oklch(51.0% 0.0 89.88)",
+          "oklch(63.0% 0.0 89.88)",
+          "oklch(75.0% 0.0 89.88)",
+          "oklch(87.0% 0.0 89.88)",
+          "oklch(95.0% 0.0 89.88)"
+        ]
+      },
+      "workspace": {
+        "role": "neutral",
+        "displayName": "Workspace",
+        "tonalRamp": [
+          "oklch(15.0% 0.0013 247.86)",
+          "oklch(27.0% 0.0023 247.86)",
+          "oklch(39.0% 0.0033 247.86)",
+          "oklch(51.0% 0.0034 247.86)",
+          "oklch(63.0% 0.0034 247.86)",
+          "oklch(75.0% 0.0028 247.86)",
+          "oklch(87.0% 0.0015 247.86)",
+          "oklch(95.0% 0.0006 247.86)"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15.0% 0.0048 236.64)",
+          "oklch(27.0% 0.0086 236.64)",
+          "oklch(39.0% 0.0124 236.64)",
+          "oklch(51.0% 0.0127 236.64)",
+          "oklch(63.0% 0.0127 236.64)",
+          "oklch(75.0% 0.0106 236.64)",
+          "oklch(87.0% 0.0055 236.64)",
+          "oklch(95.0% 0.0021 236.64)"
+        ]
+      },
+      "input-edge": {
+        "role": "neutral",
+        "displayName": "Input Edge",
+        "tonalRamp": [
+          "oklch(15.0% 0.0097 240.31)",
+          "oklch(27.0% 0.0174 240.31)",
+          "oklch(39.0% 0.0251 240.31)",
+          "oklch(51.0% 0.0258 240.31)",
+          "oklch(63.0% 0.0258 240.31)",
+          "oklch(75.0% 0.0215 240.31)",
+          "oklch(87.0% 0.0112 240.31)",
+          "oklch(95.0% 0.0043 240.31)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Workspace heading",
+        "purpose": "Page titles, 24px on mobile."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Task groups and detail sections."
+      },
+      "body": {
+        "displayName": "Operational text",
+        "purpose": "Records and explanatory copy."
+      },
+      "label": {
+        "displayName": "Control label",
+        "purpose": "Forms, filters and summary labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "primary-control",
+        "value": "inset 0 1px 0 #ffffff30, 0 2px 4px #123b5626",
+        "purpose": "Tactile primary actions."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "150ms ease",
+        "purpose": "Existing short control state transitions."
+      },
+      {
+        "name": "pressed-action",
+        "value": "translateY(1px)",
+        "purpose": "Pressed button feedback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "partner-mobile",
+        "value": "700px"
+      },
+      {
+        "name": "network-stack",
+        "value": "800px"
+      },
+      {
+        "name": "admin-drawer",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main task action with a restrained tactile press.",
+      "html": "<button class=\"ds-primary\">Save changes</button>",
+      "css": ".ds-primary{font:600 13px \"Manrope UI\",Arial,sans-serif;background:var(--sc-accent,#087c88);color:#fff;border:1px solid #06636d;border-radius:8px;min-height:40px;padding:8px 16px;box-shadow:inset 0 1px 0 #ffffff30,0 2px 4px #123b5626;cursor:pointer;transition:background-color 150ms ease,transform 150ms ease}.ds-primary:hover{background:#06636d}.ds-primary:focus-visible{outline:2px solid #bd4b0b;outline-offset:3px}.ds-primary:active{transform:translateY(1px)}.ds-primary:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "description": "Neutral supporting action.",
+      "html": "<button class=\"ds-secondary\">Refresh</button>",
+      "css": ".ds-secondary{font:600 13px \"Manrope UI\",Arial,sans-serif;background:white;color:#20313f;border:1px solid #81919d;border-radius:8px;min-height:40px;padding:8px 16px;cursor:pointer}.ds-secondary:hover{border-color:#087c88;color:#06636d}.ds-secondary:focus-visible{outline:2px solid #bd4b0b;outline-offset:3px}.ds-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "description": "Labeled editable field with a clear edge.",
+      "html": "<label class=\"ds-label\" for=\"ds-reference\">Booking reference</label><input class=\"ds-input\" id=\"ds-reference\" placeholder=\"e.g. DP-BKG-001\"/>",
+      "css": ".ds-label{display:block;font:600 13px \"Manrope UI\",Arial,sans-serif;color:#20313f;margin-bottom:8px}.ds-input{font:400 14px \"Manrope UI\",Arial,sans-serif;min-height:40px;padding:8px 12px;border:1px solid #81919d;border-radius:8px;background:#fff;color:#20313f;caret-color:#087c88}.ds-input::placeholder{color:#657681}.ds-input:hover{border-color:#087c88}.ds-input:focus-visible{outline:2px solid #bd4b0b;outline-offset:3px}"
+    },
+    {
+      "name": "Active Navigation",
+      "kind": "nav",
+      "description": "Selected operation in the navy frame.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Workspace\"><a class=\"ds-nav-active\" href=\"#franchise\" aria-current=\"page\">Franchise network</a><a href=\"#warehouse\">Warehouse</a></nav>",
+      "css": ".ds-nav{background:#122c43;padding:12px;border-radius:8px;font:550 13px \"Manrope UI\",Arial,sans-serif;display:grid;gap:8px}.ds-nav a{display:block;color:#d6eaf0;text-decoration:none;border-radius:8px;padding:12px 14px}.ds-nav .ds-nav-active{background:#087580;color:#fff}.ds-nav a:hover{background:#087580;color:#fff}.ds-nav a:focus-visible{outline:2px solid #f4b441;outline-offset:2px}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "description": "A written semantic state, not color alone.",
+      "html": "<span class=\"ds-status\">Verified</span>",
+      "css": ".ds-status{display:inline-block;font:500 12px \"Manrope UI\",Arial,sans-serif;color:#237804;background:#f6ffed;border:1px solid #b7eb8f;border-radius:4px;padding:1px 7px;line-height:20px}"
+    },
+    {
+      "name": "Content Surface",
+      "kind": "card",
+      "refersTo": "content-surface",
+      "description": "Flat white container for dense operational content.",
+      "html": "<section class=\"ds-surface\"><h2>Commission terms</h2><p>Eligible earnings become payable after the agreed delivery hold.</p></section>",
+      "css": ".ds-surface{font:400 14px \"Manrope UI\",Arial,sans-serif;color:#20313f;background:#fff;border:1px solid #dce5eb;border-radius:12px;padding:22px}.ds-surface h2{font-size:19px;font-weight:700;margin:0 0 14px}.ds-surface p{color:#526572;line-height:1.65;margin:0;max-width:70ch}"
+    },
+    {
+      "name": "Earnings Summary",
+      "kind": "custom",
+      "description": "Gold landmark with dark tabular figures.",
+      "html": "<section class=\"ds-earnings\"><span>Paid to you</span><strong>₹24,500.00</strong><small>Demonstration figure</small></section>",
+      "css": ".ds-earnings{display:flex;flex-direction:column;gap:9px;background:#f4b441;color:#173349;border-radius:12px;padding:22px 24px;font:600 13px \"Manrope UI\",Arial,sans-serif;min-height:130px}.ds-earnings strong{font-size:29px;line-height:1.2;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.ds-earnings small{font-weight:400;line-height:1.5}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The connected dispatch desk",
+    "overview": "SearchCraft is a daily shipping operations workspace. Its established character is precise, assured and approachable: readable records, familiar shipping terminology, clear next actions and a connected logistics world at sign-in. Keep the existing transparent SearchCraft logo and visual identity across seller, admin and franchise experiences.\n\nThe full logo palette now forms saturated landmarks in navigation, service summaries and earnings. Detailed tables and forms remain white, so visual richness supports scanning without competing with the task. Franchise work stays in compact workspaces with tabs and detail drawers; international and FTL requests use the same control language.",
+    "keyCharacteristics": [
+      "A navy frame with teal, orange, cyan and gold landmarks.",
+      "Self-hosted Manrope, aligned filters and tabular figures.",
+      "Compact operations screens with contained table scrolling.",
+      "A real, interactive 3D logistics world on authentication screens."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Work Rule",
+        "body": "Use the full brand palette for landmarks and summaries; preserve dark text and white surfaces for dense forms and tables.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Hierarchy comes from Manrope's size, weight and spacing, rather than introducing a second decorative face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Local Scroll Rule",
+        "body": "Wide records scroll in their table region; controls and page headings remain within the viewport.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do preserve SearchCraft's transparent logo, Manrope and full brand palette.",
+      "Do pair each saturated summary surface with its measured text color.",
+      "Do align filters, wrap complete controls and contain wide tables.",
+      "Do keep loading, empty, error, hover, focus and disabled states visible.",
+      "Do identify fictional demonstration records and preserve factual operational copy."
+    ],
+    "donts": [
+      "Don't replace the established operations UI with a different template.",
+      "Don't use decorative gradients, glows or ornamental icon tiles to create hierarchy.",
+      "Don't spread the auth world's continuous animation into daily work screens.",
+      "Don't present a quote request as an automated live carrier booking."
+    ]
+  }
+}

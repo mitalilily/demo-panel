@@ -33,6 +33,10 @@ export type PermissionGroup =
   | "Reconciliation";
 
 export const PERMISSIONS = {
+  TRANSPORT_SETTLE: "transport.settle",
+  FRANCHISE_VIEW: "franchise.view",
+  FRANCHISE_MANAGE: "franchise.manage",
+  FRANCHISE_SETTLE: "franchise.settle",
   OPERATION_MANAGE: "operation.manage",
   ORDER_BOOK: "order.book",
   WEBHOOK_MANAGE: "webhook.manage",
@@ -109,6 +113,10 @@ export const PERMISSIONS = {
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
 export const PERMISSION_CATALOGUE: PermissionDef[] = [
+  { key: PERMISSIONS.TRANSPORT_SETTLE, group: "Finance", label: "Record transport payments", description: "Record confirmed payments for international and full truck load bookings.", sensitive: true },
+  { key: PERMISSIONS.FRANCHISE_VIEW, group: "Sellers", label: "View franchise network", description: "View franchise applications, territories and commission statements across the network.", sensitive: true },
+  { key: PERMISSIONS.FRANCHISE_MANAGE, group: "Sellers", label: "Manage franchises", description: "Approve franchise onboarding, agreements, territories and commission rules.", sensitive: true },
+  { key: PERMISSIONS.FRANCHISE_SETTLE, group: "Finance", label: "Settle franchise commission", description: "Verify franchise bank details, approve statements and record confirmed payments.", sensitive: true },
   { key: PERMISSIONS.OPERATION_MANAGE, group: "Orders", label: "Manage operations", description: "Manage recipients, warehouses, pickup requests and enquiries." },
   { key: PERMISSIONS.ORDER_BOOK, group: "Orders", label: "Book seller shipments", description: "Save drafts, check seller rates and book shipments from seller wallets.", sensitive: true },
   { key: PERMISSIONS.WEBHOOK_MANAGE, group: "Orders", label: "Manage webhook delivery", description: "Pause endpoints and redeliver failed events.", sensitive: true },

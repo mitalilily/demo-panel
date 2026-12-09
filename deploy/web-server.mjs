@@ -6,9 +6,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const app = process.env.PANEL;
-if (!["client", "admin"].includes(app)) throw new Error("PANEL must be client or admin");
+if (!["client", "admin", "franchise"].includes(app)) throw new Error("PANEL must be client, admin or franchise");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", app, "dist");
-const port = Number(process.env.PORT || (app === "client" ? 5111 : 5112));
+const port = Number(process.env.PORT || (app === "client" ? 5111 : app === "admin" ? 5112 : 5114));
 const apiPort = Number(process.env.API_PORT || 5113);
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff2": "font/woff2", ".ttf": "font/ttf", ".webp": "image/webp", ".pdf": "application/pdf" };
 const server = http.createServer(async (req, res) => {

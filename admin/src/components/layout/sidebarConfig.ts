@@ -14,7 +14,8 @@ export const sidebarConfig:SidebarEntry[] = [
     {label:"Failed deliveries (NDR)",path:"/ops/ndr",icon:Truck},
     {label:"Returns (RTO)",path:"/ops/rto",icon:Truck},
     {label:"Track a shipment",path:"/order-tracking",icon:Truck},
-    {label:"International",path:"/international",icon:Globe2,requiresPermission:PERMISSIONS.INTERNATIONAL_MANAGE},
+    {label:"Transport bookings",path:"/transport-bookings",icon:Truck},
+    {label:"Export profiles",path:"/international",icon:Globe2,requiresPermission:PERMISSIONS.INTERNATIONAL_MANAGE},
   ]},
   {label:"COD remittance",icon:Banknote,items:[
     {label:"Remittances",path:"/cod-remittance",icon:Banknote,requiresPermission:PERMISSIONS.COD_REMITTANCE_VIEW},
@@ -27,6 +28,7 @@ export const sidebarConfig:SidebarEntry[] = [
     {label:"Discrepancies & disputes",path:"/weight-reconciliation",icon:Scale},
     {label:"Weight freezes",path:"/weight-freezes",icon:Scale,requiresPermission:PERMISSIONS.WEIGHT_DISCREPANCY_MANAGE},
   ]},
+  {label:"Franchise network",path:"/franchises",icon:UsersRound,requiresPermission:PERMISSIONS.FRANCHISE_VIEW},
   {label:"Warehouse",path:"/warehouses",icon:Warehouse},
   {label:"Billing",icon:ReceiptText,items:[
     {label:"Billing overview",path:"/billing",icon:ReceiptText},

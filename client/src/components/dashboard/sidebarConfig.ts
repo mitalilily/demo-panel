@@ -55,6 +55,8 @@ export const navGroups: NavGroup[] = [
         children: [
           { label: "Create Order", href: "/orders/create", icon: Plus, isAction: true },
           { label: "All Orders", href: "/orders", icon: List },
+          { label: "International", href: "/orders/international", icon: Briefcase },
+          { label: "Full truck load", href: "/orders/ftl", icon: Building2 },
           { label: "B2B Orders", href: "/orders/b2b", icon: Building2 },
           { label: "B2C Orders", href: "/orders/b2c", icon: UserRound },
         ],
@@ -129,7 +131,7 @@ export function getActiveLabel(pathname: string): string {
   // Check children first for more specific matches
   for (const item of allItems) {
     if (item.children) {
-      for (const child of item.children) {
+      for (const child of [...item.children].sort((a,b)=>b.href.length-a.href.length)) {
         if (pathname.startsWith(child.href)) return child.label;
       }
     }

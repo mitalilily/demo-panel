@@ -1,6 +1,7 @@
 import mongoose, { Schema, type Document } from "mongoose";
 
 export const AUDIT_TARGET_TYPES = [
+  "FranchiseApplication", "FranchisePartner", "FranchiseSettlement", "TransportBooking",
   "Recipient", "PickupAddress", "PickupRequest", "ContactEnquiry", "RechargeRequest", "OperationalSetting", "CourierBrand", "ShipmentDraft", "WeightFreeze", "OperationDocument", "InternationalAccount", "Webhook",
   "Order",
   "User",

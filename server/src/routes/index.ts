@@ -65,7 +65,14 @@ import whatsappRouter from "./whatsapp.js";
 import referralsRouter from "./referrals.js";
 import adminReferralsRouter from "./adminReferrals.js";
 
+import { franchiseRouter, adminFranchiseRouter } from "./franchise.js";
+import { sellerTransportRouter, adminTransportRouter } from "./transportBookings.js";
+
 const router = Router();
+router.use("/franchise", franchiseRouter);
+router.use("/transport-bookings", sellerTransportRouter);
+router.use("/admin/franchises", adminFranchiseRouter);
+router.use("/admin/transport-bookings", adminTransportRouter);
 
 router.get("/", (_req, res) => {
   res.json({

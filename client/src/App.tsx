@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+const TransportPage = lazy(() => import("./pages/TransportPage"));
 const TrackingPage = lazy(() => import("./pages/TrackingPage").then(m => ({ default: m.TrackingPage })));
 import { Routes, Route, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -77,6 +78,8 @@ function App() {
       >
         <Route path="/home" element={<SellerHomePage />} />
         <Route path="/analytics" element={<DashboardPage />} />
+        <Route path="/orders/international" element={<TransportPage kind="international" />} />
+        <Route path="/orders/ftl" element={<TransportPage kind="ftl" />} />
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/orders/b2b" element={<OrdersPage type="b2b" />} />
         <Route path="/orders/b2c" element={<OrdersPage type="b2c" />} />

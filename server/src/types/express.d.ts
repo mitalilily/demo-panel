@@ -9,6 +9,7 @@ declare global {
        * data without per-controller refactoring.
        */
       userId?: string;
+      franchiseId?: string;
       /**
        * The actual logged-in user id. For owners this equals `userId`; for team
        * members this is the member's own document id (used for self-operations

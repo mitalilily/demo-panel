@@ -29,7 +29,9 @@
     "seed:core": "tsx src/seeds/core.ts",
     "seed:all": "node --import tsx scripts/seed-all.mjs",
     "seed:b2b-zones": "tsx src/seeds/b2bZonesAndPincodes.ts",
-    "seed:xpressbees-franchise": "tsx src/seeds/xpressbeesFranchiseCouriers.ts"
+    "seed:xpressbees-franchise": "tsx src/seeds/xpressbeesFranchiseCouriers.ts",
+    "seed:franchise": "tsx src/seeds/franchise.ts",
+    "test:franchise": "tsx src/scripts/franchiseSmokeTest.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1014.0",

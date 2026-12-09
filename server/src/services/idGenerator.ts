@@ -1,6 +1,10 @@
 import { IdSequence } from "../models/IdSequence.js";
 
 export type IdSeries =
+  | "franchise"
+  | "franchiseApplication"
+  | "franchiseSettlement"
+  | "transport"
   | "merchant"
   | "order"
   | "invoice"
@@ -23,6 +27,10 @@ interface SeriesConfig {
 }
 
 const SERIES: Record<IdSeries, SeriesConfig> = {
+  franchise: { prefix: "DP-FRN", period: "none" },
+  franchiseApplication: { prefix: "DP-FRA", period: "month" },
+  franchiseSettlement: { prefix: "DP-FRS", period: "month" },
+  transport: { prefix: "DP-BKG", period: "month" },
   merchant: { prefix: "DP-MER", period: "none" },
   order: { prefix: "DP-ORD", period: "day" },
   invoice: { prefix: "DP-INV", period: "month" },

@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Manrope UI", system-ui, sans-serif;
+  background: #f3f7fa;
+  color: #20313f;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+a {
+  color: #087c88;
+}
+.franchise-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.franchise-brand img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.franchise-brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.franchise-topbar {
+  min-height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #123b56;
+  color: white;
+  padding: 18px 36px;
+  border-bottom: 4px solid #00a5b4;
+}
+.franchise-topbar .ant-btn {
+  background: #fff;
+}
+.franchise-main {
+  max-width: 1480px;
+  margin: auto;
+  padding: 32px 36px 60px;
+}
+.franchise-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #526572;
+  padding: 20px;
+}
+.network-select {
+  height: 42px;
+  min-width: 170px;
+  border: 1px solid #b4c6cf;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #20313f;
+  background: white;
+}
+.auth-franchise .auth-showcase {
+  background: #123b56;
+  color: #fff;
+}
+.auth-franchise .auth-showcase-story > p {
+  color: #d6eaf0;
+}
+.auth-franchise .auth-showcase footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6eaf0;
+}
+.auth-franchise .auth-world {
+  background: #e7f2f5;
+  border-radius: 16px;
+}
+.auth-franchise .auth-form .ant-form-item-label > label {
+  font-weight: 650;
+}
+.auth-franchise .auth-form .ant-btn-primary {
+  height: 48px;
+  background: #087c88;
+  box-shadow:
+    inset 0 1px 0 #ffffff30,
+    0 3px 6px #123b5626;
+}
+.auth-franchise .auth-form .ant-input,
+.auth-franchise .auth-form .ant-input-affix-wrapper {
+  min-height: 46px;
+}
+.auth-franchise .auth-form .ant-input-affix-wrapper input {
+  min-height: 30px;
+}
+.auth-franchise .world-caption {
+  color: #20313f;
+}
+@media (max-width: 700px) {
+  .franchise-main {
+    padding: 24px 16px 40px;
+  }
+  .franchise-topbar {
+    padding: 16px;
+  }
+  .franchise-brand {
+    font-size: 17px;
+  }
+  .franchise-user {
+    display: none;
+  }
+  .franchise-brand img {
+    width: 36px;
+    height: 36px;
+  }
+}

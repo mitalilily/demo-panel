@@ -3,6 +3,8 @@ import { Routes, Route, useSearchParams } from "react-router-dom";
 import AdminLayout from "@/components/layout/AdminLayout";
 import { PermissionRoute, ProtectedRoute, SuperadminRoute } from "@/components/auth/ProtectedRoute";
 import { PERMISSIONS } from "@/features/admin-staff/permissions";
+const FranchisePage = lazy(() => import("@/features/franchise/FranchisePage"));
+const TransportPage = lazy(() => import("@/features/franchise/TransportPage"));
 const LoginPage = lazy(() => import("@/features/auth/LoginPage"));
 const ForgotPasswordPage = lazy(() => import("@/features/auth/ForgotPasswordPage"));
 const DashboardPage = lazy(() => import("@/features/dashboard/ReferenceDashboard"));
@@ -96,6 +98,8 @@ export default function App() {
       <Route element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
         {/* Dashboard */}
         <Route index element={<DashboardPage />} />
+        <Route path="franchises" element={<PermissionRoute permission={PERMISSIONS.FRANCHISE_VIEW}><FranchisePage /></PermissionRoute>} />
+        <Route path="transport-bookings" element={<TransportPage />} />
         <Route path="billing" element={<BillingPage />} />
 
         {/* Orders & Reports */}

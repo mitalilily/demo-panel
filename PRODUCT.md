@@ -18,3 +18,5 @@ SearchCraft Digital name and existing transparent logo; teal, orange and navy. T
 
 ## Product Principles
 Daily work takes priority over decoration. Keep factual content and established terminology. Put visual richness into the auth illustration and useful charts. Keep forms fast, readable, keyboard accessible, and usable on small screens. Do not invent performance claims or customer endorsements.
+
+Franchise partners review shipments attributed to their agreed pickup territory or introduced sellers, commission rules, documents, statements and support in one workspace. Administrators onboard applicants, verify signed agreements and identity, assign versioned territory/rates and record settlement payments. Sellers request international or full-truck-load transport, compare a quote, accept it, provide documents and follow fulfilment. Carrier fulfilment remains a managed operation until live integrations are configured.
